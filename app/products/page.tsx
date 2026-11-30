@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ConnectedStory from "../components/connected-story";
+import QuoteIllustration from "../components/quote-illustration";
 import { Breadcrumbs, Cta, PageIntro, ProjectImage } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
 export const metadata = pageMetadata(
@@ -137,10 +138,10 @@ export default function Products() {
           </div>
         </article>
         <article className="product-feature quote-feature">
-          <ProjectImage
+          <div className="quote-visual"><ProjectImage
             src="/portfolio/portfolio-quote-my-job.svg"
             alt="Quote My Job costing tool"
-          />
+          /><QuoteIllustration /></div>
           <div>
             <span className="status">Public tool</span>
             <h2>Quote My Job</h2>

@@ -40,3 +40,19 @@
   .features > div p { grid-column: 2; }
   .benefits { grid-template-columns: 1fr; gap: 30px; }
 }
+
+.routeStory { margin: 38px 0 0; padding: clamp(18px,4vw,44px); background: #10282e; color: #e2eff0; border-radius: 28px 28px 90px 28px; overflow: hidden; }
+.routeCaption { font-size: 12px; color: #b7d7da; letter-spacing: .06em; text-transform: uppercase; }
+.routeMap { display: block; width: 100%; height: auto; max-height: 360px; margin: 14px auto; }
+.routeControls { display: flex; flex-wrap: wrap; gap: 12px 24px; border-bottom: 1px solid #416065; }
+.routeControls button { flex: 1 1 120px; background: transparent; border: 0; border-bottom: 3px solid transparent; color: #d9e9eb; padding: 12px 2px; font-size: 13px; font-weight: 600; text-align: left; }
+.routeControls button[aria-pressed="true"] { color: #fff; border-bottom-color: #4db6e2; }
+.routeControls button:focus-visible { outline: 2px solid #4db6e2; outline-offset: 3px; }
+.routeReadout { padding-top: 24px; min-height: 160px; }
+.routeReadout > span { color: #4db6e2; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.routeReadout h3 { color: white; font-size: clamp(24px,3vw,38px); margin: 8px 0 12px; }
+.routeReadout p { color: #d9e9eb; max-width: 65ch; font-size: 15px; }
+.features > div { grid-template-columns: 60px minmax(0,.85fr) minmax(0,1.25fr); padding-block: 32px; }
+.features > div::before { font-size: 28px; font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) { .routeProgress { transition: stroke-dasharray .65s ease; } .routeVehicle { transition: transform .65s ease; } }
+@media(max-width:760px) { .routeStory { border-radius: 18px 18px 48px 18px; } .routeReadout { min-height: 190px; } .features > div { grid-template-columns: 34px minmax(0,1fr); padding-block: 22px; } .features > div::before { font-size: 20px; } }

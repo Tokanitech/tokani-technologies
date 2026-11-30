@@ -1,6 +1,7 @@
 import { Breadcrumbs, Cta, PageIntro } from "../../components/ui";
 import { pageMetadata } from "../../lib/seo";
 import styles from "./logistics.module.css";
+import DeliveryStory from "./delivery-story";
 
 const path = "/products/logistics-fulfilment";
 
@@ -92,6 +93,7 @@ export default function LogisticsFulfilment() {
           <p className={styles.summary}>
             On rural and interior routes in Fiji, drivers can lose coverage between stops. Offline mode lets them keep working from their prepared assignments and capture evidence at the doorstep.
           </p>
+          <DeliveryStory />
           <ol className={styles.steps}>
             {offlineSteps.map(({ title, text }) => (
               <li key={title}><h3>{title}</h3><p>{text}</p></li>
@@ -102,6 +104,7 @@ export default function LogisticsFulfilment() {
       </section>
 
       <section className={`section wrap ${styles.section}`} id="features" aria-labelledby="features-title">
+        <p className="eyebrow">From order to outcome</p>
         <h2 id="features-title">Feature summary</h2>
         <div className={styles.features}>
           {features.map(({ title, text }) => (

@@ -1817,8 +1817,11 @@ a:hover {
 .service-comparison-row .service-kind { grid-column: 2; grid-row: 1; font-weight: 600; }
 .service-comparison-row .service-subtitle { grid-column: 2; grid-row: 2; font-size: 17px; line-height: 1.4; }
 .service-comparison-row ul { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding-left: 20px; font-size: 14px; }
-.service-comparison-row .service-footer { grid-column: 4; grid-row: 1 / span 2; }
-.service-comparison-row .service-footer .text-link { margin-top: 12px; }
+.service-comparison-row .comparison-pricing { grid-column: 4; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }
+.comparison-pricing > .price, .comparison-pricing > .muted, .comparison-pricing > .text-link { margin: 0; align-self: auto; }
+.comparison-pricing > .muted { font-size: 14px; line-height: 1.5; }
+.comparison-pricing > .text-link { padding-top: 0; }
+@media (max-width: 960px) { .service-comparison-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px 28px; } .service-comparison-row .comparison-stage { grid-column: 1; grid-row: 1; } .service-comparison-row h2 { grid-column: 1; grid-row: 2; } .service-comparison-row .service-kind { grid-column: 1; grid-row: 3; } .service-comparison-row .service-subtitle { grid-column: 1; grid-row: 4; } .service-comparison-row ul { grid-column: 2; grid-row: 1 / span 5; } .service-comparison-row .comparison-pricing { grid-column: 1; grid-row: 5; margin-top: 12px; } }
 .project-editorial { display: grid; gap: 48px; }
 .project-editorial .project-card { display: block; grid-row: auto; border-bottom: 1px solid var(--line); padding-bottom: 36px; }
 .project-editorial .project-card > a { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); grid-template-rows: auto auto auto 1fr; grid-row: auto; gap: 8px 36px; align-items: start; }

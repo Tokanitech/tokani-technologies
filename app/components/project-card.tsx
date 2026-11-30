@@ -18,6 +18,7 @@ export default function ProjectCard({
           src={project.image}
           alt={project.slug === "tala-leka" ? "Tala Leka operations dashboard — simulation data" : `${project.name} website project`}
         />
+        <div className="project-card-copy">
         <div className="project-meta">
           <span className="eyebrow">{project.category}</span>
           <span className="status">{project.status}</span>
@@ -27,6 +28,7 @@ export default function ProjectCard({
         <span className="text-link">
           {project.label} <span aria-hidden="true">↗</span>
         </span>
+        </div>
       </Link>
     </article>
   );

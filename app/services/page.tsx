@@ -36,7 +36,7 @@ export default function Services() {
                   <li key={i}>{i}</li>
                 ))}
               </ul>
-              <div className="service-footer">
+              <div className="comparison-pricing">
                 <p className="price">{s.price}</p>
                 <p className="muted">{s.priceNote}</p>
                 <Link className="text-link" href={`/services/${s.slug}`}>

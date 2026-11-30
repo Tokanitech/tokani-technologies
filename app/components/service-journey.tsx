@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 import { services } from "../lib/content";
 import styles from "./service-journey.module.css";
@@ -13,16 +13,18 @@ const journeys = [
 
 export default function ServiceJourney() {
   const [active, setActive] = useState(0);
+  const panelId = useId();
   const current = services[active];
   const steps = journeys[active];
   return (
     <div className={styles.journey}>
-      <div className={styles.selector} aria-label="Choose your business stage">
+      <div className={styles.selector} role="group" aria-label="Choose your business stage">
         {services.map((service, index) => (
           <button
             key={service.slug}
             type="button"
             aria-pressed={active === index}
+            aria-controls={panelId}
             onClick={() => setActive(index)}
             className={active === index ? styles.selected : ""}
           >
@@ -32,6 +34,7 @@ export default function ServiceJourney() {
           </button>
         ))}
       </div>
+      <div id={panelId}>
       <div className={styles.body} key={current.slug}>
         <div className={styles.heading}>
           <div>
@@ -61,6 +64,8 @@ export default function ServiceJourney() {
           <Link className="text-link" href={`/services/${current.slug}`}>Explore {current.stage} →</Link>
         </div>
       </div>
+      </div>
+      <noscript><p><Link href="/services">Compare all services →</Link></p></noscript>
     </div>
   );
 }

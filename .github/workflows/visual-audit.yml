@@ -1,0 +1,40 @@
+name: Website visual audit
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - name: Install isolated browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 @axe-core/playwright@4.10.2
+          npx playwright install --with-deps chromium webkit
+      - name: Start site and run visual audit
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/tokani-visual-server.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:3000/ >/dev/null
+          mkdir -p /tmp/tokani-audit-tls
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=127.0.0.1" -addext "subjectAltName=IP:127.0.0.1" -keyout /tmp/tokani-audit-tls/key.pem -out /tmp/tokani-audit-tls/cert.pem
+          AUDIT_TLS_KEY=/tmp/tokani-audit-tls/key.pem AUDIT_TLS_CERT=/tmp/tokani-audit-tls/cert.pem node tests/audit-https-proxy.mjs &
+          for i in $(seq 1 30); do curl -kfsS https://127.0.0.1:3443/ >/dev/null && break; sleep 1; done
+          curl -kfsS https://127.0.0.1:3443/ >/dev/null
+          node tests/visual-transport-diagnostic.mjs
+          TEST_BASE_URL=https://127.0.0.1:3443 node tests/visual-audit.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: visual-audit-evidence
+          path: visual-audit-evidence/
+          if-no-files-found: ignore

@@ -347,7 +347,7 @@ export default async function CaseStudy({
           <p className="eyebrow">Capabilities applied</p>
           <div>
             <h2>What the project required.</h2>
-            <div className="capability-grid">
+            <div className="capability-grid editorial-capabilities">
               {p.capabilities.map((capability) => (
                 <span key={capability}>{capability}</span>
               ))}
@@ -403,7 +403,7 @@ export default async function CaseStudy({
             View all case studies →
           </Link>
         </div>
-        <div className="related-case-grid">
+        <div className="related-case-grid editorial-related">
           {relatedCaseStudies.map(([relatedSlug, related]) => (
             <article key={relatedSlug} className="related-case-card">
               <p className="eyebrow">{related.name}</p>

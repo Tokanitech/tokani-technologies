@@ -82,3 +82,7 @@ Verification completed on 19 September 2026: lint, TypeScript, production build,
 - Comparison copy explains positioning, authentic imagery, practical corporate coordination, medical service boundaries and local enquiry context. Customer benefits are intended, with no measured conversion, revenue, SEO ranking or performance gains claimed.
 - About screenshots now provide evidence, replacing the stale exclusion from the case study. Existing authentic team/storefront photography remains.
 - Updated JAD description and dateModified; other case studies retain their dates and content.
+
+## Logistics & Fulfilment product details
+
+The Products listing links to a dedicated product page with an offline workflow, feature summary and business benefits. The description is independent of client deployments and states that offline driver mode is in Simulator testing. The page is included in the sitemap and covered by the rendered-site checks. Revisit the availability copy after a live rollout is confirmed.

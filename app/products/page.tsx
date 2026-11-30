@@ -38,7 +38,8 @@ export default function Products() {
               <div><h3>Retailers &amp; other businesses</h3><p>Register orders, follow delivery outcomes and access delivery evidence and statements.</p></div>
             </div>
             <p className="muted">Orders are registered through structured intake. Direct integration with third-party sales channels is not implied and would require separate scoping.</p>
-            <Link className="button" href="/contact">Discuss your delivery requirements ↗</Link>
+            <p><strong>Offline driver mode.</strong> In Simulator testing, drivers can prepare deliveries before leaving coverage and save proof of delivery on rural routes until they reconnect.</p>
+            <Link className="button" href="/products/logistics-fulfilment">Explore features and benefits ↗</Link>
           </div>
           <div className="logistics-product-visual">
             <div className="logistics-channel-flow" aria-label="Order channels feed a common delivery management workflow">

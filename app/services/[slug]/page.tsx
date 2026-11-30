@@ -67,7 +67,7 @@ export default async function Service({
             ))}
           </ul>
         </div>
-        <div className="detail-grid">
+        <div className="detail-grid service-delivery-story">
           {s.deliverables.map(([title, copy], i) => (
             <article key={title}>
               <span className="step-number">0{i + 1}</span>

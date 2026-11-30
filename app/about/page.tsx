@@ -1,3 +1,4 @@
+import ConnectedStory from "../components/connected-story";
 import { Breadcrumbs, Cta, PageIntro } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
 export const metadata = pageMetadata(
@@ -91,6 +92,7 @@ export default function About() {
             </h2>
           </div>
         </div>
+        <ConnectedStory centre="Tokani" caption="Our approach · Explore the four stages" items={steps.map(([name,detail])=>({name,detail}))} />
         <ol className="process-grid">
           {steps.map(([title, copy], i) => (
             <li key={title}>

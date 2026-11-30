@@ -2,6 +2,7 @@ import { Breadcrumbs, Cta, PageIntro } from "../../components/ui";
 import { pageMetadata } from "../../lib/seo";
 import styles from "./logistics.module.css";
 import DeliveryStory from "./delivery-story";
+import ConnectedStory from "../../components/connected-story";
 
 const path = "/products/logistics-fulfilment";
 
@@ -85,6 +86,12 @@ export default function LogisticsFulfilment() {
           <a href="#features">Feature summary</a>
           <a href="#benefits">Business benefits</a>
         </nav>
+        <ConnectedStory centre="Delivery" caption="One connected operation · Explore the roles" items={[
+          {name:"Merchant",detail:"Register orders and follow delivery outcomes within the merchant account."},
+          {name:"Dispatch",detail:"Organise delivery runs, assign drivers and review exceptions."},
+          {name:"Driver",detail:"Collect goods and record the delivery outcome and evidence."},
+          {name:"Reporting",detail:"Reconcile completed work and prepare merchant statements."}
+        ]} />
       </PageIntro>
 
       <section className={styles.offline} id="offline-driver-mode" aria-labelledby="offline-title">

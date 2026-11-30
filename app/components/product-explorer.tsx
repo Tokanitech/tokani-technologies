@@ -7,8 +7,8 @@ const products = [
   {
     id: "logistics-fulfilment", name: "Logistics & Fulfilment", audience: "For delivery operators & businesses",
     status: "Controlled rollout", title: "Every order channel. One delivery operation.",
-    description: "Manage last-mile deliveries for orders from online stores, calls, email, social media, messaging apps and in-store sales.",
-    steps: ["Structured intake from any sales channel", "Dispatch & driver fulfilment", "Proof of delivery & reporting"],
+    description: "Bring orders from online and offline sales channels into one delivery workflow, with driver assignments, digital proof of delivery and merchant reporting. Offline driver mode is in Simulator testing.",
+    steps: ["Structured intake from any sales channel", "Dispatch & mobile driver operations", "Proof of delivery & reporting"],
     href: "/products#logistics-fulfilment", action: "Explore logistics & fulfilment",
   },
   {

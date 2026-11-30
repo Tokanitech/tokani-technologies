@@ -40,7 +40,7 @@ export default function Home() {
         <WorkShowcase examples={["tala-leka", "unravel-viti", "jad", "dfc"].map(slug => {
           const project = projects.find(project => project.slug === slug)!;
           return { slug: project.slug, name: project.name, image: project.image,
-            summary: slug === "tala-leka" ? "Custom logistics & fulfilment platform" : slug === "unravel-viti" ? "Community-led tourism & transport" : slug === "jad" ? "Travel services & customer enquiries" : "Flight deals & travel planning",
+            summary: slug === "tala-leka" ? "Dispatch, driver app & digital proof of delivery" : slug === "unravel-viti" ? "Community-led tourism & transport" : slug === "jad" ? "Travel services & customer enquiries" : "Flight deals & travel planning",
             href: `/case-studies/${project.slug}` };
         })} />
       </section>

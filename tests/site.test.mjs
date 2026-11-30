@@ -93,10 +93,13 @@ test('logistics details link to features, benefits and the offline rollout statu
   const products = await (await fetch(base + '/products')).text();
   assert.match(products, /href="\/products\/logistics-fulfilment"/);
   const detail = await (await fetch(base + '/products/logistics-fulfilment')).text();
-  for (const anchor of ['offline-driver-mode', 'features', 'benefits']) {
+  for (const anchor of ['workflow', 'offline-driver-mode', 'features', 'benefits', 'previews']) {
     assert.ok(detail.includes(`href="#${anchor}"`));
     assert.ok(detail.includes(`id="${anchor}"`));
   }
   assert.match(detail, /being tested in the Simulator ahead of a live rollout/);
   assert.match(detail, /href="\/contact"/);
+  assert.match(detail, /href="\/case-studies\/tala-leka"/);
+  assert.match(detail, /fictional data/i);
+  assert.match(detail, /Delivery notifications/);
 });

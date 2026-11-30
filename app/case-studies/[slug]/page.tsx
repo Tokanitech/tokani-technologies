@@ -314,6 +314,13 @@ export default async function CaseStudy({
             ].map(([title,description],i)=><li key={title}><span className="eyebrow">0{i+1}</span><strong>{title}</strong><p>{description}</p></li>)}
           </ol>
         </section>
+        <section className="wrap section tala-case" aria-labelledby="tala-offline">
+          <p className="eyebrow">Designed for rural delivery</p>
+          <h2 id="tala-offline">Keep working when coverage drops.</h2>
+          <p>Offline driver mode is being tested in the Simulator. Drivers prepare assigned deliveries while connected, record outcomes, photographs and signatures without a signal, then synchronise saved records after reconnecting.</p>
+          <p className="muted">Live driver acceptance testing remains necessary before treating offline operation as proven in the field.</p>
+          <Link className="text-link" href="/products/logistics-fulfilment">Explore Tokani’s logistics and fulfilment software ↗</Link>
+        </section>
         <TalaLekaShowcase />
         <section className="wrap section tala-case" aria-labelledby="tala-tech">
           <p className="eyebrow">Skills &amp; technologies</p>
@@ -323,7 +330,7 @@ export default async function CaseStudy({
           <Link className="text-link" href="/case-studies/unravel-viti">See the original Unravel Viti website project →</Link>
         </section>
       </>}
-      {slug === "unravel-viti" && <section className="wrap case-summary"><p className="eyebrow">The next chapter</p><h2>From a website to a connected business system.</h2><p>Tokani also developed the Tala Leka logistics management platform for Unravel Viti.</p><Link className="text-link" href="/case-studies/tala-leka">Explore the Tala Leka case study →</Link></section>}
+      {slug === "unravel-viti" && <section className="wrap case-summary"><p className="eyebrow">The next chapter</p><h2>From a website to a connected business system.</h2><p>Tokani also developed the Tala Leka logistics management platform for Unravel Viti, connecting merchant orders, dispatch, mobile driver operations and digital proof of delivery.</p><Link className="text-link" href="/case-studies/tala-leka">Explore the Tala Leka case study →</Link></section>}
 
       <section className="section wrap case-body">
         <div className="split">

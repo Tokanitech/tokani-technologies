@@ -100,3 +100,20 @@ test('logistics details link to features, benefits and the offline rollout statu
   assert.match(detail, /being tested in the Simulator ahead of a live rollout/);
   assert.match(detail, /href="\/contact"/);
 });
+
+test('creative visual stories retain accessible controls and honest product context', async()=>{
+  const home=await(await fetch(base+'/')).text();
+  assert.match(home,/Choose your business stage/);
+  assert.match(home,/aria-pressed="true"/);
+  assert.match(home,/Explore the workflow/);
+  const logistics=await(await fetch(base+'/products/logistics-fulfilment')).text();
+  assert.match(logistics,/Explore the roles/);
+  assert.match(logistics,/Not live tracking/);
+  assert.match(logistics,/Explore delivery stages/);
+  assert.match(logistics,/being tested in the Simulator ahead of a live rollout/);
+  const products=await(await fetch(base+'/products')).text();
+  assert.match(products,/Illustrative job costs/);
+  assert.match(products,/Example only/);
+  const about=await(await fetch(base+'/about')).text();
+  assert.match(about,/Explore the four stages/);
+});

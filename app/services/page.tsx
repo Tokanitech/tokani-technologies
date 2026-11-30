@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ServiceJourney from "../components/service-journey";
 import { Breadcrumbs, Cta, PageIntro } from "../components/ui";
 import { services } from "../lib/content";
 import { pageMetadata } from "../lib/seo";
@@ -19,10 +20,11 @@ export default function Services() {
         description="Choose a useful starting point. We will help you work out the scope before you commit."
       />
       <section className="wrap section compact-top">
-        <div className="service-grid">
+        <ServiceJourney />
+        <div className="service-comparison" aria-label="Compare package inclusions">
           {services.map((s) => (
-            <article className={`service-card stage-${s.number}`} key={s.slug}>
-              <div className="card-top">
+            <article className="service-comparison-row" key={s.slug}>
+              <div className="comparison-stage">
                 <span>{s.number}</span>
                 <span>{s.meaning}</span>
               </div>

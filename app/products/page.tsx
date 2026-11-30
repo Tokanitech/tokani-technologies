@@ -1,4 +1,6 @@
 import Link from "next/link";
+import ConnectedStory from "../components/connected-story";
+import QuoteIllustration from "../components/quote-illustration";
 import { Breadcrumbs, Cta, PageIntro, ProjectImage } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
 export const metadata = pageMetadata(
@@ -42,6 +44,7 @@ export default function Products() {
             <Link className="button" href="/products/logistics-fulfilment">Explore features and benefits ↗</Link>
           </div>
           <div className="logistics-product-visual">
+            <ConnectedStory centre="Intake" caption="Different channels · One structured intake" items={["Online stores","Phone calls","Email","Social media","Messaging apps","In-store sales"].map(name=>({name,detail:"Register the order through structured intake, then manage it in the same delivery workflow."}))} />
             <div className="logistics-channel-flow" aria-label="Order channels feed a common delivery management workflow">
               <p className="eyebrow">Orders from any channel</p>
               <div className="logistics-channels">
@@ -134,11 +137,11 @@ export default function Products() {
             </a>
           </div>
         </article>
-        <article className="product-feature">
-          <ProjectImage
+        <article className="product-feature quote-feature">
+          <div className="quote-visual"><ProjectImage
             src="/portfolio/portfolio-quote-my-job.svg"
             alt="Quote My Job costing tool"
-          />
+          /><QuoteIllustration /></div>
           <div>
             <span className="status">Public tool</span>
             <h2>Quote My Job</h2>

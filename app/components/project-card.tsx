@@ -3,13 +3,11 @@ import { ProjectImage } from "./ui";
 import { projects } from "../lib/content";
 export default function ProjectCard({
   project,
-  editorial = false,
 }: {
   project: (typeof projects)[number];
-  editorial?: boolean;
 }) {
   return (
-    <article className={editorial ? "project-card editorial-card" : "project-card"}>
+    <article className="project-card">
       <Link
         href={project.href}
         target={project.external ? "_blank" : undefined}
@@ -20,7 +18,6 @@ export default function ProjectCard({
           src={project.image}
           alt={project.slug === "tala-leka" ? "Tala Leka operations dashboard — simulation data" : `${project.name} website project`}
         />
-        {editorial ? <div className="project-card-copy"> : null}
         <div className="project-meta">
           <span className="eyebrow">{project.category}</span>
           <span className="status">{project.status}</span>
@@ -30,7 +27,6 @@ export default function ProjectCard({
         <span className="text-link">
           {project.label} <span aria-hidden="true">↗</span>
         </span>
-        </div>
       </Link>
     </article>
   );

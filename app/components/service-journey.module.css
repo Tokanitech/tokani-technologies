@@ -21,7 +21,7 @@
 .price strong { font-size: clamp(22px,2.7vw,34px); color: #111; line-height: 1.35; }
 .flow { position: relative; display: flex; justify-content: space-between; gap: 14px; margin: 45px 0 32px; }
 .connector { position: absolute; top: 18px; left: 5%; width: 90%; height: 36px; color: #81a5b7; }
-.connector path { animation: travelling 6s linear infinite; }
+.connector path { animation: travelling 2s linear 2; }
 .node { z-index: 1; flex: 1; min-width: 0; display: flex; align-items: center; flex-direction: column; gap: 13px; text-align: center; animation: rise .5s ease both; }
 .dot { display: grid; place-items: center; background: #fff; border: 2px solid #1782c6; color: #126fa9; border-radius: 50%; height: 48px; width: 48px; font-size: 14px; font-weight: 700; box-shadow: 0 0 0 7px #fff; }
 .node:first-of-type .dot { border-color: #8b5e34; color: #8b5e34; }
@@ -30,7 +30,7 @@
 .footer p { font-size: 14px; color: #5b6268; }
 .footer a { white-space: nowrap; }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rise { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes travelling { to { stroke-dashoffset: -32; } }
 @media(max-width: 700px) {
   .selector button { padding: 14px 10px; min-height: 115px; }

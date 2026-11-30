@@ -1,9 +1,10 @@
 import Link from "next/link";
 import WorkShowcase from "./components/work-showcase";
 import ProductExplorer from "./components/product-explorer";
+import ServiceJourney from "./components/service-journey";
 import { Cta } from "./components/ui";
 import ProjectCard from "./components/project-card";
-import { projects, services } from "./lib/content";
+import { projects } from "./lib/content";
 import { pageMetadata } from "./lib/seo";
 export const metadata = pageMetadata(
   "Websites & Business Systems in Fiji",
@@ -66,28 +67,7 @@ export default function Home() {
             your organisation. Start where you are.
           </p>
         </div>
-        <div className="service-grid">
-          {services.map((s) => (
-            <article className={`service-card stage-${s.number}`} key={s.slug}>
-              <div className="card-top">
-                <span>{s.number}</span>
-                <span>{s.meaning}</span>
-              </div>
-              <h3>{s.stage}</h3>
-              <p className="service-kind">{s.label}</p>
-              <h4>{s.short}</h4>
-              <p>{s.cardSummary}</p>
-              <Link href={`/services/${s.slug}`} className="text-link">
-                {s.number === "01"
-                  ? "Websites & digital foundations"
-                  : s.number === "02"
-                    ? "CRM & business workflows"
-                    : "Custom systems & applications"}{" "}
-                ↗
-              </Link>
-            </article>
-          ))}
-        </div>
+        <ServiceJourney />
         <Link className="section-link" href="/services">
           Compare services and starting prices →
         </Link>

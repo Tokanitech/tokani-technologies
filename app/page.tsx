@@ -92,7 +92,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div id="case-studies" className="project-grid home-projects">
+          <div id="case-studies" className="project-editorial home-editorial">
             {["tala-leka", "jad", "unravel-viti"].map((slug) => {
               const project = projects.find((project) => project.slug === slug);
               return project ? <ProjectCard key={project.slug} project={project} /> : null;

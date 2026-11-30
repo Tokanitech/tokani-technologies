@@ -7,6 +7,7 @@ const base=process.env.TEST_BASE_URL||"http://127.0.0.1:3000";
 const routes=["/","/services","/services/website-development","/services/crm-workflows","/services/custom-systems","/products","/products/logistics-fulfilment","/our-work","/case-studies","/about","/contact","/privacy","/case-studies/unravel-viti","/case-studies/vatudei","/case-studies/dfc","/case-studies/jad","/case-studies/tala-leka"];
 const failures=[]; let scanned=0;
 const diagnostics=[];
+const navigation=[];
 const origin=new URL(base).origin;
 function monitor(page){
  const pending=new Set(),requestFailures=[],pageErrors=[],httpFailures=[];
@@ -93,9 +94,38 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1440]]
    await context.close();
   }
  }
+ // Separate user-driven navigation from independent page-load tests.
+ for(const width of [390,1440]){
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",ignoreHTTPSErrors:base.startsWith("https://127.0.0.1:")});
+  const page=await context.newPage();
+  const tracker=monitor(page);
+  let completed=0;
+  const journey=[["/services","nav[aria-label=\"Main navigation\"] a[href=\"/services\"]"],["/services/website-development",".comparison-pricing a[href=\"/services/website-development\"]"],["/products","nav[aria-label=\"Main navigation\"] a[href=\"/products\"]"],["/products/logistics-fulfilment","main a[href=\"/products/logistics-fulfilment\"]"],["/contact","nav[aria-label=\"Main navigation\"] a[href=\"/contact\"]"]];
+  try{
+   await page.goto(base+"/",{waitUntil:"load"});
+   for(const [destination,selector] of journey){
+    const pendingBefore=await tracker.settle();
+    if(pendingBefore.length)record(name,width,page.url(),"navigation-pending",pendingBefore);
+    const toggle=page.locator(".menu-toggle");
+    if(selector.startsWith("nav")&&await toggle.isVisible())await toggle.click();
+    const target=page.locator(selector).first();
+    await Promise.all([page.waitForURL(url=>url.pathname===destination,{timeout:15000}),target.click()]);
+    await page.locator("main h1").waitFor();
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--max").trim()),"1200px");
+    completed++;
+   }
+   await page.goBack(); await page.waitForURL(url=>url.pathname==="/products/logistics-fulfilment"); await page.locator("main h1").waitFor(); completed++;
+   const pending=await tracker.settle();
+   const details={requestFailures:tracker.requestFailures,pageErrors:tracker.pageErrors,httpFailures:tracker.httpFailures,pending};
+   if(Object.values(details).some(v=>v.length))record(name,width,"navigation-journey","navigation-runtime",details);
+  }catch(e){record(name,width,"navigation-journey","navigation-execution",String(e));}
+  navigation.push({browser:name,width,completed,expected:6});
+  await context.close();
+ }
  }finally{await browser.close();}
 }
-await writeFile("visual-audit-evidence/results.json",JSON.stringify({scanned,expected:119,failures,diagnostics},null,2));
-console.log(JSON.stringify({scanned,expected:119,failures,diagnostics},null,2));
+await writeFile("visual-audit-evidence/results.json",JSON.stringify({scanned,expected:119,navigation,failures,diagnostics},null,2));
+console.log(JSON.stringify({scanned,expected:119,navigation,failures,diagnostics},null,2));
 assert.equal(scanned,119,"All route/viewport combinations must execute");
+assert.equal(navigation.reduce((sum,x)=>sum+x.completed,0),24,"All user-driven navigation steps must complete");
 assert.equal(failures.length,0,"Visual/accessibility audit has unresolved findings");

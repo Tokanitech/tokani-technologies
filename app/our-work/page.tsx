@@ -64,7 +64,7 @@ export default function Work() {
             </div>
             {index === 0 && <Link className="text-link" href="/case-studies">Browse detailed case studies →</Link>}
           </div>
-          <div className="project-grid">
+          <div className="project-editorial">
             {group.slugs.map((slug) => {
               const project = projects.find((project) => project.slug === slug);
               return project ? <ProjectCard key={project.slug} project={project} /> : null;

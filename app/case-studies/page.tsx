@@ -29,7 +29,7 @@ export default function CaseStudiesPage() {
       />
 
       <section className="section wrap compact-top">
-        <div className="project-grid">
+        <div className="project-editorial">
           {caseStudyProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}

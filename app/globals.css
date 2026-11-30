@@ -1933,3 +1933,18 @@ a:hover {
   .editorial-related .related-case-card > * + * { margin-top: 12px; }
   .tala-flow { grid-template-columns: 1fr; }
 }
+
+.quote-feature > .quote-visual { order: 2; min-width: 0; }
+.quote-illustration { margin: 22px 0 0; padding: 18px 0; border-top: 1px solid var(--line); }
+.quote-illustration figcaption { color: var(--muted); font-size: 12px; }
+.quote-cost-total { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 12px 0; }
+.quote-cost-total strong { font-size: clamp(24px,3vw,36px); color: var(--black); }
+.quote-cost-bar { display: flex; gap: 3px; height: 14px; border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+.quote-cost-bar span:first-child { background: var(--brown); }
+.quote-cost-bar span:last-child { background: var(--blue); }
+.quote-illustration label { display: block; margin: 14px 0; font-size: 14px; }
+.quote-illustration label strong { float: right; }
+.quote-illustration input { display: block; width: 100%; accent-color: var(--blue); margin: 8px 0 0; min-height: 30px; }
+.quote-illustration p { font-size: 12px; color: var(--muted); }
+@media(prefers-reduced-motion: no-preference) { .quote-cost-bar span { transition: flex .25s ease; } }
+@media(max-width:760px) { .quote-feature > .quote-visual { order: 0; } }

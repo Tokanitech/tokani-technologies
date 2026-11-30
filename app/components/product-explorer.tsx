@@ -50,9 +50,6 @@ export default function ProductExplorer() {
           <h3>{product.title}</h3>
           <p>{product.description}</p>
           <div className="product-orbit"><ConnectedStory key={product.id} centre={product.centre} caption="Explore the workflow" items={product.steps.map((name,index)=>({name,detail:product.id==="logistics-fulfilment"?["Record orders in a consistent format.","Organise runs and capture delivery outcomes.","Review delivery evidence and recorded work."][index]:product.id==="careers"?["Start with your school subjects.","Explore possible career directions.","Check official study and admission requirements."][index]:["Planned intake of requests and bookings.","Planned coordination of scheduled transport.","Planned completion records and reporting."][index]}))} /></div>
-          <ol className="product-steps" aria-label={product.id === "logistics-fulfilment" ? "Last-mile fulfilment workflow" : product.id === "travelops" ? "Planned TravelOps workflow" : "Career exploration steps"}>
-            {product.steps.map((step, index) => <li key={step}><span aria-hidden="true">0{index + 1}</span>{step}</li>)}
-          </ol>
           <small>{product.id === "logistics-fulfilment" ? "Controlled rollout · Discuss your delivery requirements with Tokani" : product.id === "travelops" ? "Product direction · Features are still being developed" : "Guidance only · Confirm official entry requirements"}</small>
           <Link className="text-link" href={product.href}>{product.action} ↗</Link>
         </article>

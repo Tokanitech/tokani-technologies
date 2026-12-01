@@ -1,6 +1,4 @@
 import Link from "next/link";
-import ConnectedStory from "../components/connected-story";
-import QuoteIllustration from "../components/quote-illustration";
 import { Breadcrumbs, Cta, PageIntro, ProjectImage } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
 export const metadata = pageMetadata(
@@ -20,7 +18,7 @@ export default function Products() {
         description="Our products and platforms tackle specific problems in Fiji. We distinguish public tools, client deployments and products in development, so you know what to expect."
       />
       <section className="section wrap compact-top">
-        <article className="product-feature" id="logistics-fulfilment">
+        <article className="product-feature logistics-feature" id="logistics-fulfilment">
           <div>
             <span className="status">Business platform · Controlled rollout</span>
             <h2>Logistics &amp; Fulfilment Management System</h2>
@@ -31,32 +29,33 @@ export default function Products() {
               operate their own fleet or fulfil orders for multiple merchants.
             </p>
             <p>
-              Orders can be registered from online stores, phone calls, emails,
-              social media, messaging apps or in-store sales. An e-commerce
-              website is not required.
+              Register orders from online stores, phone calls, email, social media,
+              messaging apps or in-store sales. An e-commerce website is not required.
             </p>
             <div className="two-col">
               <div><h3>Delivery businesses</h3><p>Manage merchant accounts, delivery assignments, drivers, exceptions and reconciliation.</p></div>
               <div><h3>Retailers &amp; other businesses</h3><p>Register orders, follow delivery outcomes and access delivery evidence and statements.</p></div>
             </div>
-            <p className="muted">Orders are registered through structured intake. Direct integration with third-party sales channels is not implied and would require separate scoping.</p>
+            <p className="muted">Orders are registered through structured intake. Direct integration with third-party sales channels requires separate scoping.</p>
             <p><strong>Offline driver mode.</strong> In Simulator testing, drivers can prepare deliveries before leaving coverage and save proof of delivery on rural routes until they reconnect.</p>
             <Link className="button" href="/products/logistics-fulfilment">Explore features and benefits ↗</Link>
           </div>
-          <div className="logistics-product-visual">
-            <ConnectedStory centre="Intake" caption="Different channels · One structured intake" items={["Online stores","Phone calls","Email","Social media","Messaging apps","In-store sales"].map(name=>({name,detail:"Register the order through structured intake, then manage it in the same delivery workflow."}))} />
-            <div className="logistics-channel-flow" aria-label="Order channels feed a common delivery management workflow">
-              <p className="eyebrow">Orders from any channel</p>
-              <div className="logistics-channels">
-                {["Online stores", "Phone calls", "Email", "Social media", "Messaging apps", "In-store sales"].map(channel => <span key={channel}>{channel}</span>)}
-              </div>
-              <span className="logistics-flow-arrow" aria-hidden="true">↓</span>
-              <strong className="logistics-intake">Structured order intake</strong>
-              <span className="logistics-flow-arrow" aria-hidden="true">↓</span>
-              <ol className="logistics-flow-steps">
-                {["Dispatch & driver assignment", "Collection & last-mile delivery", "Digital proof of delivery", "Reporting & reconciliation"].map(step => <li key={step}>{step}</li>)}
-              </ol>
-            </div>
+          <div className="workflow-visual">
+            <p className="eyebrow" id="logistics-workflow">From order to delivery</p>
+            <ol aria-labelledby="logistics-workflow" role="list">
+              {[
+                "Structured order intake",
+                "Dispatch & driver assignment",
+                "Collection & last-mile delivery",
+                "Digital proof of delivery",
+                "Reporting & reconciliation",
+              ].map((step, index) => (
+                <li key={step}>
+                  <span aria-hidden="true">{index + 1}</span>
+                  <strong>{step}</strong>
+                </li>
+              ))}
+            </ol>
           </div>
         </article>
         <article className="product-feature travelops-feature" id="travelops">
@@ -138,10 +137,6 @@ export default function Products() {
           </div>
         </article>
         <article className="product-feature quote-feature">
-          <div className="quote-visual"><ProjectImage
-            src="/portfolio/portfolio-quote-my-job.svg"
-            alt="Quote My Job costing tool"
-          /><QuoteIllustration /></div>
           <div>
             <span className="status">Public tool</span>
             <h2>Quote My Job</h2>
@@ -164,6 +159,10 @@ export default function Products() {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
+          <ProjectImage
+            src="/portfolio/portfolio-quote-my-job.svg"
+            alt="Quote My Job costing tool"
+          />
         </article>
         <aside className="notice">
           <h3>Demonstrations are labelled separately.</h3>

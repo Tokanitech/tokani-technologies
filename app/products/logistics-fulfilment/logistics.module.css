@@ -1,4 +1,6 @@
-.intro h1 { max-width: 19ch; }
+.intro:global(.page-intro) > h1 { max-width: none; font-size: clamp(32px, 4.2vw, 54px); text-wrap: balance; }
+.channelExplorer { max-width: 620px; margin: 32px auto 0; }
+.channelExplorer figure { margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 30px; }
 .links a { padding: 8px 0; border-bottom: 1px solid var(--blue); font-size: 14px; font-weight: 650; }
 .offline { padding-block: clamp(40px, 7vw, 90px); background: #f3f8fb; }

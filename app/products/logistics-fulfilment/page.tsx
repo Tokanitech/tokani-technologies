@@ -119,6 +119,20 @@ export default function LogisticsFulfilment() {
           ))}
         </div>
         <p className={styles.note}>Orders are entered through a structured form. Direct connections to third-party sales channels can be scoped separately.</p>
+        <div className={styles.channelExplorer}>
+          <ConnectedStory
+            centre="Intake"
+            caption="How orders reach the delivery queue"
+            items={[
+              { name: "Online stores", detail: "Register the order using the details from the online sale." },
+              { name: "Phone calls", detail: "Record the order and confirm the delivery details during the call." },
+              { name: "Email", detail: "Use the order and delivery details provided in the email." },
+              { name: "Social media", detail: "Register the sale once the order and delivery details are confirmed." },
+              { name: "Messaging apps", detail: "Use the confirmed order details from the conversation to register the delivery." },
+              { name: "In-store sales", detail: "Register the delivery at the point of sale using the customer's delivery details." },
+            ]}
+          />
+        </div>
       </section>
 
       <section className={`section wrap ${styles.section} ${styles.benefits}`} id="benefits" aria-labelledby="benefits-title">

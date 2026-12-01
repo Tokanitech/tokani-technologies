@@ -92,3 +92,5 @@ The Products listing links to a dedicated product page with an offline workflow,
 Logistics and Quote My Job place the product overview above a separate row for their original visuals. The visual panels sit side by side from 760 px and stack in reading order below that width. TravelOps, Tokani Careers and the logistics detail page keep their existing layouts.
 
 Local verification passed for the production build, lint, TypeScript, 12 contact tests and 36 rendered-site tests. Chromium checks at nine widths from 320 to 1440 px verified the reading order, both visual layouts, keyboard operation of the channel selector and calculator, and navigation to the logistics detail page. The production merge follows preview review.
+
+The Logistics visual row uses matching interactive diagrams for order intake and the four delivery stages. Captions, diagrams, controls and descriptions share row alignment on wider screens. Local build, lint, typecheck and all 48 tests passed. Chromium verified alignment and independent keyboard controls at eight widths from 320 to 1440 px.

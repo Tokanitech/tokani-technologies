@@ -57,18 +57,28 @@ export default function Products() {
           </div>
           <div className="product-showcase-visuals">
             <ConnectedStory centre="Intake" caption="Different channels · One structured intake" items={["Online stores","Phone calls","Email","Social media","Messaging apps","In-store sales"].map(name=>({name,detail:"Register the order through structured intake, then manage it in the same delivery workflow."}))} />
-            <div className="logistics-channel-flow" aria-label="Order channels feed a common delivery management workflow">
-              <p className="eyebrow">Orders from any channel</p>
-              <div className="logistics-channels">
-                {["Online stores", "Phone calls", "Email", "Social media", "Messaging apps", "In-store sales"].map(channel => <span key={channel}>{channel}</span>)}
-              </div>
-              <span className="logistics-flow-arrow" aria-hidden="true">↓</span>
-              <strong className="logistics-intake">Structured order intake</strong>
-              <span className="logistics-flow-arrow" aria-hidden="true">↓</span>
-              <ol className="logistics-flow-steps">
-                {["Dispatch & driver assignment", "Collection & last-mile delivery", "Digital proof of delivery", "Reporting & reconciliation"].map(step => <li key={step}>{step}</li>)}
-              </ol>
-            </div>
+            <ConnectedStory
+              centre="Delivery"
+              caption="Four stages · One delivery workflow"
+              items={[
+                {
+                  name: "Dispatch & driver assignment",
+                  detail: "Organise orders into delivery runs and assign them to drivers.",
+                },
+                {
+                  name: "Collection & last-mile delivery",
+                  detail: "Drivers collect the goods and record the delivery outcome.",
+                },
+                {
+                  name: "Digital proof of delivery",
+                  detail: "Capture delivery evidence such as photos and recipient signatures where required.",
+                },
+                {
+                  name: "Reporting & reconciliation",
+                  detail: "Review delivery records, reconcile runs and prepare merchant statements.",
+                },
+              ]}
+            />
           </div>
         </article>
         <article className="product-feature travelops-feature" id="travelops">

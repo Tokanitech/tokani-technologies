@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Breadcrumbs, Cta, PageIntro } from "../../components/ui";
 import { pageMetadata } from "../../lib/seo";
 import styles from "./logistics.module.css";
@@ -8,7 +9,7 @@ const path = "/products/logistics-fulfilment";
 
 export const metadata = pageMetadata(
   "Logistics & Fulfilment Management Software for Fiji",
-  "Manage merchant orders, dispatch, delivery evidence and reporting in one system. Explore Tokani’s last-mile software and offline driver mode in testing.",
+  "Explore Tokani’s last-mile software for Fiji, with grouped rural dispatch, per-order proof of delivery and offline driver mode in Simulator testing.",
   path,
 );
 
@@ -23,14 +24,14 @@ const offlineSteps = [
   },
   {
     title: "Sync when connected",
-    text: "Saved updates go to the system when connectivity returns. Dispatch can see the records after the system confirms them.",
+    text: "Updates saved on the phone stay pending until the system confirms them. Drivers can check their sync status after reconnecting, and dispatch sees the confirmed records.",
   },
 ];
 
 const features = [
   {
     title: "Order intake",
-    text: "Register orders from online stores, calls, emails, messages or in-store sales in a consistent format.",
+    text: "Merchant staff register orders from any sales channel, attach a PDF or photo of the item list, and enter directions for approved service areas.",
   },
   {
     title: "Dispatch and driver assignments",
@@ -38,7 +39,7 @@ const features = [
   },
   {
     title: "Driver app and proof of delivery",
-    text: "Verify pickup and record the handover with photos and signatures where required. Review a proof-of-delivery summary for completed jobs.",
+    text: "Verify pickup and record the handover with photos and signatures where required. Each order keeps its own proof of delivery, even when several orders share a run.",
   },
   {
     title: "Delivery exceptions and returns",
@@ -78,13 +79,15 @@ export default function LogisticsFulfilment() {
       <PageIntro
         eyebrow="Business platform · Controlled rollout"
         title="Logistics & Fulfilment Management System"
-        description="Give your dispatchers, drivers and merchants one place to manage deliveries, from the first order to proof of delivery and monthly reporting."
+        description="A white-label delivery platform for couriers, logistics operators and retailers. Manage merchant orders, dispatch, proof of delivery and monthly reporting in one place."
         className={styles.intro}
       >
         <nav className={styles.links} aria-label="On this page">
+          <a href="#threshold-dispatch">Threshold-based dispatch</a>
           <a href="#offline-driver-mode">Offline driver mode</a>
           <a href="#features">Feature summary</a>
           <a href="#benefits">Business benefits</a>
+          <a href="#simulator">Simulator access</a>
         </nav>
         <ConnectedStory centre="Delivery" caption="One connected operation · Explore the roles" items={[
           {name:"Merchant",detail:"Register orders and follow delivery outcomes within the merchant account."},
@@ -93,6 +96,23 @@ export default function LogisticsFulfilment() {
           {name:"Reporting",detail:"Reconcile completed work and prepare merchant statements."}
         ]} />
       </PageIntro>
+
+      <section className={`section wrap ${styles.section} ${styles.benefits}`} id="threshold-dispatch" aria-labelledby="dispatch-title">
+        <div>
+          <h2 id="dispatch-title">Threshold-based dispatch for rural routes</h2>
+          <p className={styles.summary}>Group demand by village or district before committing a driver and vehicle to a run.</p>
+        </div>
+        <div className={styles.benefitList}>
+          <div>
+            <h3>Standard orders</h3>
+            <p>Eligible orders build up in a queue. In the documented pilot setup, it takes five distinct shoppers for a village or ten for a district. Repeat orders from the same shopper count once. Dispatch reviews and releases the group, then assigns it to a run.</p>
+          </div>
+          <div>
+            <h3>Premium orders</h3>
+            <p>Premium orders bypass the Standard threshold and go through a separate dispatch path. Dispatch still controls assignment and timing.</p>
+          </div>
+        </div>
+      </section>
 
       <section className={styles.offline} id="offline-driver-mode" aria-labelledby="offline-title">
         <div className="wrap">
@@ -130,6 +150,17 @@ export default function LogisticsFulfilment() {
           {benefits.map(({ title, text }) => (
             <div key={title}><h3>{title}</h3><p>{text}</p></div>
           ))}
+        </div>
+      </section>
+
+      <section className={`section wrap ${styles.section} ${styles.benefits}`} id="simulator" aria-labelledby="simulator-title">
+        <div>
+          <h2 id="simulator-title">Try the workflow in the Simulator</h2>
+          <p className={styles.summary}>Tokani can arrange a guided walkthrough or role-based training access. The Simulator uses fictional deliveries in separate Management and Driver workspaces.</p>
+        </div>
+        <div>
+          <p>Practise entering and assigning an order, capturing proof in the Driver app, and checking what reaches dispatch after the driver reconnects. Your team can also rehearse partial deliveries and returns.</p>
+          <Link className="text-link" href="/contact">Request Simulator access</Link>
         </div>
       </section>
 

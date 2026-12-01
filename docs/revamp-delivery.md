@@ -87,6 +87,10 @@ Verification completed on 19 September 2026: lint, TypeScript, production build,
 
 The Products listing links to a dedicated product page with an offline workflow, feature summary and business benefits. The description is independent of client deployments and states that offline driver mode is in Simulator testing. The page is included in the sitemap and covered by the rendered-site checks. Revisit the availability copy after a live rollout is confirmed.
 
+The listing and detail page now explain the white-label offering, Standard village and district dispatch thresholds in the documented pilot setup, and the separate Premium dispatch path. The detail page distinguishes pending phone saves from confirmed sync, describes per-order proof on grouped runs, and links Simulator access requests to the contact page. The whitepaper is held for later publication.
+
+Local production build, lint, TypeScript, 12 contact tests and 36 rendered-site checks passed, including the new navigation anchors and Simulator contact link. Browser verification is tracked through preview and CI.
+
 ### Products showcase layout
 
 Logistics and Quote My Job place the product overview above a separate row for their original visuals. The visual panels sit side by side from 760 px and stack in reading order below that width. TravelOps, Tokani Careers and the logistics detail page keep their existing layouts.

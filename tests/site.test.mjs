@@ -89,16 +89,20 @@ test('Logistics product is channel-independent and has no client showcase on Pro
   assert.match(home,/Explore logistics &amp; fulfilment/);
 });
 
-test('logistics details link to features, benefits and the offline rollout status', async () => {
+test('logistics details explain rural dispatch, offline rollout and Simulator access', async () => {
   const products = await (await fetch(base + '/products')).text();
   assert.match(products, /href="\/products\/logistics-fulfilment"/);
+  assert.match(products, /href="\/products\/logistics-fulfilment#simulator"/);
   const detail = await (await fetch(base + '/products/logistics-fulfilment')).text();
-  for (const anchor of ['offline-driver-mode', 'features', 'benefits']) {
+  for (const anchor of ['threshold-dispatch', 'offline-driver-mode', 'features', 'benefits', 'simulator']) {
     assert.ok(detail.includes(`href="#${anchor}"`));
     assert.ok(detail.includes(`id="${anchor}"`));
   }
   assert.match(detail, /being tested in the Simulator ahead of a live rollout/);
-  assert.match(detail, /href="\/contact"/);
+  assert.match(detail, /five distinct shoppers for a village or ten for a district/);
+  assert.match(detail, /Premium orders bypass the Standard threshold/);
+  assert.match(detail, /stay pending until the system confirms them/);
+  assert.match(detail, /href="\/contact">Request Simulator access<\/a>/);
 });
 
 test('creative visual stories retain accessible controls and honest product context', async()=>{

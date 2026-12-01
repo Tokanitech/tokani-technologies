@@ -27,7 +27,7 @@ export default function Products() {
               <h2>Logistics &amp; Fulfilment Management System</h2>
               <p className="lead">Every order channel. One delivery operation.</p>
               <p>
-                A last-mile delivery management platform for businesses that need
+                A white-label last-mile delivery platform for businesses that need
                 to organise, dispatch, track and document deliveries, whether they
                 operate their own fleet or fulfil orders for multiple merchants.
               </p>
@@ -52,7 +52,9 @@ export default function Products() {
                 </div>
               </div>
               <p className="muted">Orders are registered through structured intake. Direct integration with third-party sales channels is not implied and would require separate scoping.</p>
+              <p><strong>Rural dispatch.</strong> Group eligible Standard orders by village or district before releasing them. Premium orders follow a separate dispatch path.</p>
               <p><strong>Offline driver mode.</strong> In Simulator testing, drivers can prepare deliveries before leaving coverage and save proof of delivery on rural routes until they reconnect.</p>
+              <Link className="text-link" href="/products/logistics-fulfilment#simulator">Explore Simulator access</Link>
             </div>
           </div>
           <div className="product-showcase-visuals">

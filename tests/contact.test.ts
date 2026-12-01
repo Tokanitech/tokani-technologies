@@ -18,6 +18,14 @@ const payload = {
   details: "Test enquiry only",
   website: "",
 };
+const simulatorPayload = {
+  ...payload,
+  enquiryType: "simulator",
+  business: "Example Couriers",
+  phone: "",
+  service: "Simulator access for my team",
+  details: "We would like to try the dispatch workflow.",
+};
 function req(body: unknown = payload, origin = "https://www.tokani.com.fj") {
   return new Request("https://www.tokani.com.fj/api/contact", {
     method: "POST",
@@ -151,4 +159,36 @@ test("successful delivery escapes HTML and uses correct recipients and reply add
   assert.equal(sent[1].reply_to, "askme@tokani.com.fj");
   assert.ok(String(sent[0].html).includes("&lt;script&gt;"));
   assert.ok(!String(sent[0].html).includes("<script>"));
+});
+
+test("Simulator enquiries require a company and use their own request options", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  globalThis.fetch = async () => assert.fail("Invalid enquiries must never send email");
+  for (const body of [
+    { ...simulatorPayload, business: "  " },
+    { ...simulatorPayload, service: "TravelOps" },
+    { ...simulatorPayload, enquiryType: undefined },
+    { ...simulatorPayload, enquiryType: "unknown" },
+  ])
+    assert.equal((await POST(req(body))).status, 400);
+});
+
+test("Simulator enquiries record applicant details and send a specific acknowledgement", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  const sent: Record<string, unknown>[] = [];
+  globalThis.fetch = async (_input, init) => {
+    sent.push(JSON.parse(String(init?.body)));
+    return new Response("{}");
+  };
+  const response = await POST(req(simulatorPayload));
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true, confirmationSent: true });
+  assert.deepEqual(sent[0].to, ["askme@tokani.com.fj"]);
+  assert.equal(sent[0].reply_to, simulatorPayload.email);
+  assert.match(String(sent[0].subject), /^New Logistics Simulator enquiry — Example Couriers/);
+  for (const value of [simulatorPayload.name, simulatorPayload.business, simulatorPayload.email, simulatorPayload.service, simulatorPayload.details])
+    assert.ok(String(sent[0].text).includes(value));
+  assert.deepEqual(sent[1].to, [simulatorPayload.email]);
+  assert.match(String(sent[1].subject), /Logistics Simulator enquiry/);
+  assert.match(String(sent[1].text), /Logistics & Fulfilment — Simulator access for my team/);
 });

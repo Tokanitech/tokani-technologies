@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const base=process.env.TEST_BASE_URL||'http://localhost:3000';
-const pages=['/','/services','/services/website-development','/services/crm-workflows','/services/custom-systems','/products','/products/logistics-fulfilment','/our-work','/case-studies','/about','/contact','/privacy','/case-studies/unravel-viti','/case-studies/vatudei','/case-studies/dfc','/case-studies/jad','/case-studies/tala-leka'];
+const pages=['/','/services','/services/website-development','/services/crm-workflows','/services/custom-systems','/products','/products/logistics-fulfilment','/products/logistics-fulfilment/request-access','/our-work','/case-studies','/about','/contact','/privacy','/case-studies/unravel-viti','/case-studies/vatudei','/case-studies/dfc','/case-studies/jad','/case-studies/tala-leka'];
 const results=new Map();
 for(const path of pages){test(`${path}: rendered content, metadata and valid internal links`,async()=>{const r=await fetch(base+path);assert.equal(r.status,200);const html=await r.text();results.set(path,html);assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);const canonical=html.match(/rel="canonical" href="([^"]+)"/);assert.ok(canonical);assert.equal(new URL(canonical[1]).href,new URL(path,"https://www.tokani.com.fj").href);assert.match(html,/<meta name="description" content="[^"]+"/);assert.match(html,/<title>[^<]+<\/title>/);assert.ok(!html.includes('name="robots" content="noindex'));assert.match(html,/application\/ld\+json/);assert.ok(!html.includes('Zoho'));for(const match of html.matchAll(/href="(\/[^"?#]*)(?:[^"#]*)(?:#[^"]*)?"/g)){const href=match[1];if(href.startsWith('/_next')||href.startsWith('/brand')||href.startsWith('/portfolio'))continue;assert.ok(pages.includes(href),`unexpected internal link ${href}`);}assert.ok(!html.includes('/_vercel/insights/script.js'));});}
 test('sitemap lists every intended public page exactly once',async()=>{const r=await fetch(base+'/sitemap.xml');assert.equal(r.status,200);const s=await r.text();const urls=[...s.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,pages.length);assert.equal(new Set(urls).size,pages.length);for(const p of pages)assert.ok(urls.includes('https://www.tokani.com.fj'+(p==='/'?'':p)));});
@@ -89,16 +89,27 @@ test('Logistics product is channel-independent and has no client showcase on Pro
   assert.match(home,/Explore logistics &amp; fulfilment/);
 });
 
-test('logistics details link to features, benefits and the offline rollout status', async () => {
+test('logistics details explain rural dispatch, offline rollout and Simulator access', async () => {
   const products = await (await fetch(base + '/products')).text();
   assert.match(products, /href="\/products\/logistics-fulfilment"/);
+  assert.match(products, /href="\/products\/logistics-fulfilment#simulator"/);
   const detail = await (await fetch(base + '/products/logistics-fulfilment')).text();
-  for (const anchor of ['offline-driver-mode', 'features', 'benefits']) {
+  for (const anchor of ['threshold-dispatch', 'offline-driver-mode', 'features', 'benefits', 'simulator']) {
     assert.ok(detail.includes(`href="#${anchor}"`));
     assert.ok(detail.includes(`id="${anchor}"`));
   }
   assert.match(detail, /being tested in the Simulator ahead of a live rollout/);
-  assert.match(detail, /href="\/contact"/);
+  assert.match(detail, /five distinct shoppers for a village or ten for a district/);
+  assert.match(detail, /Premium orders bypass the Standard threshold/);
+  assert.match(detail, /stay pending until the system confirms them/);
+  assert.match(detail, /href="\/products\/logistics-fulfilment\/request-access">Request Simulator access<\/a>/);
+  const enquiry = await (await fetch(base + '/products/logistics-fulfilment/request-access')).text();
+  assert.match(enquiry, /<h1>Request Simulator access<\/h1>/);
+  assert.match(enquiry, /Company or organisation name/);
+  assert.match(enquiry, /required=""[^>]*name="business"|name="business"[^>]*required=""/);
+  assert.match(enquiry, /Simulator access for my team/);
+  assert.match(enquiry, /Guided walkthrough/);
+  assert.match(enquiry, /Question about the logistics system/);
 });
 
 test('creative visual stories retain accessible controls and honest product context', async()=>{

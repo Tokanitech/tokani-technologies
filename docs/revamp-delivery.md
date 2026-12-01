@@ -86,9 +86,3 @@ Verification completed on 19 September 2026: lint, TypeScript, production build,
 ## Logistics & Fulfilment product details
 
 The Products listing links to a dedicated product page with an offline workflow, feature summary and business benefits. The description is independent of client deployments and states that offline driver mode is in Simulator testing. The page is included in the sitemap and covered by the rendered-site checks. Revisit the availability copy after a live rollout is confirmed.
-
-### Product layout update
-
-The Products listing uses one five-step logistics workflow and one Quote My Job screenshot. Both features align copy and visuals at the top on desktop and place copy first on mobile. The logistics detail title wraps more compactly on desktop, and Feature summary now contains the six-channel intake explorer alongside the existing roles and offline content elsewhere on the page.
-
-Local verification passed for lint, TypeScript, the production build, 12 contact tests and 36 rendered-site tests. Chromium checks from 320 to 1440 px verified alignment, absence of horizontal overflow, product links, and keyboard activation of the channel explorer. Targeted accessibility checks passed at 390 and 1363 px. The Vercel preview and repository CI run on the review branch.

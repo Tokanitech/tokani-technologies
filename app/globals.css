@@ -1821,6 +1821,17 @@ a:hover {
 .project-editorial .project-card .project-meta .eyebrow { max-width: none; }
 .project-editorial .project-card h3 { font-size: clamp(24px,3vw,36px); }
 .project-editorial .project-card .text-link { justify-self: start; align-self: start; }
+.work-category .project-card > a { grid-template-rows: repeat(4, auto) 1fr; }
+.work-category .project-card > a > .project-image { grid-row: 1 / span 5; }
+.project-highlights {
+  margin: 0;
+  padding-left: 1.15em;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.project-highlights li + li { margin-top: 6px; }
+.project-highlights li::marker { color: var(--blue); }
 .project-editorial .project-card:nth-child(even) > a { grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); }
 .project-editorial .project-card:nth-child(even) > a > .project-image { grid-column: 2; }
 .project-editorial .project-card:nth-child(even) > a > :not(.project-image) { grid-column: 1; }

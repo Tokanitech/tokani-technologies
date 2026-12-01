@@ -1899,11 +1899,25 @@ a:hover {
 .product-orbit .connected-art { width: min(100%, 310px); }
 .product-feature { padding-bottom: 78px; margin-bottom: 78px; }
 .product-feature .project-image { border: 0; padding: 0; border-radius: 18px; overflow: hidden; background: transparent; box-shadow: 0 12px 30px #10282e12; }
-#logistics-fulfilment.product-feature,
-.quote-feature { align-items: start; }
-.quote-feature > .project-image { order: 2; }
-.logistics-product-visual { min-width: 0; }
-.logistics-product-visual .connected-story { margin-top: 0; }
+.product-showcase { display: block; }
+.logistics-overview { display: grid; gap: 24px; }
+.logistics-overview .two-col { margin-top: 0; }
+.logistics-overview .button { margin-top: 20px; }
+.quote-overview { max-width: 69ch; }
+.product-showcase-visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.product-showcase-visuals > :is(.connected-story, .logistics-channel-flow) { margin: 0; padding: 0; }
+@media (min-width: 760px) {
+  .logistics-overview { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 52px; }
+  .product-showcase-visuals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px; }
+}
 .logistics-intake { border-radius: 999px; max-width: 270px; margin-inline: auto; }
 .service-delivery-story { position: relative; display: block; margin-top: 52px; }
 .service-delivery-story::before { content: ""; position: absolute; top: 28px; bottom: 28px; left: 24px; border-left: 2px dashed var(--sky); }
@@ -1931,7 +1945,6 @@ a:hover {
 .tala-flow li .eyebrow { position: absolute; left: 0; top: 16px; display: grid; place-items: center; width: 42px; height: 42px; border: 2px solid var(--blue); border-radius: 50%; }
 @media (max-width:760px) {
   .home-hero::before { top: auto; bottom: 0; width: 100%; height: 44%; }
-  .quote-feature > .project-image { order: 0; }
   .process-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .values-grid { grid-template-columns: 1fr; }
   .editorial-related .related-case-card { display: block; }
@@ -1939,8 +1952,7 @@ a:hover {
   .tala-flow { grid-template-columns: 1fr; }
 }
 
-.quote-feature > .quote-visual { order: 2; min-width: 0; }
-.quote-illustration { margin: 22px 0 0; padding: 18px 0; border-top: 1px solid var(--line); }
+.quote-illustration { margin: 0; min-width: 0; }
 .quote-illustration figcaption { color: var(--muted); font-size: 12px; }
 .quote-cost-total { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 12px 0; }
 .quote-cost-total strong { font-size: clamp(24px,3vw,36px); color: var(--black); }
@@ -1952,4 +1964,3 @@ a:hover {
 .quote-illustration input { display: block; width: 100%; accent-color: var(--blue); margin: 8px 0 0; min-height: 30px; }
 .quote-illustration p { font-size: 12px; color: var(--muted); }
 @media(prefers-reduced-motion: no-preference) { .quote-cost-bar span { transition: flex .25s ease; } }
-@media(max-width:760px) { .quote-feature > .quote-visual { order: 0; } }

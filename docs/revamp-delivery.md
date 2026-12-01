@@ -86,3 +86,9 @@ Verification completed on 19 September 2026: lint, TypeScript, production build,
 ## Logistics & Fulfilment product details
 
 The Products listing links to a dedicated product page with an offline workflow, feature summary and business benefits. The description is independent of client deployments and states that offline driver mode is in Simulator testing. The page is included in the sitemap and covered by the rendered-site checks. Revisit the availability copy after a live rollout is confirmed.
+
+### Products showcase layout
+
+Logistics and Quote My Job place the product overview above a separate row for their original visuals. The visual panels sit side by side from 760 px and stack in reading order below that width. TravelOps, Tokani Careers and the logistics detail page keep their existing layouts.
+
+Local verification passed for the production build, lint, TypeScript, 12 contact tests and 36 rendered-site tests. Chromium checks at nine widths from 320 to 1440 px verified the reading order, both visual layouts, keyboard operation of the channel selector and calculator, and navigation to the logistics detail page. The production merge follows preview review.

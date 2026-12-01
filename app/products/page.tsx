@@ -20,30 +20,42 @@ export default function Products() {
         description="Our products and platforms tackle specific problems in Fiji. We distinguish public tools, client deployments and products in development, so you know what to expect."
       />
       <section className="section wrap compact-top">
-        <article className="product-feature" id="logistics-fulfilment">
-          <div>
-            <span className="status">Business platform · Controlled rollout</span>
-            <h2>Logistics &amp; Fulfilment Management System</h2>
-            <p className="lead">Every order channel. One delivery operation.</p>
-            <p>
-              A last-mile delivery management platform for businesses that need
-              to organise, dispatch, track and document deliveries, whether they
-              operate their own fleet or fulfil orders for multiple merchants.
-            </p>
-            <p>
-              Orders can be registered from online stores, phone calls, emails,
-              social media, messaging apps or in-store sales. An e-commerce
-              website is not required.
-            </p>
-            <div className="two-col">
-              <div><h3>Delivery businesses</h3><p>Manage merchant accounts, delivery assignments, drivers, exceptions and reconciliation.</p></div>
-              <div><h3>Retailers &amp; other businesses</h3><p>Register orders, follow delivery outcomes and access delivery evidence and statements.</p></div>
+        <article className="product-feature product-showcase" id="logistics-fulfilment">
+          <div className="logistics-overview">
+            <div>
+              <span className="status">Business platform · Controlled rollout</span>
+              <h2>Logistics &amp; Fulfilment Management System</h2>
+              <p className="lead">Every order channel. One delivery operation.</p>
+              <p>
+                A last-mile delivery management platform for businesses that need
+                to organise, dispatch, track and document deliveries, whether they
+                operate their own fleet or fulfil orders for multiple merchants.
+              </p>
+              <p>
+                Orders can be registered from online stores, phone calls, emails,
+                social media, messaging apps or in-store sales. An e-commerce
+                website is not required.
+              </p>
+              <Link className="button" href="/products/logistics-fulfilment">
+                Explore features and benefits ↗
+              </Link>
             </div>
-            <p className="muted">Orders are registered through structured intake. Direct integration with third-party sales channels is not implied and would require separate scoping.</p>
-            <p><strong>Offline driver mode.</strong> In Simulator testing, drivers can prepare deliveries before leaving coverage and save proof of delivery on rural routes until they reconnect.</p>
-            <Link className="button" href="/products/logistics-fulfilment">Explore features and benefits ↗</Link>
+            <div>
+              <div className="two-col">
+                <div>
+                  <h3>Delivery businesses</h3>
+                  <p>Manage merchant accounts, delivery assignments, drivers, exceptions and reconciliation.</p>
+                </div>
+                <div>
+                  <h3>Retailers &amp; other businesses</h3>
+                  <p>Register orders, follow delivery outcomes and access delivery evidence and statements.</p>
+                </div>
+              </div>
+              <p className="muted">Orders are registered through structured intake. Direct integration with third-party sales channels is not implied and would require separate scoping.</p>
+              <p><strong>Offline driver mode.</strong> In Simulator testing, drivers can prepare deliveries before leaving coverage and save proof of delivery on rural routes until they reconnect.</p>
+            </div>
           </div>
-          <div className="logistics-product-visual">
+          <div className="product-showcase-visuals">
             <ConnectedStory centre="Intake" caption="Different channels · One structured intake" items={["Online stores","Phone calls","Email","Social media","Messaging apps","In-store sales"].map(name=>({name,detail:"Register the order through structured intake, then manage it in the same delivery workflow."}))} />
             <div className="logistics-channel-flow" aria-label="Order channels feed a common delivery management workflow">
               <p className="eyebrow">Orders from any channel</p>
@@ -137,12 +149,8 @@ export default function Products() {
             </a>
           </div>
         </article>
-        <article className="product-feature quote-feature">
-          <div className="quote-visual"><ProjectImage
-            src="/portfolio/portfolio-quote-my-job.svg"
-            alt="Quote My Job costing tool"
-          /><QuoteIllustration /></div>
-          <div>
+        <article className="product-feature product-showcase">
+          <div className="quote-overview">
             <span className="status">Public tool</span>
             <h2>Quote My Job</h2>
             <p>
@@ -163,6 +171,13 @@ export default function Products() {
               Explore Quote My Job ↗
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
+          </div>
+          <div className="product-showcase-visuals">
+            <ProjectImage
+              src="/portfolio/portfolio-quote-my-job.svg"
+              alt="Quote My Job costing tool"
+            />
+            <QuoteIllustration />
           </div>
         </article>
         <aside className="notice">

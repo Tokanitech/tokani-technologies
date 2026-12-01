@@ -3,10 +3,11 @@
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { recordEnquiry } from "./components/measurement";
+import { simulatorRequestTypes } from "./lib/simulator-enquiry";
 
 const recipient = "askme@tokani.com.fj";
 
-export default function ContactForm() {
+export default function ContactForm({ simulator = false }: { simulator?: boolean }) {
   const submitting = useRef(false);
   const [preferredContact, setPreferredContact] = useState("Email");
   const [status, setStatus] = useState<
@@ -26,11 +27,13 @@ export default function ContactForm() {
     const service = String(form.get("service") || "").trim();
     const contact = String(form.get("contact") || "").trim();
     const details = String(form.get("details") || "").trim();
-    const subject = `New Tokani enquiry — ${business || name} — ${service}`;
+    const subject = simulator
+      ? `Logistics Simulator enquiry — ${business} — ${service}`
+      : `New Tokani enquiry — ${business || name} — ${service}`;
     const body = [
       "Bula Tokani,",
       "",
-      "I would like to discuss a project.",
+      simulator ? "I have an enquiry about Logistics & Fulfilment." : "I would like to discuss a project.",
       "",
       `Name: ${name}`,
       `Business: ${business || "Not provided"}`,
@@ -39,7 +42,7 @@ export default function ContactForm() {
       `Service: ${service}`,
       `Preferred contact: ${contact}`,
       "",
-      "Project details:",
+      simulator ? "Enquiry details:" : "Project details:",
       details,
     ].join("\n");
 
@@ -49,6 +52,7 @@ export default function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          enquiryType: simulator ? "simulator" : undefined,
           name,
           business,
           email,
@@ -90,6 +94,7 @@ export default function ContactForm() {
   return (
     <form
       className="contact-form"
+      method="post"
       onSubmit={submitEnquiry}
       aria-busy={status === "sending"}
     >
@@ -104,8 +109,8 @@ export default function ContactForm() {
           <input name="name" maxLength={120} autoComplete="name" required />
         </label>
         <label>
-          <span className="form-label">Business name (optional)</span>
-          <input name="business" maxLength={160} autoComplete="organization" />
+          <span className="form-label">{simulator ? "Company or organisation name" : "Business name (optional)"}</span>
+          <input name="business" maxLength={160} autoComplete="organization" required={simulator} />
         </label>
       </div>
       <div className="form-row">
@@ -136,16 +141,20 @@ export default function ContactForm() {
       </div>
       <div className="form-row">
         <label>
-          <span className="form-label">What do you need?</span>
+          <span className="form-label">{simulator ? "What are you enquiring about?" : "What do you need?"}</span>
           <select name="service" required defaultValue="">
             <option value="" disabled>
-              Select a service
+              {simulator ? "Select an enquiry type" : "Select a service"}
             </option>
-            <option>Yavu — Website foundation</option>
-            <option>Tubu — Website and CRM</option>
-            <option>Qaqa — Custom system</option>
-            <option>TravelOps</option>
-            <option>Not sure yet</option>
+            {simulator ? simulatorRequestTypes.map((type) => <option key={type}>{type}</option>) : (
+              <>
+                <option>Yavu — Website foundation</option>
+                <option>Tubu — Website and CRM</option>
+                <option>Qaqa — Custom system</option>
+                <option>TravelOps</option>
+                <option>Not sure yet</option>
+              </>
+            )}
           </select>
         </label>
         <label>
@@ -158,12 +167,12 @@ export default function ContactForm() {
         </label>
       </div>
       <label>
-        Tell us about the project
+        {simulator ? "Tell us how you handle deliveries or what you’d like to try" : "Tell us about the project"}
         <textarea
           name="details"
           maxLength={4000}
           rows={5}
-          placeholder="What would you like to make easier?"
+          placeholder={simulator ? "For example, where you deliver or what you want to test with your team." : "What would you like to make easier?"}
           required
         />
       </label>
@@ -173,7 +182,7 @@ export default function ContactForm() {
           type="submit"
           disabled={status === "sending"}
         >
-          {status === "sending" ? "Sending…" : "Send my enquiry"}{" "}
+          {status === "sending" ? "Sending…" : simulator ? "Send Simulator enquiry" : "Send my enquiry"}{" "}
           <span aria-hidden="true">→</span>
         </button>
         <p>We normally respond within one business day.</p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Breadcrumbs, Cta, PageIntro } from "../../components/ui";
+import { Breadcrumbs, PageIntro } from "../../components/ui";
 import { pageMetadata } from "../../lib/seo";
+import { simulatorEnquiryPath } from "../../lib/simulator-enquiry";
 import styles from "./logistics.module.css";
 import DeliveryStory from "./delivery-story";
 import ConnectedStory from "../../components/connected-story";
@@ -160,11 +161,9 @@ export default function LogisticsFulfilment() {
         </div>
         <div>
           <p>Practise entering and assigning an order, capturing proof in the Driver app, and checking what reaches dispatch after the driver reconnects. Your team can also rehearse partial deliveries and returns.</p>
-          <Link className="text-link" href="/contact">Request Simulator access</Link>
+          <Link className="button" href={simulatorEnquiryPath}>Request Simulator access</Link>
         </div>
       </section>
-
-      <Cta title="Let’s talk about your delivery operation." />
     </>
   );
 }

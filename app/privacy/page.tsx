@@ -20,10 +20,11 @@ export default function Privacy() {
       <article className="wrap prose section compact-top">
         <h2>What you provide</h2>
         <p>
-          The enquiry form asks for your name, email, phone or WhatsApp number,
-          service interest, preferred contact method and project details.
-          Business name is optional. Please avoid including sensitive documents,
-          passwords or information about other people.
+          Our enquiry forms ask for your name, email, preferred contact method
+          and details about your enquiry. A phone number is required if you
+          prefer a phone or WhatsApp reply. The Logistics Simulator form also
+          requires your company or organisation name. Please leave out sensitive
+          documents, passwords and information about other people.
         </p>
         <h2>Why we use it</h2>
         <p>

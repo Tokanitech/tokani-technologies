@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const base=process.env.TEST_BASE_URL||"http://127.0.0.1:3000";
-const routes=["/","/services","/services/website-development","/services/crm-workflows","/services/custom-systems","/products","/products/logistics-fulfilment","/our-work","/case-studies","/about","/contact","/privacy","/case-studies/unravel-viti","/case-studies/vatudei","/case-studies/dfc","/case-studies/jad","/case-studies/tala-leka"];
+const routes=["/","/services","/services/website-development","/services/crm-workflows","/services/custom-systems","/products","/products/logistics-fulfilment","/products/logistics-fulfilment/request-access","/our-work","/case-studies","/about","/contact","/privacy","/case-studies/unravel-viti","/case-studies/vatudei","/case-studies/dfc","/case-studies/jad","/case-studies/tala-leka"];
 const failures=[]; let scanned=0;
 const diagnostics=[];
 const navigation=[];
@@ -100,7 +100,8 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1440]]
   const page=await context.newPage();
   const tracker=monitor(page);
   let completed=0;
-  const journey=[["/services","nav[aria-label=\"Main navigation\"] a[href=\"/services\"]"],["/services/website-development",".comparison-pricing a[href=\"/services/website-development\"]"],["/products","nav[aria-label=\"Main navigation\"] a[href=\"/products\"]"],["/products/logistics-fulfilment","main a[href=\"/products/logistics-fulfilment\"]"],["/contact","nav[aria-label=\"Main navigation\"] a[href=\"/contact\"]"]];
+  const enquiryPath="/products/logistics-fulfilment/request-access";
+  const journey=[["/services","nav[aria-label=\"Main navigation\"] a[href=\"/services\"]"],["/services/website-development",".comparison-pricing a[href=\"/services/website-development\"]"],["/products","nav[aria-label=\"Main navigation\"] a[href=\"/products\"]"],["/products/logistics-fulfilment","main a[href=\"/products/logistics-fulfilment\"]"],[enquiryPath,"main a[href=\""+enquiryPath+"\"]"],["/contact","nav[aria-label=\"Main navigation\"] a[href=\"/contact\"]"]];
   try{
    await page.goto(base+"/",{waitUntil:"load"});
    for(const [destination,selector] of journey){
@@ -114,18 +115,34 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1440]]
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--max").trim()),"1200px");
     completed++;
    }
-   await page.goBack(); await page.waitForURL(url=>url.pathname==="/products/logistics-fulfilment"); await page.locator("main h1").waitFor(); completed++;
+   await page.goBack(); await page.waitForURL(url=>url.pathname===enquiryPath); await page.locator("main h1").waitFor(); completed++;
+   let submission;
+   await page.route("**/api/contact", async route=>{
+    submission=route.request().postDataJSON();
+    await route.fulfill({json:{ok:true,confirmationSent:true}});
+   });
+   await page.getByRole("textbox",{name:"Your name"}).fill("Example Applicant");
+   await page.getByRole("textbox",{name:"Company or organisation name"}).fill("Example Couriers");
+   await page.getByRole("textbox",{name:"Email address"}).fill("applicant@example.com");
+   await page.getByRole("combobox",{name:"What are you enquiring about?"}).selectOption("Guided walkthrough");
+   await page.locator('textarea[name="details"]').fill("We want to practise rural dispatch.");
+   await page.getByRole("button",{name:"Send Simulator enquiry"}).click();
+   await page.getByText("Vinaka—your enquiry has been sent.",{exact:true}).waitFor();
+   assert.equal(submission.enquiryType,"simulator");
+   assert.equal(submission.business,"Example Couriers");
+   assert.equal(submission.service,"Guided walkthrough");
+   completed++;
    const pending=await tracker.settle();
    const details={requestFailures:tracker.requestFailures,pageErrors:tracker.pageErrors,httpFailures:tracker.httpFailures,pending};
    if(Object.values(details).some(v=>v.length))record(name,width,"navigation-journey","navigation-runtime",details);
   }catch(e){record(name,width,"navigation-journey","navigation-execution",String(e));}
-  navigation.push({browser:name,width,completed,expected:6});
+  navigation.push({browser:name,width,completed,expected:8});
   await context.close();
  }
  }finally{await browser.close();}
 }
-await writeFile("visual-audit-evidence/results.json",JSON.stringify({scanned,expected:119,navigation,failures,diagnostics},null,2));
-console.log(JSON.stringify({scanned,expected:119,navigation,failures,diagnostics},null,2));
-assert.equal(scanned,119,"All route/viewport combinations must execute");
-assert.equal(navigation.reduce((sum,x)=>sum+x.completed,0),24,"All user-driven navigation steps must complete");
+await writeFile("visual-audit-evidence/results.json",JSON.stringify({scanned,expected:126,navigation,failures,diagnostics},null,2));
+console.log(JSON.stringify({scanned,expected:126,navigation,failures,diagnostics},null,2));
+assert.equal(scanned,126,"All route/viewport combinations must execute");
+assert.equal(navigation.reduce((sum,x)=>sum+x.completed,0),32,"All user-driven navigation and enquiry steps must complete");
 assert.equal(failures.length,0,"Visual/accessibility audit has unresolved findings");

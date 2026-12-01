@@ -1,3 +1,5 @@
+import { simulatorRequestTypes } from "../../lib/simulator-enquiry.ts";
+
 const recipient = "askme@tokani.com.fj";
 const fallbackFrom = "Tokani Technologies <askme@tokani.com.fj>";
 const replyTo = "askme@tokani.com.fj";
@@ -144,6 +146,7 @@ const services = new Set([
   "Not sure yet",
 ]);
 const contacts = new Set(["Email", "Phone call", "WhatsApp"]);
+const simulatorServices = new Set<string>(simulatorRequestTypes);
 const limits: Record<string, number> = {
   name: 120,
   business: 160,
@@ -228,6 +231,9 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid enquiry." }, { status: 400 });
   if (typeof payload.website === "string" && payload.website.trim())
     return Response.json({ ok: true, confirmationSent: false });
+  const simulator = payload.enquiryType === "simulator";
+  if (payload.enquiryType !== undefined && !simulator)
+    return Response.json({ error: "Invalid enquiry type." }, { status: 400 });
   for (const [key, maximum] of Object.entries(limits)) {
     if (
       payload[key] !== undefined &&
@@ -248,10 +254,11 @@ export async function POST(request: Request) {
   const details = clean(payload.details, 4000);
   if (
     !name ||
+    (simulator && !business) ||
     !email ||
     (contact !== "Email" && !phone) ||
     !details ||
-    !services.has(service) ||
+    !(simulator ? simulatorServices : services).has(service) ||
     !contacts.has(contact) ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     /[\r\n]/.test(name + business + phone)
@@ -268,6 +275,10 @@ export async function POST(request: Request) {
       { status: 503 },
     );
   const from = process.env.CONTACT_FROM_EMAIL || fallbackFrom;
+  const heading = simulator ? "New Logistics Simulator enquiry" : "New Tokani website enquiry";
+  const subject = simulator ? heading : "New Tokani enquiry";
+  const detailsLabel = simulator ? "Enquiry details" : "Project details";
+  const confirmationService = simulator ? `Logistics & Fulfilment — ${service}` : service;
   const safe = Object.fromEntries(
     Object.entries({
       name,
@@ -283,9 +294,9 @@ export async function POST(request: Request) {
     from,
     to: [recipient],
     reply_to: email,
-    subject: `New Tokani enquiry — ${business || name} — ${service}`,
+    subject: `${subject} — ${business || name} — ${service}`,
     text: [
-      "New Tokani website enquiry",
+      heading,
       "",
       `Name: ${name}`,
       `Business: ${business || "Not provided"}`,
@@ -294,10 +305,10 @@ export async function POST(request: Request) {
       `Service: ${service}`,
       `Preferred contact: ${contact}`,
       "",
-      "Project details:",
+      `${detailsLabel}:`,
       details,
     ].join("\n"),
-    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;color:#222"><h1>New Tokani website enquiry</h1><p><strong>Name:</strong> ${safe.name}</p><p><strong>Business:</strong> ${safe.business}</p><p><strong>Email:</strong> ${safe.email}</p><p><strong>Phone:</strong> ${safe.phone}</p><p><strong>Service:</strong> ${safe.service}</p><p><strong>Preferred contact:</strong> ${safe.contact}</p><h2>Project details</h2><p style="white-space:pre-wrap">${safe.details}</p></div>`,
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;color:#222"><h1>${heading}</h1><p><strong>Name:</strong> ${safe.name}</p><p><strong>Business:</strong> ${safe.business}</p><p><strong>Email:</strong> ${safe.email}</p><p><strong>Phone:</strong> ${safe.phone}</p><p><strong>Service:</strong> ${safe.service}</p><p><strong>Preferred contact:</strong> ${safe.contact}</p><h2>${detailsLabel}</h2><p style="white-space:pre-wrap">${safe.details}</p></div>`,
   });
   if (!notificationSent)
     return Response.json({ error: "Email delivery failed." }, { status: 502 });
@@ -305,9 +316,9 @@ export async function POST(request: Request) {
     from,
     to: [email],
     reply_to: replyTo,
-    subject: "Vinaka — we’ve received your Tokani enquiry",
-    text: confirmationText({ name, business, service, contact }),
-    html: confirmationHtml({ name, business, service, contact }),
+    subject: simulator ? "Vinaka — we’ve received your Logistics Simulator enquiry" : "Vinaka — we’ve received your Tokani enquiry",
+    text: confirmationText({ name, business, service: confirmationService, contact }),
+    html: confirmationHtml({ name, business, service: confirmationService, contact }),
   });
   return Response.json({ ok: true, confirmationSent });
 }

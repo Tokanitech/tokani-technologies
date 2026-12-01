@@ -151,7 +151,12 @@ export const projects = [
   "description": "A connected last-mile fulfilment management platform developed for Unravel Viti, with management, merchant and driver applications.",
   "href": "/case-studies/tala-leka",
   "external": false,
-  "label": "Explore the system"
+  "label": "Explore the system",
+    highlights: [
+      { feature: "Dispatch & merchant access", benefit: "Coordinate orders and driver assignments while merchants follow their own deliveries." },
+      { feature: "Digital proof of delivery", benefit: "Record handovers with photos and recipient signatures where required." },
+      { feature: "Delivery reports & statements", benefit: "Review exceptions and reconcile completed work by merchant." },
+    ],
 },
   {
     slug: "unravel-viti",
@@ -164,6 +169,11 @@ export const projects = [
     href: "/case-studies/unravel-viti",
     external: false,
     label: "Read the case study",
+    highlights: [
+      { feature: "Experience & transfer pages", benefit: "Give visitors clear starting points for cultural experiences and transport." },
+      { feature: "Responsive photo galleries", benefit: "Show authentic client photography in layouts suited to phones and desktops." },
+      { feature: "Enquiry paths", benefit: "Help visitors contact Unravel about the experience or transfer they are considering." },
+    ],
   },
   {
     slug: "vatudei",
@@ -176,6 +186,10 @@ export const projects = [
     href: "/case-studies/vatudei",
     external: false,
     label: "Explore the project",
+    highlights: [
+      { feature: "Three-step Visa Navigator", benefit: "Guides customers toward a relevant support service based on their destination, visa category and circumstances." },
+      { feature: "Mobile service navigation", benefit: "Helps customers arriving from social links find the right service and know what to enquire about." },
+    ],
   },
   {
     slug: "dfc",
@@ -188,6 +202,11 @@ export const projects = [
     href: "/case-studies/dfc",
     external: false,
     label: "Read the case study",
+    highlights: [
+      { feature: "Fare Pick Helper", benefit: "Compare baggage, flexibility and refund trade-offs for selected airlines before requesting a quote." },
+      { feature: "Enquiries with fare context", benefit: "Carry selected airline and fare preferences into the conversation with DFC." },
+      { feature: "Before You Travel Planner", benefit: "Check trip preparations and pick up where you left off in the same browser." },
+    ],
   },
   {
     slug: "jad",
@@ -200,6 +219,11 @@ export const projects = [
     href: "/case-studies/jad",
     external: false,
     label: "Read the case study",
+    highlights: [
+      { feature: "Specialist service pages", benefit: "Help corporate, group, medical and visa customers find the right service and consultant." },
+      { feature: "Eight enquiry journeys", benefit: "Send enquiries to reservations through Resend and acknowledge receipt with branded emails." },
+      { feature: "Cloudflare Turnstile", benefit: "Helps limit automated form spam before enquiries reach the team." },
+    ],
   },
   {
     slug: "macquarie",
@@ -212,6 +236,10 @@ export const projects = [
     href: "https://macquarie-travel-site.vercel.app",
     external: true,
     label: "View the website",
+    highlights: [
+      { feature: "Dedicated service pages", benefit: "Help customers find corporate, visa, medical and group travel assistance." },
+      { feature: "Corporate consultation pathway", benefit: "Give businesses a clear way to contact the team about their travel needs." },
+    ],
   },
   {
     slug: "careers",
@@ -224,6 +252,10 @@ export const projects = [
     href: "https://careers.tokani.com.fj",
     external: true,
     label: "Explore Careers",
+    highlights: [
+      { feature: "School subject matching", benefit: "Explore careers related to the subjects students already study or are considering." },
+      { feature: "Fiji study pathways", benefit: "Identify programme options to discuss with parents, teachers or institutions." },
+    ],
   },
   {
     slug: "quote-my-job",
@@ -236,6 +268,10 @@ export const projects = [
     href: "https://quotemyjob.tokani.com.fj",
     external: true,
     label: "Explore the tool",
+    highlights: [
+      { feature: "Job cost breakdown", benefit: "Bring labour, materials and other job costs into one calculation in FJD." },
+      { feature: "Pricing estimates", benefit: "Compare estimated job cost with a suggested quote before deciding what to charge." },
+    ],
   },
   {
     slug: "fnu",
@@ -248,6 +284,10 @@ export const projects = [
     href: "https://fnu-careers-app.vercel.app",
     external: true,
     label: "View the demonstration",
+    highlights: [
+      { feature: "Programme navigation", benefit: "Demonstrates how prospective students could explore FNU study options in one place." },
+      { feature: "Careers and study guidance", benefit: "Gives students a starting point for questions to confirm directly with FNU." },
+    ],
   },
 ];
 export const caseStudies: Record<

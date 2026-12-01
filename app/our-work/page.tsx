@@ -67,7 +67,7 @@ export default function Work() {
           <div className="project-editorial">
             {group.slugs.map((slug) => {
               const project = projects.find((project) => project.slug === slug);
-              return project ? <ProjectCard key={project.slug} project={project} /> : null;
+              return project ? <ProjectCard key={project.slug} project={project} showHighlights /> : null;
             })}
           </div>
         </section>

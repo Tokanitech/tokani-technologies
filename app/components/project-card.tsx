@@ -3,8 +3,10 @@ import { ProjectImage } from "./ui";
 import { projects } from "../lib/content";
 export default function ProjectCard({
   project,
+  showHighlights = false,
 }: {
   project: (typeof projects)[number];
+  showHighlights?: boolean;
 }) {
   return (
     <article className="project-card">
@@ -24,6 +26,13 @@ export default function ProjectCard({
         </div>
         <h3>{project.name}</h3>
         <p>{project.description}</p>
+        {showHighlights && (
+          <ul className="project-highlights">
+            {project.highlights.map(({ feature, benefit }) => (
+              <li key={feature}><strong>{feature}.</strong> {benefit}</li>
+            ))}
+          </ul>
+        )}
         <span className="text-link">
           {project.label} <span aria-hidden="true">↗</span>
         </span>

@@ -159,6 +159,7 @@ test("successful delivery escapes HTML and uses correct recipients and reply add
   assert.equal(sent[1].reply_to, "askme@tokani.com.fj");
   assert.ok(String(sent[0].html).includes("&lt;script&gt;"));
   assert.ok(!String(sent[0].html).includes("<script>"));
+  assert.match(String(sent[1].html), /Vinaka, &lt;b&gt;Client&lt;\/b&gt;\./);
 });
 
 test("Simulator enquiries require a company and use their own request options", async () => {
@@ -191,4 +192,13 @@ test("Simulator enquiries record applicant details and send a specific acknowled
   assert.deepEqual(sent[1].to, [simulatorPayload.email]);
   assert.match(String(sent[1].subject), /Logistics Simulator enquiry/);
   assert.match(String(sent[1].text), /Logistics & Fulfilment — Simulator access for my team/);
+  assert.match(String(sent[1].html), /src="https:\/\/www\.tokani\.com\.fj\/brand\/tokani-email-logo\.png"[^>]*alt="Tokani Technologies"/);
+  assert.match(String(sent[1].html), /href="mailto:askme@tokani\.com\.fj"/);
+  assert.match(String(sent[1].html), /href="tel:\+6799021622"/);
+  for (const format of ["html", "text"]) {
+    assert.match(String(sent[1][format]), /Tokani Enquiries Team/);
+    assert.match(String(sent[1][format]), /Tokani Technologies Pte Ltd/);
+    assert.match(String(sent[1][format]), /Your friend in technology\./);
+    assert.match(String(sent[1][format]), /https:\/\/www\.tokani\.com\.fj/);
+  }
 });

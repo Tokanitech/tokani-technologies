@@ -93,6 +93,8 @@ The Simulator request button leads to a dedicated logistics enquiry page. The fo
 
 Local production build, lint, TypeScript, 14 contact tests and 37 rendered-site checks passed. Email tests use mocked delivery. The browser audit covers navigation to the dedicated form and submission with an intercepted email request.
 
+Customer acknowledgements use the approved Tokani logo and colours, with a Tokani Enquiries Team signature for the shared mailbox. Both HTML and plain text include the company name, enquiry email, phone, website and motto. The production build, local rendered-site checks and acknowledgement tests passed, and the build served the approved PNG logo.
+
 ### Products showcase layout
 
 Logistics and Quote My Job place the product overview above a separate row for their original visuals. The visual panels sit side by side from 760 px and stack in reading order below that width. TravelOps, Tokani Careers and the logistics detail page keep their existing layouts.

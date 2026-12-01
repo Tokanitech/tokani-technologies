@@ -3,6 +3,10 @@ import { simulatorRequestTypes } from "../../lib/simulator-enquiry.ts";
 const recipient = "askme@tokani.com.fj";
 const fallbackFrom = "Tokani Technologies <askme@tokani.com.fj>";
 const replyTo = "askme@tokani.com.fj";
+const websiteUrl = "https://www.tokani.com.fj";
+const phone = { href: "+6799021622", label: "+679 902 1622" };
+const enquiriesTeam = "Tokani Enquiries Team";
+const companyName = "Tokani Technologies Pte Ltd";
 
 function clean(value: unknown, maximum = 2000) {
   return String(value ?? "")
@@ -47,11 +51,13 @@ function confirmationHtml({
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background:#F2F2F2;">
       <tr>
         <td align="center" style="padding-top:32px;padding-right:16px;padding-bottom:32px;padding-left:16px;">
-          <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border-collapse:collapse;">
+          <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border-collapse:collapse;">
             <tr>
-              <td bgcolor="#111111" style="background-color:#111111;padding-top:26px;padding-right:30px;padding-bottom:24px;padding-left:30px;">
-                <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:700;color:#4DB6E2;letter-spacing:1px;text-transform:uppercase;">TOKANI TECHNOLOGIES</p>
-                <p style="margin-top:8px;margin-right:0;margin-bottom:0;margin-left:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#D9B493;">Your friend in technology.</p>
+              <td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:22px 24px 18px;border-top:5px solid #4DB6E2;border-bottom:1px solid #E8DED3;">
+                <a href="${websiteUrl}" style="display:inline-block;color:#111111;text-decoration:none;">
+                  <img src="${websiteUrl}/brand/tokani-email-logo.png" width="210" height="96" alt="Tokani Technologies" style="display:block;width:210px;max-width:100%;height:auto;border:0;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:700;color:#111111;">
+                </a>
               </td>
             </tr>
             <tr>
@@ -69,7 +75,7 @@ function confirmationHtml({
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;border-top:1px solid #E4E4E4;">
                   <tr>
                     <td style="padding-top:18px;padding-right:0;padding-bottom:8px;padding-left:0;">
-                      <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;font-weight:700;color:#1782C6;text-transform:uppercase;letter-spacing:.6px;">Enquiry summary</p>
+                      <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:700;color:#8B5E34;text-transform:uppercase;letter-spacing:.6px;">Enquiry summary</p>
                     </td>
                   </tr>
                   <tr>
@@ -96,11 +102,19 @@ function confirmationHtml({
               </td>
             </tr>
             <tr>
-              <td bgcolor="#F7F3EE" style="background-color:#F7F3EE;padding-top:20px;padding-right:30px;padding-bottom:20px;padding-left:30px;border-top:1px solid #E8DED3;">
-                <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#5D5146;">Built in Fiji. Built for the way we do business.</p>
+              <td bgcolor="#F7F3EE" style="background-color:#F7F3EE;padding:20px 24px;border-top:3px solid #8B5E34;">
+                <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#111111;">Kind regards,<br><strong>${enquiriesTeam}</strong><br>${companyName}</p>
+                <p style="margin:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:22px;color:#111111;">
+                  <a href="mailto:${replyTo}" style="color:#155A81;text-decoration:underline;">${replyTo}</a><br>
+                  <a href="tel:${phone.href}" style="color:#155A81;text-decoration:underline;">${phone.label}</a><br>
+                  <a href="${websiteUrl}" style="color:#155A81;text-decoration:underline;">www.tokani.com.fj</a>
+                </p>
+                <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;font-weight:700;color:#8B5E34;">Your friend in technology.</p>
+                <p style="margin:4px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#5D5146;">Built in Fiji. Built for the way we do business.</p>
               </td>
             </tr>
           </table>
+          <!--[if mso]></td></tr></table><![endif]-->
         </td>
       </tr>
     </table>
@@ -131,7 +145,13 @@ function confirmationText({
     "",
     "If you need to add anything before we reply, just respond to this email.",
     "",
-    "Tokani Technologies",
+    "Kind regards,",
+    enquiriesTeam,
+    companyName,
+    replyTo,
+    phone.label,
+    websiteUrl,
+    "",
     "Your friend in technology.",
     "Built in Fiji. Built for the way we do business.",
   ].join("\n");

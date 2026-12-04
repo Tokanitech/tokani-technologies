@@ -108,3 +108,9 @@ The Logistics visual row uses matching interactive diagrams for order intake and
 Each of the nine portfolio entries on Our Work now includes two or three bullets pairing a delivered feature or demonstration capability with its practical use. Existing project statuses and detail links remain visible. The home page and Case Studies index continue to use the concise card layout.
 
 Local build, lint, typecheck and all 48 tests passed. Chromium checks at six widths from 320 to 1440 px verified the lists, card positioning and case-study navigation. The production merge follows preview review.
+
+### TokaniCRM website enquiry capture
+
+The general and Logistics Simulator forms share server-side Zoho CRM intake. A unique enquiry reference makes a retry safe without merging separate messages from the same email address. Resend continues to notify Tokani and acknowledge the visitor. If CRM capture fails, the internal email marks the enquiry for manual follow-up and includes its reference. If neither capture path succeeds, the visitor can try again or email Tokani.
+
+TokaniCRM's Leads module has the Website Enquiry Reference and Website Enquiry Type fields. Local production build, lint, typecheck, 18 contact tests and 37 rendered-site checks passed. Zoho and Resend calls in the contact tests are mocked. Activation and live preview verification require the site's Zoho OAuth grant in Vercel.

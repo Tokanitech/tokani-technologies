@@ -7,7 +7,7 @@ import styles from "./service-journey.module.css";
 
 const journeys = [
   ["Your business", "Website", "Enquiry", "Email"],
-  ["Your business", "Website", "CRM", "Follow-up", "Sale"],
+  ["Your business", "Website", "Enquiry", "Follow-up", "Growth"],
   ["Your process", "Custom system", "Teams", "Automation", "Reporting"],
 ] as const;
 
@@ -43,9 +43,7 @@ export default function ServiceJourney() {
             <p>{current.description}</p>
           </div>
           <div className={styles.price}>
-            <span>Starting investment</span>
-            <strong>{current.price}</strong>
-            <small>{current.priceNote}</small>
+            <Link className="text-link" href="/pricing">View plans & pricing →</Link>
           </div>
         </div>
         <div className={styles.flow} aria-label={`${current.stage} business workflow: ${steps.join(" to ")}`}>

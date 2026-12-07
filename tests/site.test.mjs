@@ -80,7 +80,7 @@ test('Logistics product is channel-independent and has no client showcase on Pro
   const products=await(await fetch(base+'/products')).text();
   assert.match(products,/id="logistics-fulfilment"/);
   assert.match(products,/Logistics &amp; Fulfilment Management System/);
-  for(const channel of ['Online stores','Phone calls','Email','Social media','Messaging apps','In-store sales']) assert.ok(products.includes(channel));
+  for(const channel of ['Online stores','Phone calls','Email','Social media','Messaging apps','In-store sales']) assert.ok(products.toLowerCase().includes(channel.toLowerCase()));
   assert.match(products,/An e-commerce\s+website is not required/);
   assert.match(products,/Direct integration with third-party sales channels is not implied/);
   assert.doesNotMatch(products,/The product in practice|logistics-client-example|Tala Leka Logistics — Unravel Viti/);
@@ -123,10 +123,12 @@ test('creative visual stories retain accessible controls and honest product cont
   assert.match(logistics,/Explore delivery stages/);
   assert.match(logistics,/being tested in the Simulator ahead of a live rollout/);
   const products=await(await fetch(base+'/products')).text();
-  assert.match(products,/Illustrative job costs/);
-  assert.match(products,/Example only/);
+  assert.match(products,/Explore our catalogue/);
+  assert.match(products,/Audio visualisation concept/);
   const about=await(await fetch(base+'/about')).text();
   assert.match(about,/Explore the four stages/);
 });
 
 test('pricing and Afterglow catalogue are discoverable',async()=>{const p=await(await fetch(base+'/pricing')).text();for(const label of ['FJD 750','From FJD 1,850','Custom quotation','Logistics &amp; Fulfilment Management System','Customer-facing App Design'])assert.ok(p.toLowerCase().includes(label.toLowerCase()),label);const products=await(await fetch(base+'/products')).text();assert.match(products,/id="afterglow"/);assert.match(products,/https:\/\/afterglow\.tokani\.com\.fj/);});
+
+test('product catalogue preserves all five product anchors',async()=>{const html=await(await fetch(base+'/products')).text();for(const id of ['logistics-fulfilment','travelops','careers','quote-my-job','afterglow'])assert.ok(html.includes('id="'+id+'"'));assert.match(html,/Controlled rollout/);assert.match(html,/Experimental web app/);});

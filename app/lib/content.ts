@@ -56,14 +56,14 @@ export const services = [
     short: "Make your website work harder.",
     cardSummary: "Customised website and optional business integrations.",
     description:
-      "Bring website enquiries, customer records and follow-up into one practical process. We help Fiji SMEs introduce CRM and workflows that a small team can actually maintain.",
+      "Build a more capable website around your customers, with optional CRM, booking integrations and practical workflows where they genuinely help.",
     price: "From FJD 1,850",
     priceNote: "Starting build price · integrations quoted separately",
     includes: [
       "Up to eight website pages",
       "2 professional business email mailboxes",
       "Customised design and enhanced enquiry forms",
-      "Enhanced analytics and optional CRM or booking integrations",
+      "Enhanced analytics; CRM and booking integrations quoted separately",
       "First 12 months of hosting and included email licences",
     ],
     fit: "For teams losing track of enquiries across inboxes, spreadsheets, phone calls and messages, or looking for a more consistent follow-up process.",
@@ -78,8 +78,8 @@ export const services = [
         "We look at how an enquiry arrives, who responds and what happens before a sale or service is confirmed.",
       ],
       [
-        "Set up your CRM",
-        "A focused customer record and pipeline with the fields and stages your team needs. The tool is chosen to suit the agreed requirements.",
+        "Choose useful functionality",
+        "We identify whether CRM, booking enquiries or another integration is useful and agree the additional scope and cost.",
       ],
       [
         "Connect useful steps",

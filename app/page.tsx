@@ -68,7 +68,7 @@ export default function Home() {
           </p>
         </div>
         <ServiceJourney />
-        <Link className="section-link" href="/services">
+        <Link className="section-link" href="/pricing">
           Compare services and starting prices →
         </Link>
       </section>

@@ -1,0 +1,4 @@
+Contact: mailto:askme@tokani.com.fj
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://www.tokani.com.fj/.well-known/security.txt

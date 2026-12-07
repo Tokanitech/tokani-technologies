@@ -5,7 +5,7 @@ import { Breadcrumbs, Cta, PageIntro, ProjectImage } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
 export const metadata = pageMetadata(
   "Tokani Products — Practical Tools for Fiji",
-  "Explore logistics and fulfilment management software, Tokani Careers, Quote My Job and TravelOps. See public tools, client deployments and products in development.",
+  "Explore logistics and fulfilment management software, Tokani Careers, Quote My Job, Afterglow and TravelOps. See public tools, client deployments and products in development.",
   "/products",
 );
 export default function Products() {
@@ -191,6 +191,14 @@ export default function Products() {
             />
             <QuoteIllustration />
           </div>
+        </article>
+        <article className="product-feature" id="afterglow">
+          <div className="workflow-visual" aria-label="Afterglow audio visualisation concept">
+            <p className="eyebrow">Sound into visuals</p>
+            {["Microphone audio","Audio analysis","Reactive visual effects"].map((step,i)=><div key={step}><span>0{i+1}</span><strong>{step}</strong></div>)}
+            <small>Experimental product · Device and microphone support varies</small>
+          </div>
+          <div><span className="status">Experimental web app</span><h2>Afterglow</h2><p className="lead">See your music differently.</p><p>A browser-based audio visualiser that uses microphone input to generate reactive visual effects for music and ambient sound.</p><p className="muted">Microphone permission is required. Audio responsiveness varies by device and browser.</p><a className="text-link" href="https://afterglow.tokani.com.fj" target="_blank" rel="noreferrer">Try Afterglow ↗<span className="sr-only"> (opens in a new tab)</span></a></div>
         </article>
         <aside className="notice">
           <h3>Demonstrations are labelled separately.</h3>

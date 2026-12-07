@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const corePaths = [
     "",
     "/services",
+    "/pricing",
     ...services.map((service) => `/services/${service.slug}`),
     "/products",
     "/products/logistics-fulfilment",

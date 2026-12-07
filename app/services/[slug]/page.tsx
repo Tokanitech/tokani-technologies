@@ -37,7 +37,7 @@ export default async function Service({
       <div className="wrap">
         <Breadcrumbs
           items={[
-            { label: "Services", href: "/services" },
+            { label: "Pricing", href: "/pricing" },
             { label: s.stage, href: `/services/${s.slug}` },
           ]}
         />

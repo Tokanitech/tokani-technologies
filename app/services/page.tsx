@@ -21,6 +21,7 @@ export default function Services() {
       />
       <section className="wrap section compact-top">
         <ServiceJourney />
+        <Link className="button" href="/pricing">Compare plans and pricing ↗</Link>
         <div className="service-comparison" aria-label="Compare package inclusions">
           {services.map((s) => (
             <article className="service-comparison-row" key={s.slug}>
@@ -37,8 +38,7 @@ export default function Services() {
                 ))}
               </ul>
               <div className="comparison-pricing">
-                <p className="price">{s.price}</p>
-                <p className="muted">{s.priceNote}</p>
+                
                 <Link className="text-link" href={`/services/${s.slug}`}>
                   Explore {s.stage} ↗
                 </Link>

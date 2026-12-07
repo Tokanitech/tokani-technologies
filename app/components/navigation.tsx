@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 const links = [
   ["Services", "/services"],
+  ["Pricing", "/pricing"],
   ["Products", "/products"],
   ["Our work", "/our-work"],
   ["About", "/about"],

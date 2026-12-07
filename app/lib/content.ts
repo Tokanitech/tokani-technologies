@@ -10,10 +10,10 @@ export const services = [
     cardSummary: "Website, professional email and first-year hosting.",
     description:
       "Give customers a clear picture of your business and a simple way to get in touch. Tokani builds websites around your services, your customers and the way you work.",
-    price: "FJD 500",
-    priceNote: "Foundation package",
+    price: "FJD 750",
+    priceNote: "Fixed build price · agreed standard scope",
     includes: [
-      "Up to five website pages",
+      "Up to five website pages using an approved design framework",
       "1 professional business email mailbox",
       "First 12 months of hosting, SSL and analytics setup",
       "Practical launch handover",
@@ -49,22 +49,22 @@ export const services = [
   {
     slug: "crm-workflows",
     stage: "Tubu",
-    label: "Website + CRM",
+    label: "Business growth",
     meaning: "Growth",
     number: "02",
     title: "CRM & business workflows",
-    short: "Organise enquiries, customers and follow-up.",
-    cardSummary: "Website, CRM and practical follow-up for a small team.",
+    short: "Make your website work harder.",
+    cardSummary: "Customised website and optional business integrations.",
     description:
       "Bring website enquiries, customer records and follow-up into one practical process. We help Fiji SMEs introduce CRM and workflows that a small team can actually maintain.",
-    price: "FJD 1,650",
-    priceNote: "SME digitisation package",
+    price: "From FJD 1,850",
+    priceNote: "Starting build price · integrations quoted separately",
     includes: [
       "Up to eight website pages",
       "2 professional business email mailboxes",
-      "CRM setup for one user",
-      "Lead pipeline, tasks and basic automation",
-      "First 12 months of hosting and included software licences",
+      "Customised design and enhanced enquiry forms",
+      "Enhanced analytics and optional CRM or booking integrations",
+      "First 12 months of hosting and included email licences",
     ],
     fit: "For teams losing track of enquiries across inboxes, spreadsheets, phone calls and messages, or looking for a more consistent follow-up process.",
     outcomes: [
@@ -105,7 +105,7 @@ export const services = [
     cardSummary: "Portals, operational workflows, integrations and practical automation.",
     description:
       "When standard tools no longer fit, Tokani helps turn an operational problem into a focused application. Start with a defined workflow, prove it works, then expand when there is a reason.",
-    price: "From FJD 2,500",
+    price: "Custom quotation",
     priceNote: "Scope-based quotation",
     includes: [
       "Portals and operational workflows",
@@ -137,7 +137,7 @@ export const services = [
       ],
     ],
     boundary:
-      "The starting price applies to a small, clearly defined scope. Multi-user platforms, complex integrations and operational systems require their own assessment and quotation.",
+      "Discovery, development, testing, hosting and support are scoped and quoted individually.",
     example: null,
   },
 ] as const;

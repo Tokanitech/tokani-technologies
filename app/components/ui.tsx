@@ -137,7 +137,9 @@ export function Footer() {
           </p>
         </div>
         <nav aria-label="Footer navigation">
-          <Link href="/services">Services</Link>
+          <Link href="/services/website-development">Website development</Link>
+          <Link href="/services/crm-workflows">CRM & workflows</Link>
+          <Link href="/services/custom-systems">Custom systems</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/products">Products</Link>
           <Link href="/our-work">Our work</Link>

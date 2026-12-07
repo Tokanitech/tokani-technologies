@@ -63,7 +63,7 @@ export default function ServiceJourney() {
         </div>
       </div>
       </div>
-      <noscript><p><Link href="/services">Compare all services →</Link></p></noscript>
+      <noscript><p><Link href="/pricing">Compare all services →</Link></p></noscript>
     </div>
   );
 }

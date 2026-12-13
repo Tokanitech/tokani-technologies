@@ -59,7 +59,7 @@ export default function Home() {
           </div>
           <p>We begin with the people who will use the solution, the work they need to do and the result the organisation wants to achieve. We recommend the simplest practical option, agree the scope and costs, then build, verify and improve with purpose.</p>
         </div>
-        <div className="related-case-grid">
+        <div className="related-case-grid client-approach-grid">
           <article className="related-case-card">
             <p className="eyebrow">Unravel Viti · From foundation to operations</p>
             <h3>Support a business as its needs evolve.</h3>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ConnectedStory from "../components/connected-story";
 import { Breadcrumbs, Cta, PageIntro } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
@@ -9,19 +10,19 @@ export const metadata = pageMetadata(
 const steps = [
   [
     "Listen",
-    "We start with your business, your customers and the way things work today.",
+    "Understand your organisation’s purpose, customers, staff and operating environment. Ask how work is done today, what is difficult and what a successful outcome would look like.",
   ],
   [
     "Understand",
-    "We find the friction: enquiries, follow-ups, records, bookings or workflow.",
+    "Map the existing process, responsibilities, information and bottlenecks. Consider existing systems, budget, connectivity, data sensitivity and the people affected before choosing technology.",
   ],
   [
     "Recommend",
-    "We suggest a focused solution and explain the scope, costs and trade-offs.",
+    "Compare practical alternatives: improve an existing tool, introduce a website or CRM, or build a custom application. Agree priorities, deliverables, costs, acceptance criteria and what is outside scope.",
   ],
   [
     "Build & grow",
-    "We implement, check the work, hand over clearly and agree the next stage of support.",
+    "Develop in manageable phases, demonstrate progress and test important workflows, access rules and failure cases as appropriate. Agree release readiness, handover, support and improvements based on feedback.",
   ],
 ];
 export default function About() {
@@ -102,6 +103,44 @@ export default function About() {
             </li>
           ))}
         </ol>
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Development in practice</p>
+            <h2>Different businesses. Different solutions.</h2>
+          </div>
+          <p>These projects demonstrate how the scope and design decisions follow the business requirement, rather than a predetermined technology package.</p>
+        </div>
+        <div className="related-case-grid">
+          <article className="related-case-card">
+            <h3>Unravel Viti: start with a useful foundation.</h3>
+            <p>A tourism and transport website made the launch offering easier to explore. A separate logistics requirement called for an operational system, not just more website pages. Tala Leka connects order handling, dispatch, driver workflows and delivery evidence in a controlled rollout.</p>
+            <div className="related-service-links">
+              <Link className="text-link" href="/case-studies/unravel-viti">Website case study →</Link>
+              <Link className="text-link" href="/case-studies/tala-leka">Tala Leka case study →</Link>
+            </div>
+          </article>
+          <article className="related-case-card">
+            <h3>JAD Travel: improve based on a deeper understanding.</h3>
+            <p>We critically reviewed the original build and refined the website around JAD’s specialist services, experienced consultants and customer enquiries. Server-side checks and branded acknowledgement emails support the enquiry workflow.</p>
+            <Link className="text-link" href="/case-studies/jad">See the original build and revamp →</Link>
+          </article>
+          <article className="related-case-card">
+            <h3>Discount Flight Centre: guide decisions without replacing expertise.</h3>
+            <p>Fare guidance and a travel preparation planner help customers organise information before speaking with a consultant. The tools do not claim to provide live quotes or guarantee airline availability.</p>
+            <Link className="text-link" href="/case-studies/dfc">See the interactive tools →</Link>
+          </article>
+          <article className="related-case-card">
+            <h3>Vatudei Travel: avoid unnecessary complexity.</h3>
+            <p>A guided visa-service navigator fits the needs of a walk-in-led business better than a complex appointment system at this stage. The project is in development; the navigator is not a visa eligibility decision tool.</p>
+            <Link className="text-link" href="/case-studies/vatudei">See the scope decisions →</Link>
+          </article>
+        </div>
+        <div className="case-summary">
+          <p className="eyebrow">Responsible delivery</p>
+          <h2>Clear commitments, practical checks and honest reporting.</h2>
+          <p>We aim to agree the cost of building and operating the solution, who can access information, how changes are reviewed and how the solution will be supported. The extent of testing, security controls and release checks depends on the agreed scope and risk. We distinguish demonstrations, pilots and live services, and do not claim measured business benefits or certification without evidence.</p>
+          <Link className="text-link" href="/services">Explore the solutions we offer →</Link>
+        </div>
         <div className="values-grid">
           {[
             [

@@ -128,3 +128,22 @@ test('creative visual stories retain accessible controls and honest product cont
   const about=await(await fetch(base+'/about')).text();
   assert.match(about,/Explore the four stages/);
 });
+
+
+test('client solution approach links business decisions to evidenced work', async () => {
+  for (const path of ['/', '/about']) {
+    const html = await (await fetch(base + path)).text();
+    for (const slug of ['unravel-viti', 'tala-leka', 'jad', 'dfc', 'vatudei']) {
+      assert.ok(html.includes('href="/case-studies/' + slug + '"'), path + ' missing ' + slug);
+    }
+    assert.match(html, /controlled rollout/i);
+    assert.match(html, /in development/i);
+    assert.match(html, /id="approach"/);
+  }
+  const home = await (await fetch(base + '/')).text();
+  assert.match(home, /We understand your business before we build your technology/);
+  assert.match(home, /href="\/about#approach"/);
+  const about = await (await fetch(base + '/about')).text();
+  assert.match(about, /acceptance criteria/);
+  assert.match(about, /do not claim measured business benefits or certification without evidence/);
+});

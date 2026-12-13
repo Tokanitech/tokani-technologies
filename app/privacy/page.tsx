@@ -32,13 +32,13 @@ export default function Privacy() {
           your needs and discuss potential work. Submitting this form does not
           subscribe you to a marketing list. We do not sell enquiry information.
         </p>
-        <h2>How it is delivered</h2>
+        <h2>How enquiries are delivered and stored</h2>
         <p>
           The website is hosted on Vercel. Enquiries and confirmation messages
-          are sent through Resend to the relevant email inboxes. Hosting and
-          email providers process information needed to operate these services
-          and may do so outside Fiji. Technical request information may be
-          processed for service operation and security.
+          are sent through Resend to the relevant email inboxes. Tokani uses
+          Zoho CRM to record enquiries and manage follow-up. These providers
+          may process information outside Fiji. Technical request information
+          may be processed for service operation and security.
         </p>
         <h2>Website measurement</h2>
         {analytics ? (
@@ -59,10 +59,11 @@ export default function Privacy() {
         <h2>Access and retention</h2>
         <p>
           Enquiries are accessible to the people and service providers involved
-          in handling them. Correspondence may remain in business email records
-          while needed for the enquiry, subsequent work or applicable
-          record-keeping requirements. Contact us to request correction or
-          deletion; we will explain any information we need to retain.
+          in handling them. Enquiry information may remain in the CRM and
+          business email records while needed for the enquiry, subsequent work
+          or applicable record-keeping requirements. Contact us to request
+          correction or deletion and we will explain any information we need to
+          retain.
         </p>
         <h2>Other websites</h2>
         <p>

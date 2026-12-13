@@ -323,6 +323,23 @@ export default async function CaseStudy({
           <Link className="text-link" href="/case-studies/unravel-viti">See the original Unravel Viti website project →</Link>
         </section>
       </>}
+      {slug === "unravel-viti" && (
+        <section className="wrap section compact-top" aria-labelledby="unravel-enquiry-heading">
+          <div className="section-heading"><div><p className="eyebrow">Beyond the website</p><h2 id="unravel-enquiry-heading">A guided enquiry, not just a contact form.</h2></div><p>Unravel’s reservations team needs different information for a cultural experience, an airport transfer or a customised itinerary. The website helps guests share relevant details before the team prepares a response.</p></div>
+          <ol className="process-grid">{[
+            ["Discover", "Choose an experience or transport service. Direct campaign links can preselect the service."],
+            ["Plan", "Answer relevant questions about dates, group size, accommodation or transport arrangements."],
+            ["Connect", "Provide contact details. Optional questions can be left blank while plans are being formed."],
+            ["Review", "Check the summary, make corrections and submit through a protected enquiry process."],
+          ].map(([title,copy],i)=><li key={title}><span className="step-number">0{i+1}</span><h3>{title}</h3><p>{copy}</p></li>)}</ol>
+          <div className="detail-grid">
+            <article><h3>Two connected communications</h3><p>The reservations team receives a structured request through its existing email. After the email provider accepts it, the system attempts a branded customer acknowledgement with completed details and an invitation to reply with corrections.</p></article>
+            <article><h3>Understand enquiry activity</h3><p>Aggregate analytics distinguish form views, starts, accepted requests and failure categories. Service-specific links help connect campaigns to enquiry activity without sending submitted personal details in custom analytics events.</p></article>
+            <article><h3>Designed for failure as well as success</h3><p>Server-side checks, bot verification, duplicate-send safeguards and clear error messages help protect the process. Automated tests cover invalid submissions and provider failures.</p></article>
+          </div>
+          <div className="notice"><h3>Maintained after launch</h3><p>Tokani has reviewed dependencies, applied security updates, repeated automated checks and verified the updated production deployment. These are internal engineering checks, not a guarantee of security or independent certification.</p><p>Accepted enquiries are requests for follow-up, not confirmed bookings. Operational benefits are intended, not measured gains.</p><Link className="text-link" href="/services/guided-enquiries#demo">Try a fictional guided enquiry demonstration →</Link><br/><Link className="text-link" href="/engineering-assurance">Explore our engineering approach →</Link></div>
+        </section>
+      )}
       {slug === "unravel-viti" && <section className="wrap case-summary"><p className="eyebrow">The next chapter</p><h2>From a website to a connected business system.</h2><p>Tokani also developed the Tala Leka logistics management platform for Unravel Viti.</p><Link className="text-link" href="/case-studies/tala-leka">Explore the Tala Leka case study →</Link></section>}
 
       <section className="section wrap case-body">

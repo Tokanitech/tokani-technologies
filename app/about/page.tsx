@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ConnectedStory from "../components/connected-story";
 import { Breadcrumbs, Cta, PageIntro } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
@@ -21,7 +22,7 @@ const steps = [
   ],
   [
     "Build & grow",
-    "We implement, check the work, hand over clearly and agree the next stage of support.",
+    "We implement, test normal and failure scenarios, review changes, hand over clearly and agree the next stage of support.",
   ],
 ];
 export default function About() {
@@ -102,6 +103,7 @@ export default function About() {
             </li>
           ))}
         </ol>
+        <div className="notice"><h3>Care beyond the build.</h3><p>Our engineering approach connects business discovery with secure design, verification, controlled releases and ongoing care within agreed scope.</p><Link className="text-link" href="/engineering-assurance">Explore Engineering &amp; Assurance →</Link></div>
         <div className="values-grid">
           {[
             [

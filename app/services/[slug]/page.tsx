@@ -84,6 +84,7 @@ export default async function Service({
             months; renewals are quoted separately.
           </p>
         </div>
+        {slug === "website-development" && <div className="notice"><h3>Turn visitors into meaningful business enquiries.</h3><p>Service-specific guided questions, structured business notifications, branded acknowledgements and aggregate enquiry analytics can be added to your website. We can also agree secure development, testing and ongoing technical support appropriate to the project.</p><p>Advanced functionality and maintenance are quoted separately from the foundation package.</p><Link className="text-link" href="/services/guided-enquiries">Explore the enquiry solution and demonstration →</Link><br/><Link className="text-link" href="/engineering-assurance">Engineering &amp; Assurance →</Link></div>}
         {relatedCaseSlugs.length > 0 ? (
           <div className="service-case-links">
             <p className="eyebrow">Related case studies</p>

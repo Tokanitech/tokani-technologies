@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/our-work",
     "/case-studies",
     "/about",
+    "/services/guided-enquiries",
+    "/engineering-assurance",
     "/contact",
     "/privacy",
   ];

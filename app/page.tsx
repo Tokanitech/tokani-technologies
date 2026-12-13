@@ -8,7 +8,7 @@ import { projects } from "./lib/content";
 import { pageMetadata } from "./lib/seo";
 export const metadata = pageMetadata(
   "Websites & Business Systems in Fiji",
-  "Websites, CRM and custom business systems for Fiji businesses. Meet Tokani Technologies, explore our work and find a practical place to start.",
+  "Tokani Technologies understands your business before designing websites, CRM workflows and custom systems in Fiji. Explore our approach and real client projects.",
   "/",
 );
 export default function Home() {
@@ -18,16 +18,15 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow">Built in Fiji · Your friend in technology</p>
           <h1>
-            Websites and
+            Digital solutions
             <br />
-            <span>business systems</span> for Fiji businesses.
+            <span>built around</span> your business.
           </h1>
           <p className="lead">
-            Good technology. Built around you.
+            We understand your business before we build your technology.
           </p>
           <p className="hero-description">
-            Websites, CRM and practical systems for the way you work.
-            Start with what your business needs today.
+            From websites and customer enquiries to CRM and custom operational systems, we help Fiji businesses choose and develop technology that fits the way they work.
           </p>
           <div className="actions">
             <Link className="button" href="/contact">
@@ -52,6 +51,48 @@ export default function Home() {
           <p>Build something useful.</p>
         </div>
       </div>
+      <section className="section wrap" id="approach" aria-labelledby="approach-heading">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">How we develop solutions</p>
+            <h2 id="approach-heading">The business comes first. Technology follows.</h2>
+          </div>
+          <p>We begin with the people who will use the solution, the work they need to do and the result the organisation wants to achieve. We recommend the simplest practical option, agree the scope and costs, then build, verify and improve with purpose.</p>
+        </div>
+        <div className="related-case-grid client-approach-grid">
+          <article className="related-case-card">
+            <p className="eyebrow">Unravel Viti · From foundation to operations</p>
+            <h3>Support a business as its needs evolve.</h3>
+            <p>We structured Unravel’s tourism and transport offering into a clear website. For its separate delivery operation, we developed Tala Leka: connected merchant, dispatch and driver workflows, with digital delivery evidence and reporting. The logistics platform is in controlled rollout.</p>
+            <div className="related-service-links">
+              <Link className="text-link" href="/case-studies/unravel-viti">Tourism website case study →</Link>
+              <Link className="text-link" href="/case-studies/tala-leka">Logistics platform case study →</Link>
+            </div>
+          </article>
+          <article className="related-case-card">
+            <p className="eyebrow">JAD Travel · Review and improve</p>
+            <h3>Make a website reflect the real business.</h3>
+            <p>After the original build, we reviewed how JAD serves corporate, group and specialist travellers. We refined the service structure, made consultant expertise more visible and developed protected enquiry forms with branded acknowledgements.</p>
+            <div className="related-service-links">
+              <Link className="text-link" href="/case-studies/jad">Original build and revamp →</Link>
+              <a className="text-link" href="https://jadtravelfiji.com/" target="_blank" rel="noreferrer">Visit JAD Travel <span className="sr-only">(opens in a new tab)</span> ↗</a>
+            </div>
+          </article>
+          <article className="related-case-card">
+            <p className="eyebrow">Discount Flight Centre · Useful customer tools</p>
+            <h3>Help customers make better-informed enquiries.</h3>
+            <p>We developed interactive fare guidance and a before-you-travel planner so customers can prepare for a conversation with a consultant. The tools support human advice rather than presenting guidance as live airline pricing.</p>
+            <Link className="text-link" href="/case-studies/dfc">See the tools and design decisions →</Link>
+          </article>
+          <article className="related-case-card">
+            <p className="eyebrow">Vatudei Travel · Keep the scope practical</p>
+            <h3>Build what is needed, not everything possible.</h3>
+            <p>For a walk-in-led visa and travel business, we developed a guided service navigator rather than adding unnecessary appointment scheduling. The website project remains in development; visa decisions stay with the relevant authorities.</p>
+            <Link className="text-link" href="/case-studies/vatudei">See why we kept it simple →</Link>
+          </article>
+        </div>
+        <Link className="section-link" href="/about#approach">Explore our development and delivery approach →</Link>
+      </section>
       <section className="section wrap" id="services">
         <div className="section-heading">
           <div>
@@ -119,7 +160,7 @@ export default function Home() {
         <ProductExplorer />
       </section>
       <section className="about-band" id="story">
-        <div className="wrap about-summary" id="approach">
+        <div className="wrap about-summary">
           <div>
             <p className="eyebrow">Tokani means friend</p>
             <h2>

@@ -110,7 +110,7 @@ export default function About() {
           </div>
           <p>These projects demonstrate how the scope and design decisions follow the business requirement, rather than a predetermined technology package.</p>
         </div>
-        <div className="related-case-grid">
+        <div className="related-case-grid client-approach-grid">
           <article className="related-case-card">
             <h3>Unravel Viti: start with a useful foundation.</h3>
             <p>A tourism and transport website made the launch offering easier to explore. A separate logistics requirement called for an operational system, not just more website pages. Tala Leka connects order handling, dispatch, driver workflows and delivery evidence in a controlled rollout.</p>

@@ -37,7 +37,7 @@ export default async function Service({
       <div className="wrap">
         <Breadcrumbs
           items={[
-            { label: "Services", href: "/services" },
+            { label: "Pricing", href: "/pricing" },
             { label: s.stage, href: `/services/${s.slug}` },
           ]}
         />
@@ -51,7 +51,7 @@ export default async function Service({
           <Link href="/contact" className="button">
             Discuss your project ↗
           </Link>
-          <span className="price-inline">{s.price}</span>
+          <Link className="text-link" href="/pricing">View pricing →</Link>
         </div>
       </PageIntro>
       <section className="section wrap compact-top">
@@ -116,17 +116,6 @@ export default async function Service({
           url: `${siteUrl}/services/${s.slug}`,
           provider: { "@id": `${siteUrl}/#organisation` },
           areaServed: { "@type": "Country", name: "Fiji" },
-          offers: {
-            "@type": "Offer",
-            priceCurrency: "FJD",
-            price:
-              s.slug === "website-development"
-                ? "500"
-                : s.slug === "crm-workflows"
-                  ? "1650"
-                  : "2500",
-            url: `${siteUrl}/services/${s.slug}`,
-          },
         }}
       />
 

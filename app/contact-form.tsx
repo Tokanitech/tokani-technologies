@@ -7,7 +7,7 @@ import { simulatorRequestTypes } from "./lib/simulator-enquiry";
 
 const recipient = "askme@tokani.com.fj";
 
-export default function ContactForm({ simulator = false }: { simulator?: boolean }) {
+export default function ContactForm({ simulator = false, initialService = "" }: { simulator?: boolean; initialService?: string }) {
   const submitting = useRef(false);
   const [preferredContact, setPreferredContact] = useState("Email");
   const [status, setStatus] = useState<
@@ -142,14 +142,15 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
       <div className="form-row">
         <label>
           <span className="form-label">{simulator ? "What are you enquiring about?" : "What do you need?"}</span>
-          <select name="service" required defaultValue="">
+          <select name="service" required defaultValue={simulator ? "" : initialService}>
             <option value="" disabled>
               {simulator ? "Select an enquiry type" : "Select a service"}
             </option>
             {simulator ? simulatorRequestTypes.map((type) => <option key={type}>{type}</option>) : (
               <>
                 <option>Yavu — Website foundation</option>
-                <option>Tubu — Website and CRM</option>
+                <option>Tubu — Business growth</option>
+                <option>Logistics &amp; Fulfilment</option>
                 <option>Qaqa — Custom system</option>
                 <option>TravelOps</option>
                 <option>Not sure yet</option>

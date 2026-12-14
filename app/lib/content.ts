@@ -165,14 +165,15 @@ export const projects = [
     status: "Live website",
     image: "/portfolio/unravel-home-20260920.jpg",
     description:
-      "Turning a community-led tourism and transport vision into a clear digital storefront.",
+      "A community-led tourism website with guided customer enquiries, branded communications and ongoing engineering care.",
     href: "/case-studies/unravel-viti",
     external: false,
     label: "Read the case study",
     highlights: [
       { feature: "Experience & transfer pages", benefit: "Give visitors clear starting points for cultural experiences and transport." },
       { feature: "Responsive photo galleries", benefit: "Show authentic client photography in layouts suited to phones and desktops." },
-      { feature: "Enquiry paths", benefit: "Help visitors contact Unravel about the experience or transfer they are considering." },
+      { feature: "Guided enquiries", benefit: "Collect relevant journey details, send structured requests and acknowledge customers." },
+      { feature: "Engineering assurance", benefit: "Test critical enquiry flows and maintain the software through reviewed updates." },
     ],
   },
   {
@@ -350,7 +351,7 @@ export const caseStudies: Record<
     name: "Unravel Viti",
     title: "Unravel Viti: a digital foundation for community-led tourism in Fiji.",
     intro:
-      "Business discovery, service structure and website development for a Fiji tourism and transport business.",
+      "Business discovery, a responsive tourism website and a guided enquiry system connecting customers, reservations and marketing insight.",
     image: "/portfolio/unravel-home-20260920.jpg",
     status: "Live website",
     challenge:
@@ -361,6 +362,10 @@ export const caseStudies: Record<
       "Implemented responsive image delivery and gallery-specific crops for an image-heavy tourism experience on desktop and mobile.",
       "Added customer review presentation while keeping the published testimonial format privacy-conscious.",
       "Prepared descriptive metadata, page hierarchy and internal links around Fiji tourism, Suva experiences and transport-related search intent.",
+      "Developed a four-stage Discover, Plan, Connect and Review enquiry journey with service-specific questions and preselected campaign links.",
+      "Connected structured reservations notifications and branded customer acknowledgements with a summary of submitted details.",
+      "Implemented server-side validation, bot verification, duplicate-send safeguards, failure handling and privacy-conscious enquiry analytics.",
+      "Maintained the deployed website through automated checks, dependency review, security remediation and controlled releases.",
     ],
     capabilities: [
       "Business discovery & service architecture",
@@ -368,18 +373,22 @@ export const caseStudies: Record<
       "Responsive website development",
       "Image performance workflow",
       "Local SEO foundations",
+      "Guided enquiry design & email integration",
+      "Secure server-side processing & automated testing",
+      "Enquiry analytics & ongoing software maintenance",
     ],
     relatedServices: [
       { label: "Yavu — Websites & digital foundations", href: "/services/website-development" },
+      { label: "Guided enquiry solutions", href: "/services/guided-enquiries" },
     ],
     outcome:
-      "A live digital storefront at unravelfiji.com.fj that presents Unravel’s transport and cultural experiences through a clearer customer journey, with a technical foundation for later service growth.",
+      "A live digital storefront at unravelfiji.com.fj with a guided enquiry journey, structured reservations emails, customer acknowledgements and aggregate enquiry measurement. The solution supports existing reservations workflows without requiring a new CRM.",
     boundary:
-      "The website is live at unravelfiji.com.fj. This case study documents the website work delivered; it does not certify booking fulfilment or enquiry delivery. Booking growth and conversion improvements have not been measured here.",
+      "The website is live at unravelfiji.com.fj. An accepted enquiry is not a confirmed booking, payment or guaranteed inbox delivery. The website does not include a durable lead register or automatic quotation engine. Internal engineering verification is not independent security certification; customer time savings, booking growth and conversion improvements have not been measured here.",
     seoTitle: "Unravel Viti Tourism Website — Fiji",
     seoDescription:
-      "See how Tokani structured a Fiji tourism and transport business into a responsive website with authentic imagery, clear enquiries and local SEO foundations.",
-    dateModified: "2026-10-06T13:00:00+12:00",
+      "See how Tokani built Unravel Viti’s Fiji tourism website, guided customer enquiries, branded acknowledgements, privacy-conscious analytics and ongoing software maintenance.",
+    dateModified: "2026-12-14T11:28:00+12:00",
     url: "https://unravelfiji.com.fj/",
   },
   vatudei: {

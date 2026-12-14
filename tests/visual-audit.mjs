@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const base=process.env.TEST_BASE_URL||"http://127.0.0.1:3000";
-const routes=["/","/services","/services/website-development","/services/crm-workflows","/services/custom-systems","/products","/products/logistics-fulfilment","/products/logistics-fulfilment/request-access","/our-work","/case-studies","/about","/contact","/privacy","/case-studies/unravel-viti","/case-studies/vatudei","/case-studies/dfc","/case-studies/jad","/case-studies/tala-leka"];
+const routes=["/","/services","/services/website-development","/services/guided-enquiries","/engineering-assurance","/services/crm-workflows","/services/custom-systems","/products","/products/logistics-fulfilment","/products/logistics-fulfilment/request-access","/our-work","/case-studies","/about","/contact","/privacy","/case-studies/unravel-viti","/case-studies/vatudei","/case-studies/dfc","/case-studies/jad","/case-studies/tala-leka"];
 const failures=[]; let scanned=0;
 const diagnostics=[];
 const navigation=[];
@@ -77,6 +77,32 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1440]]
      const count=await group.locator('button[aria-pressed="true"]').count();
      if(count!==1)record(name,width,path,"selection",count);
     }
+    if(path==="/services/guided-enquiries"){
+      const demo=page.getByTestId("guided-demo");
+      const posts=[];
+      const onRequest=r=>{if(r.method()==="POST")posts.push(r.url());};
+      page.on("request",onRequest);
+      try{
+        await demo.getByRole("button",{name:"Airport transfer",exact:true}).click();
+        await demo.getByRole("button",{name:"Continue",exact:true}).click();
+        await demo.getByText("Nadi Airport",{exact:true}).waitFor();
+        await demo.getByRole("button",{name:"Back",exact:true}).click();
+        await demo.getByRole("button",{name:"Trade services",exact:true}).click();
+        await demo.getByRole("button",{name:"Continue",exact:true}).click();
+        await demo.getByText("Office painting",{exact:true}).waitFor();
+        await demo.getByRole("button",{name:"Continue",exact:true}).click();
+        await demo.getByText("customer@example.com",{exact:true}).waitFor();
+        await demo.getByRole("button",{name:"Continue",exact:true}).click();
+        await demo.getByRole("button",{name:"Show sample emails",exact:true}).click();
+        await demo.getByText("Demonstration complete. No enquiry or email was sent.",{exact:true}).waitFor();
+        assert.equal(await demo.getByText("Office painting",{exact:true}).count(),2);
+        assert.equal(await demo.getByText("customer@example.com",{exact:true}).count(),2);
+        assert.deepEqual(posts,[],"Demo must not submit requests");
+        await demo.getByRole("button",{name:"Restart demonstration",exact:true}).click();
+        await demo.getByRole("button",{name:"Airport transfer",exact:true}).waitFor();
+        assert.equal(await demo.getByRole("button",{name:"Airport transfer",exact:true}).getAttribute("aria-pressed"),"true");
+      }finally{page.off("request",onRequest);}
+    }
     const ranges=page.locator('main input[type="range"]');
     if(await ranges.count()){
      const range=ranges.first(); const old=await range.inputValue();await range.focus();await page.keyboard.press("ArrowRight");
@@ -141,8 +167,8 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1440]]
  }
  }finally{await browser.close();}
 }
-await writeFile("visual-audit-evidence/results.json",JSON.stringify({scanned,expected:126,navigation,failures,diagnostics},null,2));
-console.log(JSON.stringify({scanned,expected:126,navigation,failures,diagnostics},null,2));
-assert.equal(scanned,126,"All route/viewport combinations must execute");
+await writeFile("visual-audit-evidence/results.json",JSON.stringify({scanned,expected:routes.length*7,navigation,failures,diagnostics},null,2));
+console.log(JSON.stringify({scanned,expected:routes.length*7,navigation,failures,diagnostics},null,2));
+assert.equal(scanned,routes.length*7,"All route/viewport combinations must execute");
 assert.equal(navigation.reduce((sum,x)=>sum+x.completed,0),32,"All user-driven navigation and enquiry steps must complete");
 assert.equal(failures.length,0,"Visual/accessibility audit has unresolved findings");

@@ -140,6 +140,8 @@ export default function About() {
           <h2>Clear commitments, practical checks and honest reporting.</h2>
           <p>We aim to agree the cost of building and operating the solution, who can access information, how changes are reviewed and how the solution will be supported. The extent of testing, security controls and release checks depends on the agreed scope and risk. We distinguish demonstrations, pilots and live services, and do not claim measured business benefits or certification without evidence.</p>
           <Link className="text-link" href="/services">Explore the solutions we offer →</Link>
+          <p>Our engineering approach connects business discovery with secure design, verification, controlled releases and ongoing care within agreed scope.</p>
+          <Link className="text-link" href="/engineering-assurance">Explore Engineering &amp; Assurance →</Link>
         </div>
         <div className="values-grid">
           {[

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const base=process.env.TEST_BASE_URL||'http://localhost:3000';
-const pages=['/','/services','/services/website-development','/services/crm-workflows','/services/custom-systems','/products','/products/logistics-fulfilment','/products/logistics-fulfilment/request-access','/our-work','/case-studies','/about','/contact','/privacy','/case-studies/unravel-viti','/case-studies/vatudei','/case-studies/dfc','/case-studies/jad','/case-studies/tala-leka'];
+const pages=['/','/services','/services/website-development','/services/guided-enquiries','/engineering-assurance','/services/crm-workflows','/services/custom-systems','/products','/products/logistics-fulfilment','/products/logistics-fulfilment/request-access','/our-work','/case-studies','/about','/contact','/privacy','/case-studies/unravel-viti','/case-studies/vatudei','/case-studies/dfc','/case-studies/jad','/case-studies/tala-leka'];
 const results=new Map();
 for(const path of pages){test(`${path}: rendered content, metadata and valid internal links`,async()=>{const r=await fetch(base+path);assert.equal(r.status,200);const html=await r.text();results.set(path,html);assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);const canonical=html.match(/rel="canonical" href="([^"]+)"/);assert.ok(canonical);assert.equal(new URL(canonical[1]).href,new URL(path,"https://www.tokani.com.fj").href);assert.match(html,/<meta name="description" content="[^"]+"/);assert.match(html,/<title>[^<]+<\/title>/);assert.ok(!html.includes('name="robots" content="noindex'));assert.match(html,/application\/ld\+json/);assert.ok(!html.includes('Zoho'));for(const match of html.matchAll(/href="(\/[^"?#]*)(?:[^"#]*)(?:#[^"]*)?"/g)){const href=match[1];if(href.startsWith('/_next')||href.startsWith('/brand')||href.startsWith('/portfolio'))continue;assert.ok(pages.includes(href),`unexpected internal link ${href}`);}assert.ok(!html.includes('/_vercel/insights/script.js'));});}
 test('sitemap lists every intended public page exactly once',async()=>{const r=await fetch(base+'/sitemap.xml');assert.equal(r.status,200);const s=await r.text();const urls=[...s.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,pages.length);assert.equal(new Set(urls).size,pages.length);for(const p of pages)assert.ok(urls.includes('https://www.tokani.com.fj'+(p==='/'?'':p)));});
@@ -25,7 +25,7 @@ test('case-study hub and detail pages expose strong discovery signals',async()=>
     assert.match(hub,new RegExp(`href="/case-studies/${slug}"`));
     const html=await(await fetch(base+`/case-studies/${slug}`)).text();
     assert.match(html,/Case study updated/);
-    const modified = slug === 'jad' ? '2026-10-06T18:49:00+12:00' : slug === 'unravel-viti' ? '2026-10-06T13:00:00+12:00' : '2026-09-27T11:00:00+12:00';
+    const modified = slug === 'jad' ? '2026-10-06T18:49:00+12:00' : slug === 'unravel-viti' ? '2026-12-14T11:28:00+12:00' : '2026-09-27T11:00:00+12:00';
     assert.ok(html.includes(`"dateModified":"${modified}"`));
     assert.match(html,/"articleSection":"Client case studies"/);
     assert.match(html,/property="og:type" content="article"/);
@@ -146,4 +146,21 @@ test('client solution approach links business decisions to evidenced work', asyn
   const about = await (await fetch(base + '/about')).text();
   assert.match(about, /acceptance criteria/);
   assert.match(about, /do not claim measured business benefits or certification without evidence/);
+});
+
+test('guided enquiry and assurance pages are discoverable and retain honest scope', async()=>{
+  for(const path of ['/','/services','/services/website-development','/case-studies/unravel-viti']){
+    const html=await(await fetch(base+path)).text();
+    assert.match(html,/href="\/services\/guided-enquiries(?:#demo)?"/);
+    assert.match(html,/href="\/engineering-assurance"/);
+  }
+  const demo=await(await fetch(base+'/services/guided-enquiries')).text();
+  for(const label of ['Airport transfer','Cultural experience','Trade services','Events and venues','Fictional information only','Advanced enquiry functionality','not guaranteed inbox delivery'])assert.ok(demo.includes(label),label);
+  assert.doesNotMatch(demo,/<form(?:\s|>)/);
+  const assurance=await(await fetch(base+'/engineering-assurance')).text();
+  assert.match(assurance,/does not claim formal ISO certification/);
+  const study=await(await fetch(base+'/case-studies/unravel-viti')).text();
+  assert.match(study,/A guided enquiry, not just a contact form/);
+  assert.match(study,/Two connected communications/);
+  assert.match(study,/not a confirmed booking/);
 });

@@ -141,6 +141,13 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <section className="section wrap" aria-labelledby="home-assurance-heading">
+        <div className="section-heading"><div><p className="eyebrow">Beyond the launch</p><h2 id="home-assurance-heading">Built with care. Verified with evidence.</h2></div><p>We design around the business, test the work and agree how it will be maintained. A useful website should help customers and staff, not just look good.</p></div>
+        <div className="detail-grid">
+          <article><h3>Guided business enquiries</h3><p>Help customers explain what they need, give your team a structured request and acknowledge customers through branded email.</p><Link className="text-link" href="/services/guided-enquiries">Explore the solution and demo →</Link></article>
+          <article><h3>Engineering &amp; assurance</h3><p>Secure development, practical testing, reviewed releases and ongoing maintenance within agreed scope.</p><Link className="text-link" href="/engineering-assurance">How we verify our work →</Link></article>
+        </div>
+      </section>
       <section className="section wrap product-summary" id="platforms">
         <div>
           <p className="eyebrow">Tokani products</p>

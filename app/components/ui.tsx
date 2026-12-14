@@ -142,6 +142,8 @@ export function Footer() {
           <Link href="/our-work">Our work</Link>
           <Link href="/case-studies">Case studies</Link>
           <Link href="/about">Our story & approach</Link>
+          <Link href="/services/guided-enquiries">Guided enquiries</Link>
+          <Link href="/engineering-assurance">Engineering &amp; assurance</Link>
         </nav>
         <div>
           <a href="mailto:askme@tokani.com.fj">askme@tokani.com.fj</a>

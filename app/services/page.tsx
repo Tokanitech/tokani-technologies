@@ -46,6 +46,7 @@ export default function Services() {
             </article>
           ))}
         </div>
+        <div className="notice"><h3>More than a contact form</h3><p>A guided enquiry system can connect your website with your existing email and help staff receive clearer requests. Advanced forms, integrations and ongoing maintenance are scoped separately.</p><Link className="text-link" href="/services/guided-enquiries">Explore guided enquiry solutions →</Link></div>
         <div className="notice">
           <h3>Know what is included before you start.</h3>
           <p>

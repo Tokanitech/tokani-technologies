@@ -178,6 +178,44 @@ const limits: Record<string, number> = {
   website: 200,
 };
 
+// Best-effort abuse limit, held in memory per server instance. It needs no
+// paid service, so it is not a global guarantee: a platform firewall rule is
+// the stronger control if one becomes available.
+const rateWindowMs = 15 * 60 * 1000;
+const rateMaximum = 5;
+const rateTrackedClients = 5000;
+const recentSubmissions = new Map<string, number[]>();
+
+function clientAddress(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const first = forwarded?.split(",")[0]?.trim();
+  return first || request.headers.get("x-real-ip")?.trim() || "";
+}
+
+function rateLimited(client: string, now = Date.now()) {
+  if (!client) return false;
+  const recent = (recentSubmissions.get(client) ?? []).filter(
+    (time) => now - time < rateWindowMs,
+  );
+  if (recent.length >= rateMaximum) {
+    recentSubmissions.set(client, recent);
+    return true;
+  }
+  recent.push(now);
+  recentSubmissions.delete(client);
+  recentSubmissions.set(client, recent);
+  while (recentSubmissions.size > rateTrackedClients) {
+    const oldest = recentSubmissions.keys().next().value;
+    if (oldest === undefined) break;
+    recentSubmissions.delete(oldest);
+  }
+  return false;
+}
+
+// Names and business names are repeated in the confirmation sent to the
+// submitted address, so links there could turn the form into a spam relay.
+const linkPattern = /(:\/\/|www\.)/i;
+
 async function sendEmail(apiKey: string, body: Record<string, unknown>) {
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -237,7 +275,7 @@ async function readPayload(
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin)
+  if (!origin || origin !== new URL(request.url).origin)
     return Response.json({ error: "Invalid enquiry origin." }, { status: 403 });
   if (
     !request.headers
@@ -288,6 +326,16 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
+  if (linkPattern.test(name) || linkPattern.test(business))
+    return Response.json(
+      { error: "Please remove web links from your name and business." },
+      { status: 400 },
+    );
+  if (rateLimited(clientAddress(request)))
+    return Response.json(
+      { error: "Too many enquiries. Please try again later or email us." },
+      { status: 429, headers: { "Retry-After": String(rateWindowMs / 1000) } },
+    );
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey)
     return Response.json(

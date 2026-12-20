@@ -54,19 +54,62 @@ test("invalid shapes, enums, oversized text and malformed emails never send", as
 test("rejects an oversized chunked body and malformed JSON", async () => {
   const big = new Request("https://www.tokani.com.fj/api/contact", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", origin: "https://www.tokani.com.fj" },
     body: " ".repeat(25000),
   });
   assert.equal((await POST(big)).status, 400);
   const broken = new Request("https://www.tokani.com.fj/api/contact", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", origin: "https://www.tokani.com.fj" },
     body: "{",
   });
   assert.equal((await POST(broken)).status, 400);
 });
 test("rejects another origin", async () => {
   assert.equal((await POST(req(payload, "https://other.example"))).status, 403);
+});
+test("rejects a request with no origin, as scripts send", async () => {
+  const noOrigin = new Request("https://www.tokani.com.fj/api/contact", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  assert.equal((await POST(noOrigin)).status, 403);
+});
+test("web links in name or business never send", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls++;
+    return new Response("{}");
+  };
+  for (const body of [
+    { ...payload, name: "Win prizes https://spam.example" },
+    { ...payload, name: "Visit www.spam.example" },
+    { ...payload, business: "Claim at //spam.example".replace("//", "://") },
+  ])
+    assert.equal((await POST(req(body))).status, 400);
+  assert.equal(calls, 0);
+});
+test("repeated enquiries from one address are limited before sending", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls++;
+    return new Response("{}");
+  };
+  const from = (ip: string) => {
+    const r = req();
+    r.headers.set("x-forwarded-for", `${ip}, 10.0.0.1`);
+    return r;
+  };
+  for (let i = 0; i < 5; i++)
+    assert.equal((await POST(from("203.0.113.7"))).status, 200);
+  const limited = await POST(from("203.0.113.7"));
+  assert.equal(limited.status, 429);
+  assert.ok(limited.headers.get("retry-after"));
+  assert.equal(calls, 10);
+  assert.equal((await POST(from("203.0.113.8"))).status, 200);
 });
 test("email enquiries can omit a phone and still deliver both emails", async () => {
   process.env.RESEND_API_KEY = "test-key";

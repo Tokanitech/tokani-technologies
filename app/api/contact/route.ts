@@ -1,4 +1,6 @@
+import { createHash, randomUUID } from "node:crypto";
 import { simulatorRequestTypes } from "../../lib/simulator-enquiry.ts";
+import { recordZohoEnquiry } from "../../lib/zoho-enquiry.ts";
 
 const recipient = "askme@tokani.com.fj";
 const fallbackFrom = "Tokani Technologies <askme@tokani.com.fj>";
@@ -178,13 +180,14 @@ const limits: Record<string, number> = {
   website: 200,
 };
 
-async function sendEmail(apiKey: string, body: Record<string, unknown>) {
+async function sendEmail(apiKey: string, reference: string, body: Record<string, unknown>) {
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        "Idempotency-Key": reference,
       },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(10000),
@@ -251,6 +254,12 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid enquiry." }, { status: 400 });
   if (typeof payload.website === "string" && payload.website.trim())
     return Response.json({ ok: true, confirmationSent: false });
+  const submissionId = payload.submissionId;
+  if (
+    submissionId !== undefined &&
+    (typeof submissionId !== "string" ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(submissionId))
+  ) return Response.json({ error: "Invalid enquiry reference." }, { status: 400 });
   const simulator = payload.enquiryType === "simulator";
   if (payload.enquiryType !== undefined && !simulator)
     return Response.json({ error: "Invalid enquiry type." }, { status: 400 });
@@ -288,15 +297,23 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
+  const enquiry = { name, business, email, phone, service, contact, details, simulator };
+  const reference = createHash("sha256")
+    .update(JSON.stringify([submissionId ?? randomUUID(), enquiry]))
+    .digest("hex");
+  const crmStatus = await recordZohoEnquiry(reference, enquiry);
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey)
+  if (!apiKey) {
+    if (crmStatus === "recorded") return Response.json({ ok: true, confirmationSent: false });
     return Response.json(
       { error: "Email delivery is not configured.", fallback: true },
       { status: 503 },
     );
+  }
   const from = process.env.CONTACT_FROM_EMAIL || fallbackFrom;
   const heading = simulator ? "New Logistics Simulator enquiry" : "New Tokani website enquiry";
-  const subject = simulator ? heading : "New Tokani enquiry";
+  const subject = `${crmStatus === "failed" ? "[CRM follow-up needed] " : ""}${simulator ? heading : "New Tokani enquiry"}`;
+  const crmFollowUp = crmStatus === "failed" ? "CRM capture failed. Enter this enquiry in TokaniCRM if the reference below is missing." : "";
   const detailsLabel = simulator ? "Enquiry details" : "Project details";
   const confirmationService = simulator ? `Logistics & Fulfilment — ${service}` : service;
   const safe = Object.fromEntries(
@@ -310,7 +327,8 @@ export async function POST(request: Request) {
       details,
     }).map(([key, value]) => [key, escapeHtml(value)]),
   );
-  const notificationSent = await sendEmail(apiKey, {
+  const noticeType = crmFollowUp ? "enquiry-crm-fallback" : "enquiry-notice";
+  const notificationSent = await sendEmail(apiKey, `${noticeType}/${reference}`, {
     from,
     to: [recipient],
     reply_to: email,
@@ -318,6 +336,8 @@ export async function POST(request: Request) {
     text: [
       heading,
       "",
+      `Enquiry reference: ${reference}`,
+      ...(crmFollowUp ? [crmFollowUp, ""] : []),
       `Name: ${name}`,
       `Business: ${business || "Not provided"}`,
       `Email: ${email}`,
@@ -328,11 +348,11 @@ export async function POST(request: Request) {
       `${detailsLabel}:`,
       details,
     ].join("\n"),
-    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;color:#222"><h1>${heading}</h1><p><strong>Name:</strong> ${safe.name}</p><p><strong>Business:</strong> ${safe.business}</p><p><strong>Email:</strong> ${safe.email}</p><p><strong>Phone:</strong> ${safe.phone}</p><p><strong>Service:</strong> ${safe.service}</p><p><strong>Preferred contact:</strong> ${safe.contact}</p><h2>${detailsLabel}</h2><p style="white-space:pre-wrap">${safe.details}</p></div>`,
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;color:#222"><h1>${heading}</h1>${crmFollowUp ? `<p><strong>${crmFollowUp}</strong></p>` : ""}<p><strong>Enquiry reference:</strong> ${reference}</p><p><strong>Name:</strong> ${safe.name}</p><p><strong>Business:</strong> ${safe.business}</p><p><strong>Email:</strong> ${safe.email}</p><p><strong>Phone:</strong> ${safe.phone}</p><p><strong>Service:</strong> ${safe.service}</p><p><strong>Preferred contact:</strong> ${safe.contact}</p><h2>${detailsLabel}</h2><p style="white-space:pre-wrap">${safe.details}</p></div>`,
   });
-  if (!notificationSent)
-    return Response.json({ error: "Email delivery failed." }, { status: 502 });
-  const confirmationSent = await sendEmail(apiKey, {
+  if (!notificationSent && crmStatus !== "recorded")
+    return Response.json({ error: "Enquiry delivery failed. Please try again." }, { status: 502 });
+  const confirmationSent = await sendEmail(apiKey, `enquiry-confirmation/${reference}`, {
     from,
     to: [email],
     reply_to: replyTo,

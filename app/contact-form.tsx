@@ -9,6 +9,7 @@ const recipient = "askme@tokani.com.fj";
 
 export default function ContactForm({ simulator = false }: { simulator?: boolean }) {
   const submitting = useRef(false);
+  const submissionId = useRef<string>(undefined);
   const [preferredContact, setPreferredContact] = useState("Email");
   const [status, setStatus] = useState<
     "idle" | "sending" | "sent" | "sent_no_confirmation" | "fallback" | "error"
@@ -48,10 +49,12 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
 
     setStatus("sending");
     try {
+      submissionId.current ??= crypto.randomUUID();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          submissionId: submissionId.current,
           enquiryType: simulator ? "simulator" : undefined,
           name,
           business,
@@ -74,6 +77,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
           /* Measurement must never affect delivery. */
         }
         formElement.reset();
+        submissionId.current = undefined;
         setPreferredContact("Email");
         return;
       }
@@ -214,7 +218,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
         )}
         {status === "error" && (
           <p className="form-status error" role="alert">
-            We couldn&apos;t send that enquiry. Please email{" "}
+            We couldn&apos;t send that enquiry. Try again or email{" "}
             <a href={`mailto:${recipient}`}>{recipient}</a> or call us on{" "}
             <a href="tel:+6799021622">+679 902 1622</a>.
           </p>

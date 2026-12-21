@@ -9,7 +9,7 @@ import {
   PageIntro,
   ProjectImage,
 } from "../../components/ui";
-import { caseStudies } from "../../lib/content";
+import { caseStudies, projects } from "../../lib/content";
 import { jadComparisons } from "../../lib/jad-comparisons";
 import { jadConnectedForms, jadTechnologies } from "../../lib/jad-implementation";
 import { pageMetadata, siteUrl } from "../../lib/seo";
@@ -46,6 +46,7 @@ export default async function CaseStudy({
   const { slug } = await params;
   const p = caseStudies[slug];
   if (!p) notFound();
+  const category = projects.find((project) => project.slug === slug)?.category;
 
   const relatedCaseStudies = Object.entries(caseStudies)
     .filter(([relatedSlug]) => relatedSlug !== slug)
@@ -70,7 +71,7 @@ export default async function CaseStudy({
 
       <PageIntro
         className="case-intro"
-        eyebrow={`${p.name} · ${p.status}`}
+        eyebrow={category ? `${p.name} · ${category}` : p.name}
         title={p.title}
         description={p.intro}
       >
@@ -96,7 +97,7 @@ export default async function CaseStudy({
             <a href="#jad-availability-heading">Groups &amp; Visa</a>
             <a href="#jad-enquiries-heading">Forms &amp; email delivery</a>
             <a href="#jad-technology-heading">Skills &amp; technologies</a>
-            <a href="#case-delivery-heading">Delivery &amp; project status</a>
+            <a href="#case-delivery-heading">Delivery outcome</a>
           </nav>
           {p.url && <a className="text-link" href={p.url} target="_blank" rel="noreferrer">View the live JAD website ↗ (opens in a new tab)</a>}
         </section>
@@ -300,7 +301,7 @@ export default async function CaseStudy({
             <div><strong>Client</strong><span>Unravel Viti</span></div>
             <div><strong>Industry</strong><span>Logistics &amp; fulfilment</span></div>
             <div><strong>Project</strong><span>Custom business system</span></div>
-            <div><strong>Status</strong><span>Controlled rollout</span></div>
+            <div><strong>Applications</strong><span>Management, merchant &amp; driver</span></div>
           </div>
           <h3>Three connected applications. One operational workflow.</h3>
           <ol className="tala-flow">
@@ -318,8 +319,8 @@ export default async function CaseStudy({
         <section className="wrap section tala-case" aria-labelledby="tala-tech">
           <p className="eyebrow">Skills &amp; technologies</p>
           <h2 id="tala-tech">Engineering around the way a business works.</h2>
-          <p>React and TypeScript for application interfaces; Supabase and PostgreSQL for authentication and data access; Vercel and GitHub for deployment and version control; Resend for controlled email workflows. The driver experience is mobile-first and reporting produces branded PDFs.</p>
-          <p className="muted">Access controls and merchant separation are designed into the platform. This is not a security certification or a claim that all live acceptance tests are complete.</p>
+          <p>React and TypeScript for application interfaces; Supabase and PostgreSQL for authentication and data access; Vercel and GitHub for deployment and version control; Resend for email workflows. The driver experience is mobile-first and reporting produces branded PDFs.</p>
+          <p className="muted">Access controls and merchant separation are designed into the platform. This is not a security certification.</p>
           <Link className="text-link" href="/case-studies/unravel-viti">See the original Unravel Viti website project →</Link>
         </section>
       </>}
@@ -392,11 +393,11 @@ export default async function CaseStudy({
           <h2 id="case-delivery-heading">Something useful to build on.</h2>
             <p>{p.outcome}</p>
             <div className="notice">
-              <h3>Project status</h3>
+              <h3>Good to know</h3>
               <p>{p.boundary}</p>
             </div>
             {slug === "tala-leka" ? (
-              <Link className="text-link" href="/products/logistics-fulfilment">Explore the MaiDelivery product direction ↗</Link>
+              <Link className="text-link" href="/products/logistics-fulfilment">Explore MaiDelivery features ↗</Link>
             ) : p.url ? (
               <a
                 className="text-link"

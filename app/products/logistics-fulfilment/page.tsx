@@ -10,7 +10,7 @@ const path = "/products/logistics-fulfilment";
 
 export const metadata = pageMetadata(
   "MaiDelivery — Logistics & Fulfilment Management Software for Fiji",
-  "Explore Tokani’s last-mile software for Fiji, with grouped rural dispatch, per-order proof of delivery and offline driver mode in Simulator testing.",
+  "Explore Tokani’s last-mile software for Fiji, with grouped rural dispatch, per-order proof of delivery and an offline driver mode.",
   path,
 );
 
@@ -78,9 +78,9 @@ export default function LogisticsFulfilment() {
         <Breadcrumbs items={[{ label: "Products", href: "/products" }, { label: "MaiDelivery", href: path }]} />
       </div>
       <PageIntro
-        eyebrow="MaiDelivery · Existing software, release gated"
+        eyebrow="MaiDelivery · Delivery & fulfilment"
         title="MaiDelivery — Goods & fulfilment management"
-        description="A delivery management product direction for courier and logistics operators, with existing software covering order intake, dispatch, proof of delivery and reporting. Standalone commercial availability is subject to release verification."
+        description="Delivery management software designed for courier and logistics operators, bringing order intake, dispatch, proof of delivery and reporting into one workflow."
         className={styles.intro}
       >
         <nav className={styles.links} aria-label="On this page">
@@ -106,7 +106,7 @@ export default function LogisticsFulfilment() {
         <div className={styles.benefitList}>
           <div>
             <h3>Standard orders</h3>
-            <p>Eligible orders build up in a queue. In the documented pilot setup, it takes five distinct shoppers for a village or ten for a district. Repeat orders from the same shopper count once. Dispatch reviews and releases the group, then assigns it to a run.</p>
+            <p>Eligible orders build up in a queue. For example, a group can be set at five distinct shoppers for a village or ten for a district. Repeat orders from the same shopper count once. Dispatch reviews and releases the group, then assigns it to a run.</p>
           </div>
           <div>
             <h3>Premium orders</h3>
@@ -127,7 +127,7 @@ export default function LogisticsFulfilment() {
               <li key={title}><h3>{title}</h3><p>{text}</p></li>
             ))}
           </ol>
-          <p className={styles.availability}><strong>Availability.</strong> Offline driver mode has been demonstrated in Simulator testing; standalone release remains gated.</p>
+          <p className={styles.availability}><strong>See it for yourself.</strong> Try offline driver mode with fictional deliveries in the Simulator, or <Link href="/contact">ask us about availability and fit</Link>.</p>
         </div>
       </section>
 

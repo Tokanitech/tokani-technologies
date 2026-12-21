@@ -146,7 +146,6 @@ export const projects = [
   "slug": "tala-leka",
   "name": "Tala Leka Logistics",
   "category": "Custom business systems · Logistics",
-  "status": "Controlled rollout",
   "image": "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795688723/tala-leka/simulation-operations-2026.png",
   "description": "A connected last-mile fulfilment management platform developed for Unravel Viti, with management, merchant and driver applications.",
   "href": "/case-studies/tala-leka",
@@ -162,7 +161,6 @@ export const projects = [
     slug: "unravel-viti",
     name: "Unravel Viti",
     category: "Tourism & transport",
-    status: "Live website",
     image: "/portfolio/unravel-home-20260920.jpg",
     description:
       "A community-led tourism website with guided customer enquiries, branded communications and ongoing engineering care.",
@@ -180,7 +178,6 @@ export const projects = [
     slug: "vatudei",
     name: "Vatudei Travel",
     category: "Travel & visa services",
-    status: "In development",
     image: "/portfolio/portfolio-vatudei.jpg",
     description:
       "A website build centred on a women-led business, its real team and a guided route to the right service.",
@@ -196,7 +193,6 @@ export const projects = [
     slug: "dfc",
     name: "Discount Flight Centre",
     category: "Travel & trade communications",
-    status: "Website & campaign work",
     image: "/portfolio/portfolio-dfc.jpg",
     description:
       "A travel website with custom fare guidance, enquiry context and a before-you-travel planning tool.",
@@ -213,7 +209,6 @@ export const projects = [
     slug: "jad",
     name: "JAD Travel",
     category: "Corporate & specialist travel",
-    status: "Original build & strategic revamp",
     image: "/portfolio/portfolio-jad.jpg",
     description:
       "A website revamp with clearer services, protected enquiry forms and branded email acknowledgements.",
@@ -230,7 +225,6 @@ export const projects = [
     slug: "macquarie",
     name: "Macquarie Travelworld",
     category: "Travel services",
-    status: "Website project",
     image: "/portfolio/portfolio-macquarie.jpg",
     description:
       "A structured online presence introducing the business, its services and customer contact pathways.",
@@ -246,7 +240,6 @@ export const projects = [
     slug: "careers",
     name: "Tokani Careers",
     category: "Community technology",
-    status: "Public platform",
     image: "/portfolio/portfolio-careers.jpg",
     description:
       "A Fiji-focused tool for exploring subjects, careers and study pathways.",
@@ -262,7 +255,6 @@ export const projects = [
     slug: "quote-my-job",
     name: "Quote My Job",
     category: "Tools for small businesses",
-    status: "Public tool",
     image: "/portfolio/portfolio-quote-my-job.svg",
     description:
       "A job-costing and pricing tool for builders and tradespeople.",
@@ -278,7 +270,6 @@ export const projects = [
     slug: "fnu",
     name: "FNU Programme Finder",
     category: "Education",
-    status: "Tokani demonstration",
     image: "/portfolio/portfolio-fnu.jpg",
     description:
       "An institution-specific demonstration of programme navigation. It is not an official FNU platform or an admission decision tool.",
@@ -298,7 +289,6 @@ export const caseStudies: Record<
     title: string;
     intro: string;
     image: string;
-    status: string;
     challenge: string;
     work: string[];
     capabilities: string[];
@@ -316,14 +306,13 @@ export const caseStudies: Record<
   "title": "From a business concept to a connected logistics platform.",
   "intro": "Tokani developed a custom last-mile fulfilment management system for Unravel Viti, designed around the operational requirements of Fiji businesses.",
   "image": "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795688723/tala-leka/simulation-operations-2026.png",
-  "status": "Controlled rollout",
   "challenge": "Unravel needed a structured way to manage NewWorld delivery orders, coordinate drivers, document handovers and reconcile work. The broader opportunity was to support both online and traditional merchants without requiring each merchant to operate its own delivery infrastructure.",
   "work": [
     "Designed connected management and dispatch, merchant and mobile driver interfaces.",
     "Implemented structured order intake, driver assignment, collection checks, delivery status and partial, failed and returned delivery workflows.",
     "Developed digital proof of delivery with recipient acknowledgement, photographs and signatures, plus branded statements and operational reporting.",
-    "Built role-based access, merchant-scoped records, account provisioning and event-driven notification capabilities with controlled activation.",
-    "Established separate production and simulation environments for demonstration, training and release verification."
+    "Built role-based access, merchant-scoped records, account provisioning and event-driven notification capabilities.",
+    "Established separate production and simulation environments so teams can explore and train without touching customer records."
   ],
   "capabilities": [
     "Business process design",
@@ -340,8 +329,8 @@ export const caseStudies: Record<
       "href": "/services/custom-systems"
     }
   ],
-  "outcome": "A deployed core platform and separate simulation environment provide the technological foundation for Unravel to offer a multi-merchant last-mile fulfilment service. NewWorld is the initial use case; other retailers, pharmacies and traditional merchants are potential expansion opportunities, subject to operational and handling requirements.",
-  "boundary": "The platform is progressing through controlled rollout. Live acceptance, security and notification checks remain release gates; no claims are made about delivery volumes, financial results, regulatory approval or security certification. All screenshots and documents shown use fictional or simulation data.",
+  "outcome": "One connected platform gives Unravel the technology to coordinate merchants, dispatch and drivers, and to keep each delivery traceable from order to handover. It is designed around NewWorld orders first, with a model that can suit other retailers, pharmacies and traditional merchants, subject to operational and handling requirements.",
+  "boundary": "This case study describes what the system is designed to do. No claims are made about delivery volumes, financial results, regulatory approval or security certification. All screenshots and documents shown use fictional or simulation data.",
   "seoTitle": "Tala Leka Logistics Software — Fiji Custom Business Systems",
   "seoDescription": "Explore the Tala Leka logistics management system developed by Tokani for Unravel Viti: dispatch, merchant and driver portals, digital delivery evidence and reporting.",
   "dateModified": "2026-11-27T08:17:00+12:00"
@@ -352,7 +341,6 @@ export const caseStudies: Record<
     intro:
       "Business discovery, a responsive tourism website and a guided enquiry system connecting customers, reservations and marketing insight.",
     image: "/portfolio/unravel-home-20260920.jpg",
-    status: "Live website",
     challenge:
       "Unravel’s vision spans transport, cultural experiences and community opportunity. The first website needed to give customers a clear starting point without forcing every future ambition into launch.",
     work: [
@@ -381,9 +369,9 @@ export const caseStudies: Record<
       { label: "Guided enquiry solutions", href: "/services/guided-enquiries" },
     ],
     outcome:
-      "A live digital storefront at unravelfiji.com.fj with a guided enquiry journey, structured reservations emails, customer acknowledgements and aggregate enquiry measurement. The solution supports existing reservations workflows without requiring a new CRM.",
+      "A digital storefront at unravelfiji.com.fj with a guided enquiry journey, structured reservations emails, customer acknowledgements and aggregate enquiry measurement. The solution supports existing reservations workflows without requiring a new CRM.",
     boundary:
-      "The website is live at unravelfiji.com.fj. An accepted enquiry is not a confirmed booking, payment or guaranteed inbox delivery. The website does not include a durable lead register or automatic quotation engine. Internal engineering verification is not independent security certification; customer time savings, booking growth and conversion improvements have not been measured here.",
+      "An accepted enquiry is not a confirmed booking, payment or guaranteed inbox delivery. The website does not include a durable lead register or automatic quotation engine. Internal engineering verification is not independent security certification; customer time savings, booking growth and conversion improvements have not been measured here.",
     seoTitle: "Unravel Viti Tourism Website — Fiji",
     seoDescription:
       "See how Tokani built Unravel Viti’s Fiji tourism website, guided customer enquiries, branded acknowledgements, privacy-conscious analytics and ongoing software maintenance.",
@@ -396,7 +384,6 @@ export const caseStudies: Record<
     intro:
       "Website design and guided service navigation for a women-led travel and visa business in Fiji.",
     image: "/portfolio/portfolio-vatudei.jpg",
-    status: "In development",
     challenge:
       "Vatudei needed an online presence that reflects its people and experience while helping customers understand what kind of assistance to ask for without turning a low-volume, walk-in-led business into an unnecessarily complex booking system.",
     work: [
@@ -417,9 +404,9 @@ export const caseStudies: Record<
       { label: "Yavu — Websites & digital foundations", href: "/services/website-development" },
     ],
     outcome:
-      "A website build and working service-navigation interface that can support a clearer first conversation with the Vatudei team while leaving unnecessary appointment complexity out of the first release.",
+      "A website build and working service-navigation interface that can support a clearer first conversation with the Vatudei team while leaving unnecessary appointment complexity out.",
     boundary:
-      "The project is in development. The agreed next step is a simple enquiry-led journey; appointment scheduling is deferred. This project does not claim live appointment booking, production email delivery or visa-eligibility assessment.",
+      "The Visa Navigator suggests a service to ask about; it is not a visa-eligibility assessment. The journey is enquiry-led, without appointment booking.",
     seoTitle: "Vatudei Travel & Visa Website — Fiji",
     seoDescription:
       "A Fiji travel and visa website case study covering service structure, guided navigation, responsive design and a deliberately simple enquiry-led customer journey.",
@@ -431,7 +418,6 @@ export const caseStudies: Record<
     intro:
       "Website, interactive fare guidance and travel-planning tools for Discount Flight Centre in Fiji.",
     image: "/portfolio/portfolio-dfc.jpg",
-    status: "Website & campaign work",
     challenge:
       "DFC needed more than a general travel website. Customers also need help understanding fare trade-offs, preparing for travel and reaching the right consultant without mistaking general guidance for a live airline quote.",
     work: [
@@ -468,7 +454,6 @@ export const caseStudies: Record<
     intro:
       "Original website development and a second-generation revamp for JAD Travel, a long-established Suva travel agency serving corporate, group, medical and specialist travel customers.",
     image: "/portfolio/portfolio-jad.jpg",
-    status: "Original build & strategic revamp",
     challenge:
       "The first build gave JAD a modern digital foundation, but launch also gave us a real product to assess. The next question was whether the website represented a long-established Fiji travel business as clearly as it could: corporate and group travel, medical-travel coordination, visa assistance, specialist consultants and the customer pathways that connect those services.",
     work: [

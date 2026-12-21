@@ -8,7 +8,7 @@ test('sitemap lists every intended public page exactly once',async()=>{const r=a
 test('robots allows production crawling and points to sitemap',async()=>{const r=await fetch(base+'/robots.txt');assert.equal(r.status,200);const s=await r.text();assert.match(s,/Allow: \//);assert.match(s,/Sitemap: https:\/\/www.tokani.com.fj\/sitemap.xml/);});
 test('legacy URLs redirect to their replacements',async()=>{for(const [old,next]of [['/index.html','/'],['/solutions.html','/services'],['/story.html','/about'],['/how-we-work.html','/about#approach'],['/contact.html','/contact']]){const r=await fetch(base+old,{redirect:'manual'});assert.equal(r.status,308);assert.equal(new URL(r.headers.get('location'),base).href,base+next);}});
 test('unknown services and case studies return 404',async()=>{for(const p of ['/services/missing','/case-studies/missing'])assert.equal((await fetch(base+p)).status,404);});
-test('Vatudei is marked in development and appointment work is not claimed live',async()=>{const s=await(await fetch(base+'/case-studies/vatudei')).text();assert.match(s,/In development/);assert.match(s,/appointment scheduling is deferred/);assert.match(s,/does not claim live appointment booking/);});
+test('Vatudei explains its features without claiming appointment booking or visa decisions',async()=>{const s=await(await fetch(base+'/case-studies/vatudei')).text();assert.match(s,/Visa Navigator/);assert.match(s,/not a visa-eligibility assessment/);assert.match(s,/without appointment booking/);});
 test('form labels and mobile navigation control are rendered',async()=>{const s=await(await fetch(base+'/contact')).text();for(const field of ['name','business','email','phone','category','contact','details'])assert.ok(s.includes(`name="${field}"`));assert.match(s,/aria-controls="main-navigation"/);assert.match(s,/aria-expanded="false"/);assert.match(s,/href="\/privacy"/);});
 test('local images resolve and security response headers exist',async()=>{const home=await fetch(base+'/');assert.equal(home.headers.get('x-content-type-options'),'nosniff');assert.equal(home.headers.get('x-frame-options'),'DENY');const csp=home.headers.get('content-security-policy')||'';assert.match(csp,/default-src 'self'/);assert.match(csp,/frame-ancestors 'none'/);for(const p of ['/portfolio/portfolio-vatudei.jpg','/portfolio/portfolio-unravel.jpg','/portfolio/jad-team-current.webp','/portfolio/jad-storefront.jpg','/brand/tokani-logo-transparent.webp'])assert.equal((await fetch(base+p)).status,200);});
 
@@ -61,7 +61,7 @@ test('Tala Leka case study is discoverable and accurately labelled',async()=>{
     const html=await(await fetch(base+path)).text();assert.match(html,/href="\/case-studies\/tala-leka"/);
   }
   const html=await(await fetch(base+'/case-studies/tala-leka')).text();
-  assert.match(html,/Controlled rollout/);assert.match(html,/fictional|Fictional/);
+  assert.match(html,/fictional|Fictional/);assert.match(html,/No claims are made about delivery volumes/);
   for(const label of ['Operations','Order intake','Driver app','Merchant view','Monthly statement','Proof of delivery'])assert.ok(html.includes(label));
   assert.match(html,/href="\/portfolio\/tala-leka\/monthly-statement\.pdf"/);assert.match(html,/href="\/portfolio\/tala-leka\/proof-of-delivery\.pdf"/);
   assert.match(html,/href="\/services\/custom-systems"/);
@@ -76,19 +76,18 @@ test('Tala Leka sample documents are served as valid local PDFs',async()=>{
 });
 
 
-test('Independent product portfolio identifies intended audiences, feature scope, benefits and availability', async()=>{
+test('Independent product portfolio identifies intended audiences, features, benefits and where to ask about availability', async()=>{
   const products=await(await fetch(base+'/products')).text();
-  for(const [id,name,stage] of [['mairez','MaiRez','Product concept'],['mairun','MaiRun','Demonstration stage'],['maidelivery','MaiDelivery','Existing software · release gated'],['maifleet','MaiFleet','Product concept'],['maifinance','MaiFinance','Exploratory concept']]){
+  for(const [id,name] of [['mairez','MaiRez'],['mairun','MaiRun'],['maidelivery','MaiDelivery'],['maifleet','MaiFleet'],['maifinance','MaiFinance']]){
     const card=products.match(new RegExp('<article[^>]*id="'+id+'"[\\s\\S]*?<\\/article>'));
     assert.ok(card,id);
-    for(const value of [name,stage,'Key features','Business benefit'])assert.ok(card[0].includes(value),id+' missing '+value);
+    for(const value of [name,'<strong>For:</strong>','Key features','Business benefit'])assert.ok(card[0].includes(value),id+' missing '+value);
   }
   for(const channel of ['online stores','phone calls','email','social media','messaging apps','in-store sales'])assert.ok(products.includes(channel),channel);
   assert.match(products,/An e-commerce website is not required/);
   assert.match(products,/Direct integration with third-party sales channels is not implied/);
   assert.match(products,/Single sign-in/);
-  assert.match(products,/planned capabilities/);
-  assert.match(products,/not a claim that all modules, integrations or subscriptions are currently available/);
+  assert.match(products,/we will confirm availability, integrations and fit/);
   assert.doesNotMatch(products,/Tala Leka Logistics|NewWorld|Unravel Viti/);
   const home=await(await fetch(base+'/')).text();
   assert.match(home,/href="\/products#business-products"/);
@@ -98,7 +97,7 @@ test('Independent product portfolio identifies intended audiences, feature scope
   assert.match(legacy,/href="\/products\/logistics-fulfilment"/);
 });
 
-test('logistics details explain rural dispatch, offline rollout and Simulator access', async () => {
+test('logistics details explain rural dispatch, offline driver mode and Simulator access', async () => {
   const products = await (await fetch(base + '/products')).text();
   assert.match(products, /href="\/products\/logistics-fulfilment"/);
   assert.match(products, /href="\/products\/logistics-fulfilment#simulator"/);
@@ -107,7 +106,8 @@ test('logistics details explain rural dispatch, offline rollout and Simulator ac
     assert.ok(detail.includes(`href="#${anchor}"`));
     assert.ok(detail.includes(`id="${anchor}"`));
   }
-  assert.match(detail, /has been demonstrated in Simulator testing; standalone release remains gated/);
+  assert.match(detail, /Try offline driver mode with fictional deliveries in the Simulator/);
+  assert.match(detail, /href="\/contact">ask us about availability and fit<\/a>/);
   assert.match(detail, /five distinct shoppers for a village or ten for a district/);
   assert.match(detail, /Premium orders bypass the Standard threshold/);
   assert.match(detail, /stay pending until the system confirms them/);
@@ -132,7 +132,7 @@ test('creative visual stories retain accessible controls and honest product cont
   assert.match(logistics,/Explore the roles/);
   assert.match(logistics,/Not live tracking/);
   assert.match(logistics,/Explore delivery stages/);
-  assert.match(logistics,/has been demonstrated in Simulator testing; standalone release remains gated/);
+  assert.match(logistics,/fictional deliveries/);
   const products=await(await fetch(base+'/products')).text();
   assert.match(products,/Illustrative job costs/);
   assert.match(products,/Example only/);
@@ -144,10 +144,6 @@ test('creative visual stories retain accessible controls and honest product cont
 test('client solution approach links business decisions to evidenced work', async () => {
   for (const path of ['/', '/about']) {
     const html = await (await fetch(base + path)).text();
-    if (path === '/about') {
-      assert.match(html, /controlled rollout/i);
-      assert.match(html, /in development/i);
-    }
     for (const slug of ['unravel-viti', 'tala-leka', 'jad', 'dfc', 'vatudei']) {
       assert.ok(html.includes('href="/case-studies/' + slug + '"'), path + ' missing ' + slug);
     }
@@ -185,17 +181,11 @@ test('homepage highlights each business product directly and retains public tool
   assert.ok(home.indexOf('id="platforms"') < home.indexOf('id="approach"'));
   const section=home.match(/<section[^>]*id="platforms"[\s\S]*?<\/section>/)?.[0];
   assert.ok(section);
-  for(const [id,name,stage] of [
-    ['mairez','MaiRez','Product concept'],['mairun','MaiRun','Demonstration stage'],
-    ['maidelivery','MaiDelivery','Existing software · release gated'],
-    ['maifleet','MaiFleet','Product concept'],['maifinance','MaiFinance','Exploratory concept']
-  ]){
+  for(const [id,name] of [['mairez','MaiRez'],['mairun','MaiRun'],['maidelivery','MaiDelivery'],['maifleet','MaiFleet'],['maifinance','MaiFinance']]){
     const link=section.match(new RegExp('<a[^>]*href="/products#'+id+'"[^>]*>[\\s\\S]*?<\\/a>'));
     assert.ok(link,id);
     assert.ok(link[0].includes(name),name);
-    assert.ok(!link[0].includes(stage),stage);
-    const card=products.match(new RegExp('<article[^>]*id="'+id+'"[\\s\\S]*?<\\/article>'));
-    assert.ok(card?.[0].includes(stage),id+' stage on the Products page');
+    assert.ok(products.includes('id="'+id+'"'),id+' on the Products page');
   }
   for(const id of ['careers','quote-my-job']){
     assert.ok(section.includes('href="/products#'+id+'"'));
@@ -279,4 +269,14 @@ test('homepage shows features and benefits without development stages or unverif
   assert.doesNotMatch(home, /ISO[ -]?\d|ISO certif|guaranteed security|100% secure/i);
   const work = home.match(/<section[^>]*id="work"[\s\S]*?<\/section>/)[0];
   for (const label of ['The problem', 'What we developed', 'The benefit']) assert.equal(work.split(`<dt>${label}</dt>`).length - 1, 3, label);
+});
+
+test('no public page describes a product or project by its development stage', async () => {
+  const stages = /product concept|exploratory concept|demonstration stage|release[ -]gate|controlled rollout|(?:is|work) in development|>in development|product direction|planned (?:scope|capabilit|shared|access)|coming soon|project status/i;
+  // Removing a stage must not turn into a claim that the product is already operating.
+  const launchClaims = /available now|now live|now available|fully operational|start your trial/i;
+  for (const path of pages) {
+    const html = (await (await fetch(base + path)).text()).replace(/<!-- -->/g, '');
+    for (const pattern of [stages, launchClaims]) assert.equal(html.match(pattern)?.[0], undefined, path);
+  }
 });

@@ -1,4 +1,5 @@
-// Shared public names, status, summaries, and enquiry labels. Keep product readiness explicit.
+// Shared public names, summaries, and enquiry labels. `status` is an internal
+// readiness record: public pages show features and benefits, not development stages.
 export const businessProducts = [
   {
     id: "mairez",

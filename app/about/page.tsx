@@ -113,7 +113,7 @@ export default function About() {
         <div className="related-case-grid client-approach-grid">
           <article className="related-case-card">
             <h3>Unravel Viti: start with a useful foundation.</h3>
-            <p>A tourism and transport website made the launch offering easier to explore. A separate logistics requirement called for an operational system, not just more website pages. Tala Leka connects order handling, dispatch, driver workflows and delivery evidence in a controlled rollout.</p>
+            <p>A tourism and transport website made the offering easier to explore. A separate logistics requirement called for an operational system, not just more website pages. Tala Leka connects order handling, dispatch, driver workflows and delivery evidence in one system.</p>
             <div className="related-service-links">
               <Link className="text-link" href="/case-studies/unravel-viti">Website case study →</Link>
               <Link className="text-link" href="/case-studies/tala-leka">Tala Leka case study →</Link>
@@ -131,14 +131,14 @@ export default function About() {
           </article>
           <article className="related-case-card">
             <h3>Vatudei Travel: avoid unnecessary complexity.</h3>
-            <p>A guided visa-service navigator fits the needs of a walk-in-led business better than a complex appointment system at this stage. The project is in development; the navigator is not a visa eligibility decision tool.</p>
+            <p>A guided visa-service navigator fits the needs of a walk-in-led business better than a complex appointment system. It helps customers find the right service before they enquire. The navigator is not a visa eligibility decision tool.</p>
             <Link className="text-link" href="/case-studies/vatudei">See the scope decisions →</Link>
           </article>
         </div>
         <div className="case-summary">
           <p className="eyebrow">Responsible delivery</p>
           <h2>Clear commitments, practical checks and honest reporting.</h2>
-          <p>We aim to agree the cost of building and operating the solution, who can access information, how changes are reviewed and how the solution will be supported. The extent of testing, security controls and release checks depends on the agreed scope and risk. We distinguish demonstrations, pilots and live services, and do not claim measured business benefits or certification without evidence.</p>
+          <p>We aim to agree the cost of building and operating the solution, who can access information, how changes are reviewed and how the solution will be supported. The extent of testing, security controls and release checks depends on the agreed scope and risk. We label demonstrations and sample data clearly, and do not claim measured business benefits or certification without evidence.</p>
           <Link className="text-link" href="/services">Explore the solutions we offer →</Link>
           <p>Our engineering approach connects business discovery with secure design, verification, controlled releases and ongoing care within agreed scope.</p>
           <Link className="text-link" href="/engineering-assurance">Explore Engineering &amp; Assurance →</Link>

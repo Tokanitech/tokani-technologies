@@ -1,6 +1,6 @@
 # Homepage commercial and customer journey revamp, Phase 1 — 22 December 2026
 
-Scope: the homepage and the smallest shared changes it needs. No change to other routes, URLs, prices, product stages, contact handling, email, hosting or dependencies. Baseline: `main` at `01bdbea` (PR #40). Not merged or released; release needs explicit Product Owner approval.
+Scope: the homepage and the smallest shared changes it needs. By later Product Owner direction it also includes a wording change on other pages (see "Development stages on other pages"). No change to URLs, prices, contact handling, email, hosting or dependencies. Baseline: `main` at `01bdbea` (PR #40). Not merged or released; release needs explicit Product Owner approval.
 
 ## Initial assessment
 
@@ -18,13 +18,27 @@ Scope: the homepage and the smallest shared changes it needs. No change to other
 
 - **Order:** hero, service pathways, Mai products, client work, Why Tokani, closing message. Existing section anchors (`top`, `services`, `platforms`, `work`, `case-studies`, `approach`, `story`, `contact`, `education-case`) are kept so old links still land correctly.
 - **Prices** are read from `app/lib/content.ts`, which also feeds the service pages. The price notes are unchanged. A test compares the homepage with each service page.
-- **Development stages are not shown on the homepage**, by Product Owner direction after the first review. This replaces the brief's homepage readiness disclosure. Each Mai product shows its purpose, features and benefit instead, and client projects show their category instead of a status. Nothing is described as launched or operational, and a link invites visitors to ask about availability. The stages in `app/lib/product-catalogue.ts` are unchanged and still appear on `/products`; case study statuses are also unchanged.
-- **MaiHQ** is described by what it is designed to do, without a link, a product card or an enquiry option. The Product Owner should confirm public use of the name before release.
-- **Client work** wording follows the published case studies. Benefits say what the work was designed to do and do not claim measured results. The historical Tala Leka case study is unchanged.
+- **Development stages are not shown on the homepage**, by Product Owner direction after the first review. This replaces the brief's homepage readiness disclosure. Each Mai product shows its purpose, features and benefit instead, and client projects show their category instead of a status. Nothing is described as launched or operational, and a link invites visitors to ask about availability. The same direction was later extended to the other pages; see "Development stages on other pages".
+- **MaiHQ** is described by what it is designed to do, without a link, a product card or an enquiry option. The Product Owner confirmed public use of the name on 22 December 2026.
+- **Client work** wording follows the published case studies. Benefits say what the work was designed to do and do not claim measured results. The historical Tala Leka case study keeps its scope and evidence.
 - **Hero image** is the existing Unravel Viti website screenshot. It is stored locally, unlike the Tala Leka image, which is served from Cloudinary.
 - **Interactive service journey** stays on `/services`. The homepage no longer has interactive widgets or animation of its own.
 - **Page title, description, canonical URL and structured data** are unchanged.
-- Styles used only by the removed homepage sections were deleted from `globals.css`. The 19 other routes were compared pixel by pixel with the baseline to confirm nothing else depended on them.
+- Styles used only by the removed homepage sections were deleted from `globals.css`. The 19 other routes were compared pixel by pixel with the baseline, before their wording changed, to confirm nothing else depended on them.
+
+## Development stages on other pages
+
+On 22 December 2026 the Product Owner asked for software development stages to come off every page, with features and benefits shown instead. Layouts, URLs, prices and page structure are kept.
+
+| Page | Change |
+| --- | --- |
+| `/products` | Stage badges, "planned scope" and release notes removed. Cards keep audience, features and benefit. The shared panel says what the family is designed to do and offers to confirm availability, integrations and fit |
+| `/products/logistics-fulfilment` | "Release gated" wording removed. The offline section invites visitors to try the Simulator or ask about availability |
+| `/our-work`, `/case-studies` | Status badges removed. Vatudei Travel moves from "Work in development" into "Client websites & integrations", so the `#in-development` section link no longer exists |
+| `/case-studies/*` | The heading shows the project category. "Project status" becomes "Good to know" |
+| `/about`, `/services/guided-enquiries` | Stage phrases replaced with what the solution does |
+
+Kept on purpose, because they are not development stages: fictional and simulation data labels, "not an official FNU platform", "not a live quote", "not a visa-eligibility assessment", third-party integration limits, and the statements that no measured results or certification are claimed. No product is described as launched, live or operational. `status` in `app/lib/product-catalogue.ts` remains as an internal readiness record and is not rendered. A site test checks every public page for stage wording and launch claims.
 
 ## Modified files
 
@@ -38,7 +52,7 @@ Scope: the homepage and the smallest shared changes it needs. No change to other
 | `app/components/work-showcase.tsx` | Removed: only the old hero used it |
 | `app/lib/product-catalogue.ts` | Added homepage wording: `role`, `homeFeatures`, `homeBenefit` |
 | `app/globals.css` | Unused homepage styles removed; 340px header fix |
-| `tests/site.test.mjs` | Three homepage tests added; the service selector check now targets `/services`; stage checks now cover `/products` and confirm stages are absent from the homepage |
+| `tests/site.test.mjs` | Three homepage tests added; the service selector check now targets `/services`; stage and launch-claim checks now cover every public page |
 | `docs/evidence/homepage-20261222/` | Before and after screenshots, 390px and 1440px |
 
 ## Verification (local, production build)
@@ -47,11 +61,11 @@ Scope: the homepage and the smallest shared changes it needs. No change to other
 |---|---|
 | `npm run lint`, `npm run build`, `npm run typecheck` | Pass |
 | `npm test` | 19 of 19 |
-| `npm run test:site` | 47 of 47 (44 existing, 3 new) |
+| `npm run test:site` | 48 of 48 (44 existing, 4 new; checks that required stage wording were deliberately updated) |
 | `tests/visual-audit.mjs` in Chromium at 320, 390, 768, 1024 and 1440px | 100 of 100 route and width combinations, 20 of 20 navigation and mocked enquiry steps, 0 findings |
 | axe on the homepage at all five widths, all default rules | 0 violations |
 | Homepage overflow, broken images, console and page errors at all five widths | None |
-| Other 19 routes against the baseline at 390, 768 and 1440px | 57 of 57 screenshots identical |
+| Other 19 routes against the baseline at 390, 768 and 1440px | 57 of 57 screenshots identical before the later wording change; the 8 routes it did not touch are still identical (24 of 24) |
 
 WebKit is not available in the local environment. It runs in the "Website visual audit" workflow on the pull request, which remains a merge gate. It passed in full, WebKit included, on the first version of this pull request (`ef51c84`); see the pull request checks for later commits. Audit enquiries are intercepted in the browser; no real enquiry was sent.
 

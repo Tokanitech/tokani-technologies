@@ -9,7 +9,7 @@ test('robots allows production crawling and points to sitemap',async()=>{const r
 test('legacy URLs redirect to their replacements',async()=>{for(const [old,next]of [['/index.html','/'],['/solutions.html','/services'],['/story.html','/about'],['/how-we-work.html','/about#approach'],['/contact.html','/contact']]){const r=await fetch(base+old,{redirect:'manual'});assert.equal(r.status,308);assert.equal(new URL(r.headers.get('location'),base).href,base+next);}});
 test('unknown services and case studies return 404',async()=>{for(const p of ['/services/missing','/case-studies/missing'])assert.equal((await fetch(base+p)).status,404);});
 test('Vatudei is marked in development and appointment work is not claimed live',async()=>{const s=await(await fetch(base+'/case-studies/vatudei')).text();assert.match(s,/In development/);assert.match(s,/appointment scheduling is deferred/);assert.match(s,/does not claim live appointment booking/);});
-test('form labels and mobile navigation control are rendered',async()=>{const s=await(await fetch(base+'/contact')).text();for(const field of ['name','business','email','phone','service','contact','details'])assert.ok(s.includes(`name="${field}"`));assert.match(s,/aria-controls="main-navigation"/);assert.match(s,/aria-expanded="false"/);assert.match(s,/href="\/privacy"/);});
+test('form labels and mobile navigation control are rendered',async()=>{const s=await(await fetch(base+'/contact')).text();for(const field of ['name','business','email','phone','category','contact','details'])assert.ok(s.includes(`name="${field}"`));assert.match(s,/aria-controls="main-navigation"/);assert.match(s,/aria-expanded="false"/);assert.match(s,/href="\/privacy"/);});
 test('local images resolve and security response headers exist',async()=>{const home=await fetch(base+'/');assert.equal(home.headers.get('x-content-type-options'),'nosniff');assert.equal(home.headers.get('x-frame-options'),'DENY');const csp=home.headers.get('content-security-policy')||'';assert.match(csp,/default-src 'self'/);assert.match(csp,/frame-ancestors 'none'/);for(const p of ['/portfolio/portfolio-vatudei.jpg','/portfolio/portfolio-unravel.jpg','/portfolio/jad-team-current.webp','/portfolio/jad-storefront.jpg','/brand/tokani-logo-transparent.webp'])assert.equal((await fetch(base+p)).status,200);});
 
 test('service pages state the locked first-year value clearly',async()=>{const s=await(await fetch(base+'/services')).text();assert.match(s,/1 professional business email mailbox/);assert.match(s,/2 professional business email mailboxes/);assert.match(s,/SME digitisation package/);assert.ok(!s.includes('Website and CRM package'));});
@@ -200,14 +200,13 @@ test('homepage highlights each business product directly and retains public tool
   assert.match(section,/Shared sign-in and connected workflows are planned/);
 });
 
-test('general and simulator enquiry types are grouped and remain separate',async()=>{
+test('general enquiry starts with categories and simulator options remain separate',async()=>{
   const html=await(await fetch(base+'/contact')).text();
-  const contact=html.match(/<select[^>]*name="service"[^>]*>[\s\S]*?<\/select>/)?.[0];
+  const contact=html.match(/<select[^>]*name="category"[^>]*>[\s\S]*?<\/select>/)?.[0];
   assert.ok(contact);
-  assert.match(contact,/optgroup label="Website &amp; business services"/);
-  assert.match(contact,/optgroup label="Tokani business products"/);
-  for(const label of ['Yavu — Website foundation','Tubu — Website and CRM','Qaqa — Custom system','Guided enquiry systems','MaiRez — Reservations &amp; CRM','MaiRun — Passenger transport','MaiDelivery — Delivery &amp; fulfilment','MaiFleet — Fleet management','MaiFinance — Invoicing &amp; receipting','Not sure yet']) assert.ok(contact.includes(label),label);
-  assert.doesNotMatch(contact,/TravelOps|Simulator access for my team/);
+  for(const label of ['Web Development','Software Services','Custom Systems &amp; Automation','General Enquiry']) assert.ok(contact.includes(label),label);
+  assert.doesNotMatch(contact,/Yavu|MaiRun|TravelOps|Simulator access for my team/);
+  assert.doesNotMatch(html,/<select[^>]*name="service"/);
   const sim=await(await fetch(base+'/products/logistics-fulfilment/request-access')).text();
   const simulator=sim.match(/<select[^>]*name="service"[^>]*>[\s\S]*?<\/select>/)?.[0];
   assert.ok(simulator);

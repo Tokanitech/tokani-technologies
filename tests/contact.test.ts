@@ -13,6 +13,7 @@ const payload = {
   business: "",
   email: "client@example.com",
   phone: "+679 9000000",
+  category: "General Enquiry",
   service: "Not sure yet",
   contact: "Email",
   details: "Test enquiry only",
@@ -21,6 +22,7 @@ const payload = {
 const simulatorPayload = {
   ...payload,
   enquiryType: "simulator",
+  category: undefined,
   business: "Example Couriers",
   phone: "",
   service: "Simulator access for my team",
@@ -247,36 +249,51 @@ test("Simulator enquiries record applicant details and send a specific acknowled
 });
 
 
-test("all new business product enquiries preserve the selected topic in both emails", async () => {
+test("all supported category and option pairs preserve both selections in the emails", async () => {
   process.env.RESEND_API_KEY = "test-key";
   const choices = [
-    "MaiRez — Reservations & CRM",
-    "MaiRun — Passenger transport",
-    "MaiDelivery — Delivery & fulfilment",
-    "MaiFleet — Fleet management",
-    "MaiFinance — Invoicing & receipting",
-    "Guided enquiry systems",
+    ["Web Development", "Yavu — Website foundation"],
+    ["Web Development", "Tubu — Website and CRM"],
+    ["Software Services", "MaiRez — Reservations & CRM"],
+    ["Software Services", "MaiRun — Passenger transport"],
+    ["Software Services", "MaiDelivery — Delivery & fulfilment"],
+    ["Software Services", "MaiFleet — Fleet management"],
+    ["Software Services", "MaiFinance — Invoicing & receipting"],
+    ["Custom Systems & Automation", "Qaqa — Custom system"],
+    ["Custom Systems & Automation", "Guided enquiry systems"],
+    ["General Enquiry", "Not sure yet"],
+    ["General Enquiry", "Existing project or support enquiry"],
   ];
   const sent: Record<string, unknown>[] = [];
   globalThis.fetch = async (_input, init) => {
     sent.push(JSON.parse(String(init?.body)));
     return new Response("{}");
   };
-  for (const service of choices) {
+  for (const [category, service] of choices) {
     const before = sent.length;
-    assert.equal((await POST(req({ ...payload, service }))).status, 200, service);
+    assert.equal((await POST(req({ ...payload, category, service }))).status, 200, service);
     assert.equal(sent.length, before + 2);
-    assert.ok(String(sent[before].subject).includes(service));
-    assert.ok(String(sent[before].text).includes(service));
-    assert.ok(String(sent[before + 1].text).includes(service));
+    for (const value of [category, service]) {
+      assert.ok(String(sent[before].subject).includes(value));
+      assert.ok(String(sent[before].text).includes(value));
+      assert.ok(String(sent[before + 1].text).includes(value));
+    }
+    assert.match(String(sent[before].html), /<strong>Category:<\/strong>/);
   }
 });
 
-test("retired TravelOps and cross-form product choices are rejected before email delivery", async () => {
+test("missing, unknown, cross-category and cross-form choices are rejected before email delivery", async () => {
   process.env.RESEND_API_KEY = "test-key";
   globalThis.fetch = async () => assert.fail("Invalid enquiries must never send email");
   for (const body of [
-    { ...payload, service: "TravelOps" },
+    { ...payload, category: undefined },
+    { ...payload, category: "unknown" },
+    { ...payload, category: "x".repeat(81) },
+    { ...payload, category: "Web Development", service: "MaiRun — Passenger transport" },
+    { ...payload, category: "Software Services", service: "Yavu — Website foundation" },
+    { ...payload, category: "Software Services", service: "" },
+    { ...payload, category: "Software Services", service: "TravelOps" },
+    { ...simulatorPayload, category: "General Enquiry" },
     { ...payload, service: "Guided walkthrough" },
     { ...simulatorPayload, service: "MaiDelivery — Delivery & fulfilment" },
   ]) assert.equal((await POST(req(body))).status, 400);

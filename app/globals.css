@@ -1968,5 +1968,5 @@ a:hover {
 .client-approach-grid .related-service-links { margin-top: auto; }
 @media (max-width: 820px) { .client-approach-grid { grid-template-columns: 1fr; } }
 
-/* A full-width enquiry choice accommodates the grouped product labels. */
+/* The guided enquiry reveals a full-width category-specific choice. */
 .enquiry-choice { display: grid; gap: 21px; }

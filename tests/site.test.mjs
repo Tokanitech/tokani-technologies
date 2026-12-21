@@ -123,8 +123,9 @@ test('logistics details explain rural dispatch, offline rollout and Simulator ac
 
 test('creative visual stories retain accessible controls and honest product context', async()=>{
   const home=await(await fetch(base+'/')).text();
-  assert.match(home,/Choose your business stage/);
-  assert.match(home,/aria-pressed="true"/);
+  const services=await(await fetch(base+'/services')).text();
+  assert.match(services,/Choose your business stage/);
+  assert.match(services,/aria-pressed="true"/);
   assert.match(home,/home-products-heading/);
   assert.match(home,/Explore business products/);
   const logistics=await(await fetch(base+'/products/logistics-fulfilment')).text();
@@ -236,4 +237,42 @@ test('Tokani product icons are present, consistent in the homepage and catalogue
   const license = await fetch(base + '/licenses/phosphor-icons.txt');
   assert.equal(license.status, 200);
   assert.match(await license.text(), /MIT License/);
+});
+
+test('homepage shows every service price without interaction and matches the service pages', async () => {
+  const home = await (await fetch(base + '/')).text();
+  const section = home.match(/<section[^>]*id="services"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.doesNotMatch(section, /<button|<details|aria-pressed| hidden[=>]/);
+  for (const [slug, stage, meaning, price] of [
+    ['website-development', 'Yavu', 'Foundation', 'FJD 500'],
+    ['crm-workflows', 'Tubu', 'Growth', 'FJD 1,650'],
+    ['custom-systems', 'Qaqa', 'Strength', 'From FJD 2,500'],
+  ]) {
+    const card = section.split('<article').find(part => part.includes(`href="/services/${slug}"`));
+    assert.ok(card, slug);
+    for (const value of [stage, meaning, `<strong>${price}</strong>`]) assert.ok(card.includes(value), `${slug} missing ${value}`);
+    assert.ok((await (await fetch(`${base}/services/${slug}`)).text()).includes(price), `${slug} price differs`);
+  }
+});
+
+test('homepage follows the agreed journey order with one H1 and stable section anchors', async () => {
+  const home = await (await fetch(base + '/')).text();
+  assert.match(home, /<h1>Technology built around your business\.<\/h1>/);
+  const order = ['top', 'services', 'platforms', 'work', 'case-studies', 'approach', 'story', 'contact'].map(id => home.indexOf(`id="${id}"`));
+  assert.ok(order.every(position => position > 0), 'missing section anchor');
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  const hero = home.match(/<section[^>]*id="top"[\s\S]*?<\/section>/)[0];
+  assert.deepEqual([...hero.matchAll(/<a[^>]*href="([^"]+)"/g)].map(m => m[1]), ['/services', '/products']);
+});
+
+test('homepage presents MaiHQ only as planned and makes no unverified claims', async () => {
+  const home = await (await fetch(base + '/')).text();
+  assert.match(home, /<h3>MaiHQ <span>Planned<\/span><\/h3>/);
+  assert.match(home, /not yet available/);
+  assert.doesNotMatch(home, /href="[^"]*maihq/i);
+  assert.doesNotMatch(home, /ISO[ -]?\d|ISO certif|guaranteed security|100% secure/i);
+  const work = home.match(/<section[^>]*id="work"[\s\S]*?<\/section>/)[0];
+  for (const label of ['The problem', 'What we developed', 'The benefit']) assert.equal(work.split(`<dt>${label}</dt>`).length - 1, 3, label);
+  assert.match(work, /Controlled rollout/);
 });

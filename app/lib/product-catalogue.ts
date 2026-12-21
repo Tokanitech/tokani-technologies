@@ -3,6 +3,7 @@ export const businessProducts = [
   {
     id: "mairez",
     name: "MaiRez",
+    role: "Reservations and CRM",
     category: "Reservations & customer relationships",
     status: "Product concept",
     summary: "Bookings, quotes and customer follow-up.",
@@ -11,6 +12,7 @@ export const businessProducts = [
   {
     id: "mairun",
     name: "MaiRun",
+    role: "Passenger and staff transport",
     category: "Passenger transport operations",
     status: "Demonstration stage",
     summary: "Staff transport, dispatch and run evidence.",
@@ -19,6 +21,7 @@ export const businessProducts = [
   {
     id: "maidelivery",
     name: "MaiDelivery",
+    role: "Delivery and fulfilment",
     category: "Goods & last-mile fulfilment",
     status: "Existing software · release gated",
     summary: "Goods, parcels and released baggage.",
@@ -27,6 +30,7 @@ export const businessProducts = [
   {
     id: "maifleet",
     name: "MaiFleet",
+    role: "Fleet management",
     category: "Fleet visibility & asset operations",
     status: "Product concept",
     summary: "Vehicle visibility, trips and mileage.",
@@ -35,6 +39,7 @@ export const businessProducts = [
   {
     id: "maifinance",
     name: "MaiFinance",
+    role: "Invoicing and receipting",
     category: "Invoicing & receipting",
     status: "Exploratory concept",
     summary: "Invoices, receipts and payment records.",

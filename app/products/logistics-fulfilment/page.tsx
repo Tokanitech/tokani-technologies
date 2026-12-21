@@ -9,7 +9,7 @@ import ConnectedStory from "../../components/connected-story";
 const path = "/products/logistics-fulfilment";
 
 export const metadata = pageMetadata(
-  "Logistics & Fulfilment Management Software for Fiji",
+  "MaiDelivery — Logistics & Fulfilment Management Software for Fiji",
   "Explore Tokani’s last-mile software for Fiji, with grouped rural dispatch, per-order proof of delivery and offline driver mode in Simulator testing.",
   path,
 );
@@ -75,12 +75,12 @@ export default function LogisticsFulfilment() {
   return (
     <>
       <div className="wrap">
-        <Breadcrumbs items={[{ label: "Products", href: "/products" }, { label: "Logistics & Fulfilment", href: path }]} />
+        <Breadcrumbs items={[{ label: "Products", href: "/products" }, { label: "MaiDelivery", href: path }]} />
       </div>
       <PageIntro
-        eyebrow="Business platform · Controlled rollout"
-        title="Logistics & Fulfilment Management System"
-        description="A white-label delivery platform for couriers, logistics operators and retailers. Manage merchant orders, dispatch, proof of delivery and monthly reporting in one place."
+        eyebrow="MaiDelivery · Existing software, release gated"
+        title="MaiDelivery — Goods & fulfilment management"
+        description="A delivery management product direction for courier and logistics operators, with existing software covering order intake, dispatch, proof of delivery and reporting. Standalone commercial availability is subject to release verification."
         className={styles.intro}
       >
         <nav className={styles.links} aria-label="On this page">
@@ -127,7 +127,7 @@ export default function LogisticsFulfilment() {
               <li key={title}><h3>{title}</h3><p>{text}</p></li>
             ))}
           </ol>
-          <p className={styles.availability}><strong>Availability.</strong> Offline driver mode is being tested in the Simulator ahead of a live rollout.</p>
+          <p className={styles.availability}><strong>Availability.</strong> Offline driver mode has been demonstrated in Simulator testing; standalone release remains gated.</p>
         </div>
       </section>
 
@@ -157,7 +157,7 @@ export default function LogisticsFulfilment() {
       <section className={`section wrap ${styles.section} ${styles.benefits}`} id="simulator" aria-labelledby="simulator-title">
         <div>
           <h2 id="simulator-title">Try the workflow in the Simulator</h2>
-          <p className={styles.summary}>Tokani can arrange a guided walkthrough or role-based training access. The Simulator uses fictional deliveries in separate Management and Driver workspaces.</p>
+          <p className={styles.summary}>Request a guided walkthrough or role-based training access, subject to availability. The Simulator uses fictional deliveries in separate Management and Driver workspaces.</p>
         </div>
         <div>
           <p>Practise entering and assigning an order, capturing proof in the Driver app, and checking what reaches dispatch after the driver reconnects. Your team can also rehearse partial deliveries and returns.</p>

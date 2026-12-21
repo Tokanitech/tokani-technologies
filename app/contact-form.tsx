@@ -4,12 +4,16 @@ import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { recordEnquiry } from "./components/measurement";
 import { simulatorRequestTypes } from "./lib/simulator-enquiry";
+import { enquiryCategories, getEnquiryOptions } from "./lib/enquiry-options";
 
 const recipient = "askme@tokani.com.fj";
 
 export default function ContactForm({ simulator = false }: { simulator?: boolean }) {
   const submitting = useRef(false);
   const [preferredContact, setPreferredContact] = useState("Email");
+  const [category, setCategory] = useState("");
+  const [serviceChoice, setServiceChoice] = useState("");
+  const options = getEnquiryOptions(category);
   const [status, setStatus] = useState<
     "idle" | "sending" | "sent" | "sent_no_confirmation" | "fallback" | "error"
   >("idle");
@@ -24,12 +28,13 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
     const business = String(form.get("business") || "").trim();
     const email = String(form.get("email") || "").trim();
     const phone = String(form.get("phone") || "").trim();
+    const selectedCategory = String(form.get("category") || "").trim();
     const service = String(form.get("service") || "").trim();
     const contact = String(form.get("contact") || "").trim();
     const details = String(form.get("details") || "").trim();
     const subject = simulator
       ? `Logistics Simulator enquiry — ${business} — ${service}`
-      : `New Tokani enquiry — ${business || name} — ${service}`;
+      : `New Tokani enquiry — ${business || name} — ${selectedCategory} — ${service}`;
     const body = [
       "Bula Tokani,",
       "",
@@ -39,6 +44,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
       `Business: ${business || "Not provided"}`,
       `Email: ${email}`,
       `Phone / WhatsApp: ${phone || "Not provided"}`,
+      ...(!simulator ? [`Category: ${selectedCategory}`] : []),
       `Service: ${service}`,
       `Preferred contact: ${contact}`,
       "",
@@ -57,6 +63,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
           business,
           email,
           phone,
+          category: simulator ? undefined : selectedCategory,
           service,
           contact,
           details,
@@ -74,6 +81,8 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
           /* Measurement must never affect delivery. */
         }
         formElement.reset();
+        setCategory("");
+        setServiceChoice("");
         setPreferredContact("Email");
         return;
       }
@@ -103,6 +112,30 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
         <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
       <p className="form-guidance">All fields are required unless marked optional.</p>
+      {!simulator && (
+        <div className="enquiry-choice">
+          <label>
+            <span className="form-label">What can we help with?</span>
+            <select name="category" required value={category} onChange={(event) => {
+              setCategory(event.target.value);
+              setServiceChoice("");
+            }}>
+              <option value="" disabled>Select an enquiry category</option>
+              {enquiryCategories.map(item => <option key={item.label}>{item.label}</option>)}
+            </select>
+          </label>
+          {options.length > 0 && (
+            <label>
+              <span className="form-label">Which option interests you?</span>
+              <select name="service" required value={serviceChoice} onChange={event => setServiceChoice(event.target.value)} aria-describedby={category === "Software Services" ? "product-enquiry-guidance" : undefined}>
+                <option value="" disabled>Select an option</option>
+                {options.map(option => <option key={option}>{option}</option>)}
+              </select>
+              {category === "Software Services" && <span id="product-enquiry-guidance" className="form-field-note">An enquiry is not a purchase or confirmation of product availability.</span>}
+            </label>
+          )}
+        </div>
+      )}
       <div className="form-row">
         <label>
           <span className="form-label">Your name</span>
@@ -139,24 +172,16 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
           </span>
         </label>
       </div>
-      <div className="form-row">
-        <label>
-          <span className="form-label">{simulator ? "What are you enquiring about?" : "What do you need?"}</span>
-          <select name="service" required defaultValue="">
-            <option value="" disabled>
-              {simulator ? "Select an enquiry type" : "Select a service"}
-            </option>
-            {simulator ? simulatorRequestTypes.map((type) => <option key={type}>{type}</option>) : (
-              <>
-                <option>Yavu — Website foundation</option>
-                <option>Tubu — Website and CRM</option>
-                <option>Qaqa — Custom system</option>
-                <option>TravelOps</option>
-                <option>Not sure yet</option>
-              </>
-            )}
-          </select>
-        </label>
+      <div className={simulator ? "form-row" : "enquiry-choice"}>
+        {simulator && (
+          <label>
+            <span className="form-label">What are you enquiring about?</span>
+            <select name="service" required defaultValue="">
+              <option value="" disabled>Select an enquiry type</option>
+              {simulatorRequestTypes.map(type => <option key={type}>{type}</option>)}
+            </select>
+          </label>
+        )}
         <label>
           <span className="form-label">Preferred contact</span>
           <select name="contact" required value={preferredContact} onChange={(event) => setPreferredContact(event.target.value)}>
@@ -167,7 +192,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
         </label>
       </div>
       <label>
-        {simulator ? "Tell us how you handle deliveries or what you’d like to try" : "Tell us about the project"}
+        {simulator ? "Tell us how you handle deliveries or what you’d like to try" : "Tell us what you need"}
         <textarea
           name="details"
           maxLength={4000}

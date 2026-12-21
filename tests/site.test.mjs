@@ -9,7 +9,7 @@ test('robots allows production crawling and points to sitemap',async()=>{const r
 test('legacy URLs redirect to their replacements',async()=>{for(const [old,next]of [['/index.html','/'],['/solutions.html','/services'],['/story.html','/about'],['/how-we-work.html','/about#approach'],['/contact.html','/contact']]){const r=await fetch(base+old,{redirect:'manual'});assert.equal(r.status,308);assert.equal(new URL(r.headers.get('location'),base).href,base+next);}});
 test('unknown services and case studies return 404',async()=>{for(const p of ['/services/missing','/case-studies/missing'])assert.equal((await fetch(base+p)).status,404);});
 test('Vatudei is marked in development and appointment work is not claimed live',async()=>{const s=await(await fetch(base+'/case-studies/vatudei')).text();assert.match(s,/In development/);assert.match(s,/appointment scheduling is deferred/);assert.match(s,/does not claim live appointment booking/);});
-test('form labels and mobile navigation control are rendered',async()=>{const s=await(await fetch(base+'/contact')).text();for(const field of ['name','business','email','phone','service','contact','details'])assert.ok(s.includes(`name="${field}"`));assert.match(s,/aria-controls="main-navigation"/);assert.match(s,/aria-expanded="false"/);assert.match(s,/href="\/privacy"/);});
+test('form labels and mobile navigation control are rendered',async()=>{const s=await(await fetch(base+'/contact')).text();for(const field of ['name','business','email','phone','category','contact','details'])assert.ok(s.includes(`name="${field}"`));assert.match(s,/aria-controls="main-navigation"/);assert.match(s,/aria-expanded="false"/);assert.match(s,/href="\/privacy"/);});
 test('local images resolve and security response headers exist',async()=>{const home=await fetch(base+'/');assert.equal(home.headers.get('x-content-type-options'),'nosniff');assert.equal(home.headers.get('x-frame-options'),'DENY');const csp=home.headers.get('content-security-policy')||'';assert.match(csp,/default-src 'self'/);assert.match(csp,/frame-ancestors 'none'/);for(const p of ['/portfolio/portfolio-vatudei.jpg','/portfolio/portfolio-unravel.jpg','/portfolio/jad-team-current.webp','/portfolio/jad-storefront.jpg','/brand/tokani-logo-transparent.webp'])assert.equal((await fetch(base+p)).status,200);});
 
 test('service pages state the locked first-year value clearly',async()=>{const s=await(await fetch(base+'/services')).text();assert.match(s,/1 professional business email mailbox/);assert.match(s,/2 professional business email mailboxes/);assert.match(s,/SME digitisation package/);assert.ok(!s.includes('Website and CRM package'));});
@@ -76,17 +76,26 @@ test('Tala Leka sample documents are served as valid local PDFs',async()=>{
 });
 
 
-test('Logistics product is channel-independent and has no client showcase on Products', async()=>{
+test('Independent product portfolio identifies intended audiences, feature scope, benefits and availability', async()=>{
   const products=await(await fetch(base+'/products')).text();
-  assert.match(products,/id="logistics-fulfilment"/);
-  assert.match(products,/Logistics &amp; Fulfilment Management System/);
-  for(const channel of ['Online stores','Phone calls','Email','Social media','Messaging apps','In-store sales']) assert.ok(products.includes(channel));
-  assert.match(products,/An e-commerce\s+website is not required/);
+  for(const [id,name,stage] of [['mairez','MaiRez','Product concept'],['mairun','MaiRun','Demonstration stage'],['maidelivery','MaiDelivery','Existing software · release gated'],['maifleet','MaiFleet','Product concept'],['maifinance','MaiFinance','Exploratory concept']]){
+    const card=products.match(new RegExp('<article[^>]*id="'+id+'"[\\s\\S]*?<\\/article>'));
+    assert.ok(card,id);
+    for(const value of [name,stage,'Key features','Business benefit'])assert.ok(card[0].includes(value),id+' missing '+value);
+  }
+  for(const channel of ['online stores','phone calls','email','social media','messaging apps','in-store sales'])assert.ok(products.includes(channel),channel);
+  assert.match(products,/An e-commerce website is not required/);
   assert.match(products,/Direct integration with third-party sales channels is not implied/);
-  assert.doesNotMatch(products,/The product in practice|logistics-client-example|Tala Leka Logistics — Unravel Viti/);
+  assert.match(products,/Single sign-in/);
+  assert.match(products,/planned capabilities/);
+  assert.match(products,/not a claim that all modules, integrations or subscriptions are currently available/);
+  assert.doesNotMatch(products,/Tala Leka Logistics|NewWorld|Unravel Viti/);
   const home=await(await fetch(base+'/')).text();
-  assert.match(home,/href="\/products#logistics-fulfilment"/);
-  assert.match(home,/Explore logistics &amp; fulfilment/);
+  assert.match(home,/href="\/products#business-products"/);
+  assert.match(home,/Explore business products/);
+  const legacy=await(await fetch(base+'/case-studies/tala-leka')).text();
+  assert.doesNotMatch(legacy,/https:\/\/unravelfiji\.com\.fj\/tala-leka-logistics/);
+  assert.match(legacy,/href="\/products\/logistics-fulfilment"/);
 });
 
 test('logistics details explain rural dispatch, offline rollout and Simulator access', async () => {
@@ -98,7 +107,7 @@ test('logistics details explain rural dispatch, offline rollout and Simulator ac
     assert.ok(detail.includes(`href="#${anchor}"`));
     assert.ok(detail.includes(`id="${anchor}"`));
   }
-  assert.match(detail, /being tested in the Simulator ahead of a live rollout/);
+  assert.match(detail, /has been demonstrated in Simulator testing; standalone release remains gated/);
   assert.match(detail, /five distinct shoppers for a village or ten for a district/);
   assert.match(detail, /Premium orders bypass the Standard threshold/);
   assert.match(detail, /stay pending until the system confirms them/);
@@ -116,12 +125,13 @@ test('creative visual stories retain accessible controls and honest product cont
   const home=await(await fetch(base+'/')).text();
   assert.match(home,/Choose your business stage/);
   assert.match(home,/aria-pressed="true"/);
-  assert.match(home,/Explore the workflow/);
+  assert.match(home,/home-products-heading/);
+  assert.match(home,/Explore business products/);
   const logistics=await(await fetch(base+'/products/logistics-fulfilment')).text();
   assert.match(logistics,/Explore the roles/);
   assert.match(logistics,/Not live tracking/);
   assert.match(logistics,/Explore delivery stages/);
-  assert.match(logistics,/being tested in the Simulator ahead of a live rollout/);
+  assert.match(logistics,/has been demonstrated in Simulator testing; standalone release remains gated/);
   const products=await(await fetch(base+'/products')).text();
   assert.match(products,/Illustrative job costs/);
   assert.match(products,/Example only/);
@@ -163,4 +173,43 @@ test('guided enquiry and assurance pages are discoverable and retain honest scop
   assert.match(study,/A guided enquiry, not just a contact form/);
   assert.match(study,/Two connected communications/);
   assert.match(study,/not a confirmed booking/);
+});
+
+
+test('homepage highlights each business product directly and retains public tools', async()=>{
+  const home=await(await fetch(base+'/')).text();
+  const products=await(await fetch(base+'/products')).text();
+  assert.ok(home.indexOf('id="platforms"') < home.indexOf('id="approach"'));
+  const section=home.match(/<section[^>]*id="platforms"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  for(const [id,name,stage] of [
+    ['mairez','MaiRez','Product concept'],['mairun','MaiRun','Demonstration stage'],
+    ['maidelivery','MaiDelivery','Existing software · release gated'],
+    ['maifleet','MaiFleet','Product concept'],['maifinance','MaiFinance','Exploratory concept']
+  ]){
+    const link=section.match(new RegExp('<a[^>]*href="/products#'+id+'"[^>]*>[\\s\\S]*?<\\/a>'));
+    assert.ok(link,id);
+    assert.ok(link[0].includes(name),name);
+    assert.ok(link[0].includes(stage),stage);
+    assert.ok(products.includes('id="'+id+'"'));
+  }
+  for(const id of ['careers','quote-my-job']){
+    assert.ok(section.includes('href="/products#'+id+'"'));
+    assert.ok(products.includes('id="'+id+'"'));
+  }
+  assert.match(section,/Shared sign-in and connected workflows are planned/);
+});
+
+test('general enquiry starts with categories and simulator options remain separate',async()=>{
+  const html=await(await fetch(base+'/contact')).text();
+  const contact=html.match(/<select[^>]*name="category"[^>]*>[\s\S]*?<\/select>/)?.[0];
+  assert.ok(contact);
+  for(const label of ['Web Development','Software Services','Custom Systems &amp; Automation','General Enquiry']) assert.ok(contact.includes(label),label);
+  assert.doesNotMatch(contact,/Yavu|MaiRun|TravelOps|Simulator access for my team/);
+  assert.doesNotMatch(html,/<select[^>]*name="service"/);
+  const sim=await(await fetch(base+'/products/logistics-fulfilment/request-access')).text();
+  const simulator=sim.match(/<select[^>]*name="service"[^>]*>[\s\S]*?<\/select>/)?.[0];
+  assert.ok(simulator);
+  assert.match(simulator,/Guided walkthrough/);
+  assert.doesNotMatch(simulator,/MaiRez|MaiFinance|Yavu/);
 });

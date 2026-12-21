@@ -1,4 +1,5 @@
 import { simulatorRequestTypes } from "../../lib/simulator-enquiry.ts";
+import { isGeneralEnquiryChoice } from "../../lib/enquiry-options.ts";
 
 const recipient = "askme@tokani.com.fj";
 const fallbackFrom = "Tokani Technologies <askme@tokani.com.fj>";
@@ -158,13 +159,6 @@ function confirmationText({
 }
 
 export const maxDuration = 30;
-const services = new Set([
-  "Yavu — Website foundation",
-  "Tubu — Website and CRM",
-  "Qaqa — Custom system",
-  "TravelOps",
-  "Not sure yet",
-]);
 const contacts = new Set(["Email", "Phone call", "WhatsApp"]);
 const simulatorServices = new Set<string>(simulatorRequestTypes);
 const limits: Record<string, number> = {
@@ -172,6 +166,7 @@ const limits: Record<string, number> = {
   business: 160,
   email: 254,
   phone: 80,
+  category: 80,
   service: 120,
   contact: 80,
   details: 4000,
@@ -307,6 +302,7 @@ export async function POST(request: Request) {
   const business = clean(payload.business, 160);
   const email = clean(payload.email, 254);
   const phone = clean(payload.phone, 80);
+  const category = clean(payload.category, 80);
   const service = clean(payload.service, 120);
   const contact = clean(payload.contact, 80);
   const details = clean(payload.details, 4000);
@@ -316,7 +312,9 @@ export async function POST(request: Request) {
     !email ||
     (contact !== "Email" && !phone) ||
     !details ||
-    !(simulator ? simulatorServices : services).has(service) ||
+    !(simulator
+      ? payload.category === undefined && simulatorServices.has(service)
+      : isGeneralEnquiryChoice(category, service)) ||
     !contacts.has(contact) ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     /[\r\n]/.test(name + business + phone)
@@ -346,13 +344,14 @@ export async function POST(request: Request) {
   const heading = simulator ? "New Logistics Simulator enquiry" : "New Tokani website enquiry";
   const subject = simulator ? heading : "New Tokani enquiry";
   const detailsLabel = simulator ? "Enquiry details" : "Project details";
-  const confirmationService = simulator ? `Logistics & Fulfilment — ${service}` : service;
+  const confirmationService = simulator ? `Logistics & Fulfilment — ${service}` : `${category} — ${service}`;
   const safe = Object.fromEntries(
     Object.entries({
       name,
       business: business || "Not provided",
       email,
       phone: phone || "Not provided",
+      category,
       service,
       contact,
       details,
@@ -362,7 +361,7 @@ export async function POST(request: Request) {
     from,
     to: [recipient],
     reply_to: email,
-    subject: `${subject} — ${business || name} — ${service}`,
+    subject: `${subject} — ${business || name} — ${simulator ? service : `${category} — ${service}`}`,
     text: [
       heading,
       "",
@@ -370,13 +369,14 @@ export async function POST(request: Request) {
       `Business: ${business || "Not provided"}`,
       `Email: ${email}`,
       `Phone / WhatsApp: ${phone || "Not provided"}`,
+      ...(!simulator ? [`Category: ${category}`] : []),
       `Service: ${service}`,
       `Preferred contact: ${contact}`,
       "",
       `${detailsLabel}:`,
       details,
     ].join("\n"),
-    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;color:#222"><h1>${heading}</h1><p><strong>Name:</strong> ${safe.name}</p><p><strong>Business:</strong> ${safe.business}</p><p><strong>Email:</strong> ${safe.email}</p><p><strong>Phone:</strong> ${safe.phone}</p><p><strong>Service:</strong> ${safe.service}</p><p><strong>Preferred contact:</strong> ${safe.contact}</p><h2>${detailsLabel}</h2><p style="white-space:pre-wrap">${safe.details}</p></div>`,
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;color:#222"><h1>${heading}</h1><p><strong>Name:</strong> ${safe.name}</p><p><strong>Business:</strong> ${safe.business}</p><p><strong>Email:</strong> ${safe.email}</p><p><strong>Phone:</strong> ${safe.phone}</p>${simulator ? "" : `<p><strong>Category:</strong> ${safe.category}</p>`}<p><strong>Service:</strong> ${safe.service}</p><p><strong>Preferred contact:</strong> ${safe.contact}</p><h2>${detailsLabel}</h2><p style="white-space:pre-wrap">${safe.details}</p></div>`,
   });
   if (!notificationSent)
     return Response.json({ error: "Email delivery failed." }, { status: 502 });

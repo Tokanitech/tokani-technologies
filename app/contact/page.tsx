@@ -3,7 +3,7 @@ import { Breadcrumbs, PageIntro } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
 export const metadata = pageMetadata(
   "Contact Tokani — Let’s Talk",
-  "Contact Tokani Technologies in Suva, Fiji about websites, CRM or custom business systems. Email askme@tokani.com.fj or call +679 902 1622.",
+  "Contact Tokani Technologies in Suva, Fiji about websites, CRM, custom business systems or Tokani products. Email askme@tokani.com.fj or call +679 902 1622.",
   "/contact",
 );
 export default function Contact() {

@@ -344,8 +344,7 @@ export const caseStudies: Record<
   "boundary": "The platform is progressing through controlled rollout. Live acceptance, security and notification checks remain release gates; no claims are made about delivery volumes, financial results, regulatory approval or security certification. All screenshots and documents shown use fictional or simulation data.",
   "seoTitle": "Tala Leka Logistics Software — Fiji Custom Business Systems",
   "seoDescription": "Explore the Tala Leka logistics management system developed by Tokani for Unravel Viti: dispatch, merchant and driver portals, digital delivery evidence and reporting.",
-  "dateModified": "2026-11-27T08:17:00+12:00",
-  "url": "https://unravelfiji.com.fj/tala-leka-logistics"
+  "dateModified": "2026-11-27T08:17:00+12:00"
 },
   "unravel-viti": {
     name: "Unravel Viti",

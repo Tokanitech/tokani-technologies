@@ -1,12 +1,10 @@
 import Link from "next/link";
 import styles from "./business-products.module.css";
 
-const products = [
-  {
-    id: "mairez",
-    name: "MaiRez",
-    category: "Reservations & customer relationships",
-    status: "Product concept",
+import { businessProducts } from "../lib/product-catalogue";
+
+const productDetails = {
+  mairez: {
     audience: "Tour operators, transfer providers and travel businesses",
     purpose: "Turn enquiries into organised bookings and keep track of customer relationships.",
     features: [
@@ -19,11 +17,7 @@ const products = [
     benefit: "Respond consistently, reduce duplicate booking records and keep customer follow-ups visible.",
     boundary: "Planned mini-CRM and booking scope; online self-service and payments would follow validation.",
   },
-  {
-    id: "mairun",
-    name: "MaiRun",
-    category: "Passenger transport operations",
-    status: "Demonstration stage",
+  mairun: {
     audience: "Staff transport contractors and passenger transport operators",
     purpose: "Plan recurring passenger movements and account for the work actually completed.",
     features: [
@@ -36,11 +30,7 @@ const products = [
     benefit: "Improve accountability for contracted journeys, exceptions and chargeable mileage.",
     boundary: "Core staff transport workflows have been demonstrated with synthetic data; tourism dispatch and commercial release remain subject to validation.",
   },
-  {
-    id: "maidelivery",
-    name: "MaiDelivery",
-    category: "Goods & last-mile fulfilment",
-    status: "Existing software · release gated",
+  maidelivery: {
     audience: "Courier and delivery companies, and businesses with delivery operations",
     purpose: "Coordinate goods, parcels and released airline or hotel baggage from intake to handover.",
     features: [
@@ -53,11 +43,7 @@ const products = [
     benefit: "Keep work organised across sales channels and make handovers and reconciliation easier to verify.",
     boundary: "An e-commerce website is not required. Direct integration with third-party sales channels is not implied; airline baggage release and custody remain externally agreed.",
   },
-  {
-    id: "maifleet",
-    name: "MaiFleet",
-    category: "Fleet visibility & asset operations",
-    status: "Product concept",
+  maifleet: {
     audience: "Transport, distribution, construction and field-service businesses",
     purpose: "Give authorised teams a clearer view of vehicles, drivers and fleet utilisation.",
     features: [
@@ -70,11 +56,7 @@ const products = [
     benefit: "Plan resources more confidently and investigate discrepancies without treating raw GPS as billing evidence.",
     boundary: "Telemetry, device compatibility and actual odometer readings require validation. Fuel monitoring is a later option where supported.",
   },
-  {
-    id: "maifinance",
-    name: "MaiFinance",
-    category: "Invoicing & receipting",
-    status: "Exploratory concept",
+  maifinance: {
     audience: "Tourism operators, travel agents and other service businesses",
     purpose: "Make everyday customer billing and payment records simpler.",
     features: [
@@ -87,7 +69,9 @@ const products = [
     benefit: "Make amounts due and payments easier to follow without adopting a full accounting system.",
     boundary: "Proposed standalone product; finance workflows, tax treatment, accounting integrations and launch scope are not yet confirmed.",
   },
-] as const;
+} as const;
+
+const products = businessProducts.map(product => ({ ...product, ...productDetails[product.id] }));
 
 export default function BusinessProducts() {
   return (

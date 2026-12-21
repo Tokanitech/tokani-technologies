@@ -1,6 +1,6 @@
 import Link from "next/link";
 import WorkShowcase from "./components/work-showcase";
-import ProductExplorer from "./components/product-explorer";
+import HomeProductHighlight from "./components/home-product-highlight";
 import ServiceJourney from "./components/service-journey";
 import { Cta } from "./components/ui";
 import ProjectCard from "./components/project-card";
@@ -8,7 +8,7 @@ import { projects } from "./lib/content";
 import { pageMetadata } from "./lib/seo";
 export const metadata = pageMetadata(
   "Websites & Business Systems in Fiji",
-  "Tokani Technologies understands your business before designing websites, CRM workflows and custom systems in Fiji. Explore our approach and real client projects.",
+  "Tokani Technologies understands your business before designing websites, CRM workflows and custom systems in Fiji. Explore our business software, approach and real client projects.",
   "/",
 );
 export default function Home() {
@@ -51,6 +51,7 @@ export default function Home() {
           <p>Build something useful.</p>
         </div>
       </div>
+      <HomeProductHighlight />
       <section className="section wrap" id="approach" aria-labelledby="approach-heading">
         <div className="section-heading">
           <div>
@@ -147,24 +148,6 @@ export default function Home() {
           <article><h3>Guided business enquiries</h3><p>Help customers explain what they need, give your team a structured request and acknowledge customers through branded email.</p><Link className="text-link" href="/services/guided-enquiries">Explore the solution and demo →</Link></article>
           <article><h3>Engineering &amp; assurance</h3><p>Secure development, practical testing, reviewed releases and ongoing maintenance within agreed scope.</p><Link className="text-link" href="/engineering-assurance">How we verify our work →</Link></article>
         </div>
-      </section>
-      <section className="section wrap product-summary" id="platforms">
-        <div>
-          <p className="eyebrow">Tokani products</p>
-          <h2>
-            Practical tools.
-            <br />
-            Real local context.
-          </h2>
-          <p className="lead">
-            From career exploration to transport and last-mile fulfilment, our
-            products and platforms begin with the same question: what would make this easier?
-          </p>
-          <Link className="text-link" href="/products">
-            Explore products and their status ↗
-          </Link>
-        </div>
-        <ProductExplorer />
       </section>
       <section className="about-band" id="story">
         <div className="wrap about-summary">

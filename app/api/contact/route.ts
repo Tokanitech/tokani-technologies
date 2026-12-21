@@ -1,4 +1,5 @@
 import { simulatorRequestTypes } from "../../lib/simulator-enquiry.ts";
+import { generalEnquiryOptions } from "../../lib/enquiry-options.ts";
 
 const recipient = "askme@tokani.com.fj";
 const fallbackFrom = "Tokani Technologies <askme@tokani.com.fj>";
@@ -158,13 +159,7 @@ function confirmationText({
 }
 
 export const maxDuration = 30;
-const services = new Set([
-  "Yavu — Website foundation",
-  "Tubu — Website and CRM",
-  "Qaqa — Custom system",
-  "TravelOps",
-  "Not sure yet",
-]);
+const services = new Set<string>(generalEnquiryOptions);
 const contacts = new Set(["Email", "Phone call", "WhatsApp"]);
 const simulatorServices = new Set<string>(simulatorRequestTypes);
 const limits: Record<string, number> = {

@@ -4,6 +4,7 @@ import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { recordEnquiry } from "./components/measurement";
 import { simulatorRequestTypes } from "./lib/simulator-enquiry";
+import { websiteEnquiryOptions, productEnquiryOptions } from "./lib/enquiry-options";
 
 const recipient = "askme@tokani.com.fj";
 
@@ -139,23 +140,26 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
           </span>
         </label>
       </div>
-      <div className="form-row">
+      <div className={simulator ? "form-row" : "enquiry-choice"}>
         <label>
           <span className="form-label">{simulator ? "What are you enquiring about?" : "What do you need?"}</span>
-          <select name="service" required defaultValue="">
+          <select name="service" required defaultValue="" aria-describedby={simulator ? undefined : "product-enquiry-guidance"}>
             <option value="" disabled>
-              {simulator ? "Select an enquiry type" : "Select a service"}
+              {simulator ? "Select an enquiry type" : "Select a service or product"}
             </option>
             {simulator ? simulatorRequestTypes.map((type) => <option key={type}>{type}</option>) : (
               <>
-                <option>Yavu — Website foundation</option>
-                <option>Tubu — Website and CRM</option>
-                <option>Qaqa — Custom system</option>
-                <option>TravelOps</option>
+                <optgroup label="Website & business services">
+                  {websiteEnquiryOptions.map(option => <option key={option}>{option}</option>)}
+                </optgroup>
+                <optgroup label="Tokani business products">
+                  {productEnquiryOptions.map(option => <option key={option}>{option}</option>)}
+                </optgroup>
                 <option>Not sure yet</option>
               </>
             )}
           </select>
+          {!simulator && <span id="product-enquiry-guidance" className="form-field-note">An enquiry is not a purchase or confirmation of product availability.</span>}
         </label>
         <label>
           <span className="form-label">Preferred contact</span>
@@ -167,7 +171,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
         </label>
       </div>
       <label>
-        {simulator ? "Tell us how you handle deliveries or what you’d like to try" : "Tell us about the project"}
+        {simulator ? "Tell us how you handle deliveries or what you’d like to try" : "Tell us what you need"}
         <textarea
           name="details"
           maxLength={4000}

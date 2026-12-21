@@ -245,3 +245,39 @@ test("Simulator enquiries record applicant details and send a specific acknowled
     assert.match(String(sent[1][format]), /https:\/\/www\.tokani\.com\.fj/);
   }
 });
+
+
+test("all new business product enquiries preserve the selected topic in both emails", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  const choices = [
+    "MaiRez — Reservations & CRM",
+    "MaiRun — Passenger transport",
+    "MaiDelivery — Delivery & fulfilment",
+    "MaiFleet — Fleet management",
+    "MaiFinance — Invoicing & receipting",
+    "Guided enquiry systems",
+  ];
+  const sent: Record<string, unknown>[] = [];
+  globalThis.fetch = async (_input, init) => {
+    sent.push(JSON.parse(String(init?.body)));
+    return new Response("{}");
+  };
+  for (const service of choices) {
+    const before = sent.length;
+    assert.equal((await POST(req({ ...payload, service }))).status, 200, service);
+    assert.equal(sent.length, before + 2);
+    assert.ok(String(sent[before].subject).includes(service));
+    assert.ok(String(sent[before].text).includes(service));
+    assert.ok(String(sent[before + 1].text).includes(service));
+  }
+});
+
+test("retired TravelOps and cross-form product choices are rejected before email delivery", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  globalThis.fetch = async () => assert.fail("Invalid enquiries must never send email");
+  for (const body of [
+    { ...payload, service: "TravelOps" },
+    { ...payload, service: "Guided walkthrough" },
+    { ...simulatorPayload, service: "MaiDelivery — Delivery & fulfilment" },
+  ]) assert.equal((await POST(req(body))).status, 400);
+});

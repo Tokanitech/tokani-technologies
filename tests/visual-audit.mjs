@@ -127,7 +127,7 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1440]]
   const tracker=monitor(page);
   let completed=0;
   const enquiryPath="/products/logistics-fulfilment/request-access";
-  const journey=[["/services","nav[aria-label=\"Main navigation\"] a[href=\"/services\"]"],["/services/website-development",".comparison-pricing a[href=\"/services/website-development\"]"],["/products","nav[aria-label=\"Main navigation\"] a[href=\"/products\"]"],["/products/logistics-fulfilment","main a[href=\"/products/logistics-fulfilment\"]"],[enquiryPath,"main a[href=\""+enquiryPath+"\"]"],["/contact","nav[aria-label=\"Main navigation\"] a[href=\"/contact\"]"]];
+  const journey=[["/products","main a[href=\"/products#mairez\"]"],["/services","nav[aria-label=\"Main navigation\"] a[href=\"/services\"]"],["/services/website-development",".comparison-pricing a[href=\"/services/website-development\"]"],["/products","nav[aria-label=\"Main navigation\"] a[href=\"/products\"]"],["/products/logistics-fulfilment","main a[href=\"/products/logistics-fulfilment\"]"],[enquiryPath,"main a[href=\""+enquiryPath+"\"]"],["/contact","nav[aria-label=\"Main navigation\"] a[href=\"/contact\"]"]];
   try{
    await page.goto(base+"/",{waitUntil:"load"});
    for(const [destination,selector] of journey){
@@ -141,12 +141,21 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1440]]
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--max").trim()),"1200px");
     completed++;
    }
-   await page.goBack(); await page.waitForURL(url=>url.pathname===enquiryPath); await page.locator("main h1").waitFor(); completed++;
    let submission;
    await page.route("**/api/contact", async route=>{
     submission=route.request().postDataJSON();
     await route.fulfill({json:{ok:true,confirmationSent:true}});
    });
+   await page.getByRole("textbox",{name:"Your name"}).fill("Example Product Enquirer");
+   await page.getByRole("textbox",{name:"Email address"}).fill("product@example.com");
+   await page.getByRole("combobox",{name:/What do you need/}).selectOption("MaiFleet — Fleet management");
+   await page.locator('textarea[name="details"]').fill("We would like to discuss our fleet.");
+   await page.getByRole("button",{name:"Send my enquiry"}).click();
+   await page.getByText("Vinaka—your enquiry has been sent.",{exact:true}).waitFor();
+   assert.equal(submission.enquiryType,undefined);
+   assert.equal(submission.service,"MaiFleet — Fleet management");
+   completed++;
+   await page.goBack(); await page.waitForURL(url=>url.pathname===enquiryPath); await page.locator("main h1").waitFor(); completed++;
    await page.getByRole("textbox",{name:"Your name"}).fill("Example Applicant");
    await page.getByRole("textbox",{name:"Company or organisation name"}).fill("Example Couriers");
    await page.getByRole("textbox",{name:"Email address"}).fill("applicant@example.com");
@@ -162,7 +171,7 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1440]]
    const details={requestFailures:tracker.requestFailures,pageErrors:tracker.pageErrors,httpFailures:tracker.httpFailures,pending};
    if(Object.values(details).some(v=>v.length))record(name,width,"navigation-journey","navigation-runtime",details);
   }catch(e){record(name,width,"navigation-journey","navigation-execution",String(e));}
-  navigation.push({browser:name,width,completed,expected:8});
+  navigation.push({browser:name,width,completed,expected:10});
   await context.close();
  }
  }finally{await browser.close();}
@@ -170,5 +179,5 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1440]]
 await writeFile("visual-audit-evidence/results.json",JSON.stringify({scanned,expected:routes.length*7,navigation,failures,diagnostics},null,2));
 console.log(JSON.stringify({scanned,expected:routes.length*7,navigation,failures,diagnostics},null,2));
 assert.equal(scanned,routes.length*7,"All route/viewport combinations must execute");
-assert.equal(navigation.reduce((sum,x)=>sum+x.completed,0),32,"All user-driven navigation and enquiry steps must complete");
+assert.equal(navigation.reduce((sum,x)=>sum+x.completed,0),40,"All user-driven navigation and enquiry steps must complete");
 assert.equal(failures.length,0,"Visual/accessibility audit has unresolved findings");

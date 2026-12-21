@@ -125,7 +125,8 @@ test('creative visual stories retain accessible controls and honest product cont
   const home=await(await fetch(base+'/')).text();
   assert.match(home,/Choose your business stage/);
   assert.match(home,/aria-pressed="true"/);
-  assert.match(home,/Explore the workflow/);
+  assert.match(home,/home-products-heading/);
+  assert.match(home,/Explore business products/);
   const logistics=await(await fetch(base+'/products/logistics-fulfilment')).text();
   assert.match(logistics,/Explore the roles/);
   assert.match(logistics,/Not live tracking/);
@@ -172,4 +173,44 @@ test('guided enquiry and assurance pages are discoverable and retain honest scop
   assert.match(study,/A guided enquiry, not just a contact form/);
   assert.match(study,/Two connected communications/);
   assert.match(study,/not a confirmed booking/);
+});
+
+
+test('homepage highlights each business product directly and retains public tools', async()=>{
+  const home=await(await fetch(base+'/')).text();
+  const products=await(await fetch(base+'/products')).text();
+  assert.ok(home.indexOf('id="platforms"') < home.indexOf('id="approach"'));
+  const section=home.match(/<section[^>]*id="platforms"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  for(const [id,name,stage] of [
+    ['mairez','MaiRez','Product concept'],['mairun','MaiRun','Demonstration stage'],
+    ['maidelivery','MaiDelivery','Existing software · release gated'],
+    ['maifleet','MaiFleet','Product concept'],['maifinance','MaiFinance','Exploratory concept']
+  ]){
+    const link=section.match(new RegExp('<a[^>]*href="/products#'+id+'"[^>]*>[\\s\\S]*?<\\/a>'));
+    assert.ok(link,id);
+    assert.ok(link[0].includes(name),name);
+    assert.ok(link[0].includes(stage),stage);
+    assert.ok(products.includes('id="'+id+'"'));
+  }
+  for(const id of ['careers','quote-my-job']){
+    assert.ok(section.includes('href="/products#'+id+'"'));
+    assert.ok(products.includes('id="'+id+'"'));
+  }
+  assert.match(section,/Shared sign-in and connected workflows are planned/);
+});
+
+test('general and simulator enquiry types are grouped and remain separate',async()=>{
+  const html=await(await fetch(base+'/contact')).text();
+  const contact=html.match(/<select[^>]*name="service"[^>]*>[\s\S]*?<\/select>/)?.[0];
+  assert.ok(contact);
+  assert.match(contact,/optgroup label="Website &amp; business services"/);
+  assert.match(contact,/optgroup label="Tokani business products"/);
+  for(const label of ['Yavu — Website foundation','Tubu — Website and CRM','Qaqa — Custom system','Guided enquiry systems','MaiRez — Reservations &amp; CRM','MaiRun — Passenger transport','MaiDelivery — Delivery &amp; fulfilment','MaiFleet — Fleet management','MaiFinance — Invoicing &amp; receipting','Not sure yet']) assert.ok(contact.includes(label),label);
+  assert.doesNotMatch(contact,/TravelOps|Simulator access for my team/);
+  const sim=await(await fetch(base+'/products/logistics-fulfilment/request-access')).text();
+  const simulator=sim.match(/<select[^>]*name="service"[^>]*>[\s\S]*?<\/select>/)?.[0];
+  assert.ok(simulator);
+  assert.match(simulator,/Guided walkthrough/);
+  assert.doesNotMatch(simulator,/MaiRez|MaiFinance|Yavu/);
 });

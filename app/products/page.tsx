@@ -51,7 +51,7 @@ export default function Products() {
             </a>
           </div>
         </article>
-        <article className="product-feature product-showcase">
+        <article className="product-feature product-showcase" id="quote-my-job">
           <div className="quote-overview">
             <span className="status">Public tool</span>
             <h2>Quote My Job</h2>

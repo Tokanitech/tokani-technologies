@@ -1,3 +1,8 @@
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import { TokaniIcon } from "../components/tokani-icon";
+import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
+import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
+import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import ContactForm from "../contact-form";
 import { Breadcrumbs, PageIntro } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
@@ -30,13 +35,13 @@ export default function Contact() {
           </p>
           <div className="contact-options">
             <a href="mailto:askme@tokani.com.fj">
-              <span>General enquiries</span>askme@tokani.com.fj ↗
+              <span><TokaniIcon icon={EnvelopeSimpleIcon} tone="blue" />General enquiries</span>askme@tokani.com.fj <TokaniIcon icon={ArrowUpRightIcon} size={16} />
             </a>
             <a href="tel:+6799021622">
-              <span>Call</span>+679 902 1622 ↗
+              <span><TokaniIcon icon={PhoneIcon} tone="blue" />Call</span>+679 902 1622 <TokaniIcon icon={ArrowUpRightIcon} size={16} />
             </a>
             <a href="https://wa.me/6799021622" target="_blank" rel="noreferrer">
-              <span>WhatsApp</span>Start a conversation ↗
+              <span><TokaniIcon icon={WhatsappLogoIcon} tone="blue" />WhatsApp</span>Start a conversation <TokaniIcon icon={ArrowUpRightIcon} size={16} />
             </a>
           </div>
           <h3>What happens next?</h3>

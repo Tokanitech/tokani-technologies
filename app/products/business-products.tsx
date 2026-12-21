@@ -1,3 +1,8 @@
+import { TokaniIcon, productIcons } from "../components/tokani-icon";
+import { SquaresFourIcon } from "@phosphor-icons/react/dist/ssr/SquaresFour";
+import { LockKeyIcon } from "@phosphor-icons/react/dist/ssr/LockKey";
+import { FlowArrowIcon } from "@phosphor-icons/react/dist/ssr/FlowArrow";
+import { DeviceMobileIcon } from "@phosphor-icons/react/dist/ssr/DeviceMobile";
 import Link from "next/link";
 import styles from "./business-products.module.css";
 
@@ -87,7 +92,7 @@ export default function BusinessProducts() {
         </div>
       </div>
       <nav className={styles.jump} aria-label="Explore business products">
-        {products.map(product => <a key={product.id} href={`#${product.id}`}>{product.name}</a>)}
+        {products.map(product => <a key={product.id} href={`#${product.id}`}><TokaniIcon icon={productIcons[product.id]} size={20} />{product.name}</a>)}
       </nav>
       <div className={styles.grid}>
         {products.map(product => (
@@ -95,6 +100,7 @@ export default function BusinessProducts() {
             {product.id === "maidelivery" && <span id="logistics-fulfilment" className={styles.legacyAnchor} aria-hidden="true" />}
             {product.id === "mairun" && <span id="travelops" className={styles.legacyAnchor} aria-hidden="true" />}
             <header className={styles.cardHeader}>
+              <TokaniIcon icon={productIcons[product.id]} variant="large" tone={product.id === "maifinance" ? "brown" : "blue"} />
               <p className={styles.category}>{product.category}</p>
               <h3 id={`${product.id}-heading`}>{product.name}</h3>
               <span className={styles.status}>{product.status}</span>
@@ -121,13 +127,14 @@ export default function BusinessProducts() {
       </div>
       <div className={styles.shared}>
         <div>
+          <TokaniIcon icon={SquaresFourIcon} variant="large" tone="light" />
           <h3>Independent products. Connected when it makes sense.</h3>
           <p>Our planned shared platform lets an operator select the products relevant to their business, without needing to purchase other products for core workflows.</p>
         </div>
         <dl>
-          <div><dt>Single sign-in</dt><dd>Planned access to activated products through one identity, with role-based permissions.</dd></div>
-          <div><dt>Connected workflows</dt><dd>Potential booking-to-dispatch, fleet visibility and billing links when the relevant products are licensed and integration is verified.</dd></div>
-          <div><dt>Practical by design</dt><dd>Mobile-friendly workflows, scoped access and staged validation for Fiji and Pacific operating conditions.</dd></div>
+          <div><dt><TokaniIcon icon={LockKeyIcon} />Single sign-in</dt><dd>Planned access to activated products through one identity, with role-based permissions.</dd></div>
+          <div><dt><TokaniIcon icon={FlowArrowIcon} />Connected workflows</dt><dd>Potential booking-to-dispatch, fleet visibility and billing links when the relevant products are licensed and integration is verified.</dd></div>
+          <div><dt><TokaniIcon icon={DeviceMobileIcon} />Practical by design</dt><dd>Mobile-friendly workflows, scoped access and staged validation for Fiji and Pacific operating conditions.</dd></div>
         </dl>
         <p className={styles.sharedNote}>These are product directions, not a claim that all modules, integrations or subscriptions are currently available.</p>
         <Link className="button" href="/contact">Discuss your operational needs ↗</Link>

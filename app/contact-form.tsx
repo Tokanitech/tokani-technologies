@@ -1,5 +1,9 @@
 "use client";
 
+import { TokaniIcon } from "./components/tokani-icon";
+import { ChatCircleTextIcon } from "@phosphor-icons/react/dist/ssr/ChatCircleText";
+import { ListChecksIcon } from "@phosphor-icons/react/dist/ssr/ListChecks";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { recordEnquiry } from "./components/measurement";
@@ -115,7 +119,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
       {!simulator && (
         <div className="enquiry-choice">
           <label>
-            <span className="form-label">What can we help with?</span>
+            <span className="form-label"><TokaniIcon icon={ChatCircleTextIcon} tone="blue" size={18} />What can we help with?</span>
             <select name="category" required value={category} onChange={(event) => {
               setCategory(event.target.value);
               setServiceChoice("");
@@ -126,7 +130,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
           </label>
           {options.length > 0 && (
             <label>
-              <span className="form-label">Which option interests you?</span>
+              <span className="form-label"><TokaniIcon icon={ListChecksIcon} tone="blue" size={18} />Which option interests you?</span>
               <select name="service" required value={serviceChoice} onChange={event => setServiceChoice(event.target.value)} aria-describedby={category === "Software Services" ? "product-enquiry-guidance" : undefined}>
                 <option value="" disabled>Select an option</option>
                 {options.map(option => <option key={option}>{option}</option>)}
@@ -208,7 +212,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
           disabled={status === "sending"}
         >
           {status === "sending" ? "Sending…" : simulator ? "Send Simulator enquiry" : "Send my enquiry"}{" "}
-          <span aria-hidden="true">→</span>
+          <TokaniIcon icon={ArrowRightIcon} size={18} />
         </button>
         <p>We normally respond within one business day.</p>
       </div>

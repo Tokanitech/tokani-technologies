@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
+import { TokaniIcon, serviceIcons, serviceTones } from "./tokani-icon";
 import { services } from "../lib/content";
 import styles from "./service-journey.module.css";
 
@@ -28,6 +29,7 @@ export default function ServiceJourney() {
             onClick={() => setActive(index)}
             className={active === index ? styles.selected : ""}
           >
+            <TokaniIcon icon={serviceIcons[service.slug]} variant="tile" tone={serviceTones[service.slug]} />
             <span className={styles.stageNumber}>{service.number} / {service.meaning}</span>
             <strong>{service.stage}</strong>
             <span>{service.short}</span>

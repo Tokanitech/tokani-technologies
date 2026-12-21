@@ -1,3 +1,4 @@
+import { TokaniIcon, serviceIcons, serviceTones } from "../components/tokani-icon";
 import Link from "next/link";
 import ServiceJourney from "../components/service-journey";
 import { Breadcrumbs, Cta, PageIntro } from "../components/ui";
@@ -28,7 +29,7 @@ export default function Services() {
                 <span>{s.number}</span>
                 <span>{s.meaning}</span>
               </div>
-              <h2>{s.stage}</h2>
+              <h2 className="service-stage-title"><TokaniIcon icon={serviceIcons[s.slug]} tone={serviceTones[s.slug]} size={28} />{s.stage}</h2>
               <p className="service-kind">{s.label}</p>
               <h3 className="service-subtitle">{s.short}</h3>
               <ul>

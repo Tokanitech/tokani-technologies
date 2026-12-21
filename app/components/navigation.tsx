@@ -1,4 +1,8 @@
 "use client";
+import { TokaniIcon } from "./tokani-icon";
+import { ListIcon } from "@phosphor-icons/react/dist/ssr/List";
+import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -48,7 +52,7 @@ export default function Navigation() {
           onClick={() => setOpen(!open)}
         >
           {open ? "Close" : "Menu"}{" "}
-          <span aria-hidden="true">{open ? "−" : "+"}</span>
+          <TokaniIcon icon={open ? XIcon : ListIcon} />
         </button>
         <nav
           id="main-navigation"
@@ -74,7 +78,7 @@ export default function Navigation() {
             href="/contact"
             onClick={() => setOpen(false)}
           >
-            Let’s talk <span aria-hidden="true">↗</span>
+            Let’s talk <TokaniIcon icon={ArrowUpRightIcon} size={18} />
           </Link>
         </nav>
         <Link
@@ -82,7 +86,7 @@ export default function Navigation() {
           href="/contact"
           onClick={() => setOpen(false)}
         >
-          Let’s talk ↗
+          Let’s talk <TokaniIcon icon={ArrowUpRightIcon} size={14} />
         </Link>
       </div>
     </header>

@@ -1,3 +1,5 @@
+import { TokaniIcon } from "./tokani-icon";
+import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr/CheckCircle";
 import Link from "next/link";
 import { ProjectImage } from "./ui";
 import { projects } from "../lib/content";
@@ -27,9 +29,9 @@ export default function ProjectCard({
         <h3>{project.name}</h3>
         <p>{project.description}</p>
         {showHighlights && (
-          <ul className="project-highlights">
+          <ul className="project-highlights" role="list">
             {project.highlights.map(({ feature, benefit }) => (
-              <li key={feature}><strong>{feature}.</strong> {benefit}</li>
+              <li key={feature}><TokaniIcon icon={CheckCircleIcon} tone="blue" size={16} /><strong>{feature}.</strong> {benefit}</li>
             ))}
           </ul>
         )}

@@ -15,7 +15,7 @@ const workGroups = [
     id: "client-websites",
     title: "Client websites & integrations",
     description: "Business websites, customer enquiry journeys and custom features. Explore the case studies to see what changed and why.",
-    slugs: ["jad", "dfc", "unravel-viti", "vatudei", "macquarie"],
+    slugs: ["jad", "dfc", "unravel-viti", "macquarie"],
   },
   {
     id: "public-tools",

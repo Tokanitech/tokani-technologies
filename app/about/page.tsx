@@ -129,11 +129,6 @@ export default function About() {
             <p>Fare guidance and a travel preparation planner help customers organise information before speaking with a consultant. The tools do not claim to provide live quotes or guarantee airline availability.</p>
             <Link className="text-link" href="/case-studies/dfc">See the interactive tools →</Link>
           </article>
-          <article className="related-case-card">
-            <h3>Vatudei Travel: avoid unnecessary complexity.</h3>
-            <p>A guided visa-service navigator fits the needs of a walk-in-led business better than a complex appointment system. It helps customers find the right service before they enquire. The navigator is not a visa eligibility decision tool.</p>
-            <Link className="text-link" href="/case-studies/vatudei">See the scope decisions →</Link>
-          </article>
         </div>
         <div className="case-summary">
           <p className="eyebrow">Responsible delivery</p>

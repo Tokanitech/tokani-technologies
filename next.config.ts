@@ -73,6 +73,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/contact.html", destination: "/contact", permanent: true },
+      { source: "/case-studies/vatudei", destination: "/case-studies", permanent: false },
     ];
   },
   async headers() {

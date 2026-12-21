@@ -32,7 +32,6 @@ const featured = [
 
 const more = [
   { slug: "dfc", summary: "Fare guidance and travel planning tools" },
-  { slug: "vatudei", summary: "Guided visa service navigation" },
 ];
 
 const find = (slug: string) => projects.find((project) => project.slug === slug)!;

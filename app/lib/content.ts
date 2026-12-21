@@ -175,21 +175,6 @@ export const projects = [
     ],
   },
   {
-    slug: "vatudei",
-    name: "Vatudei Travel",
-    category: "Travel & visa services",
-    image: "/portfolio/portfolio-vatudei.jpg",
-    description:
-      "A website build centred on a women-led business, its real team and a guided route to the right service.",
-    href: "/case-studies/vatudei",
-    external: false,
-    label: "Explore the project",
-    highlights: [
-      { feature: "Three-step Visa Navigator", benefit: "Guides customers toward a relevant support service based on their destination, visa category and circumstances." },
-      { feature: "Mobile service navigation", benefit: "Helps customers arriving from social links find the right service and know what to enquire about." },
-    ],
-  },
-  {
     slug: "dfc",
     name: "Discount Flight Centre",
     category: "Travel & trade communications",
@@ -377,40 +362,6 @@ export const caseStudies: Record<
       "See how Tokani built Unravel Viti’s Fiji tourism website, guided customer enquiries, branded acknowledgements, privacy-conscious analytics and ongoing software maintenance.",
     dateModified: "2026-12-14T11:28:00+12:00",
     url: "https://unravelfiji.com.fj/",
-  },
-  vatudei: {
-    name: "Vatudei Travel",
-    title: "Vatudei Travel: a clearer digital journey for visa and travel customers.",
-    intro:
-      "Website design and guided service navigation for a women-led travel and visa business in Fiji.",
-    image: "/portfolio/portfolio-vatudei.jpg",
-    challenge:
-      "Vatudei needed an online presence that reflects its people and experience while helping customers understand what kind of assistance to ask for without turning a low-volume, walk-in-led business into an unnecessarily complex booking system.",
-    work: [
-      "Structured the website around destinations, visa-support services and travel assistance.",
-      "Introduced the business through its official identity and real team and office photography.",
-      "Built a three-step Visa Navigator that suggests a service from a destination, visa category and customer situation without presenting itself as an eligibility decision.",
-      "Established responsive layouts and mobile navigation for customers arriving from phones and social links.",
-      "Kept the next operational step enquiry-led, rather than adding appointment scheduling that the business does not currently need.",
-    ],
-    capabilities: [
-      "Service discovery & UX",
-      "Website development",
-      "Guided service navigation",
-      "Responsive mobile design",
-      "Practical scope control",
-    ],
-    relatedServices: [
-      { label: "Yavu — Websites & digital foundations", href: "/services/website-development" },
-    ],
-    outcome:
-      "A website build and working service-navigation interface that can support a clearer first conversation with the Vatudei team while leaving unnecessary appointment complexity out.",
-    boundary:
-      "The Visa Navigator suggests a service to ask about; it is not a visa-eligibility assessment. The journey is enquiry-led, without appointment booking.",
-    seoTitle: "Vatudei Travel & Visa Website — Fiji",
-    seoDescription:
-      "A Fiji travel and visa website case study covering service structure, guided navigation, responsive design and a deliberately simple enquiry-led customer journey.",
-    dateModified: "2026-09-27T11:00:00+12:00",
   },
   dfc: {
     name: "Discount Flight Centre",

@@ -27,7 +27,7 @@ export default async function Service({
 
   const relatedCaseSlugs =
     slug === "website-development"
-      ? ["jad", "unravel-viti", "vatudei"]
+      ? ["jad", "unravel-viti"]
       : slug === "custom-systems"
         ? ["tala-leka", "dfc"]
         : [];

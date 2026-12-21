@@ -34,11 +34,15 @@ On 22 December 2026 the Product Owner asked for software development stages to c
 | --- | --- |
 | `/products` | Stage badges, "planned scope" and release notes removed. Cards keep audience, features and benefit. The shared panel says what the family is designed to do and offers to confirm availability, integrations and fit |
 | `/products/logistics-fulfilment` | "Release gated" wording removed. The offline section invites visitors to try the Simulator or ask about availability |
-| `/our-work`, `/case-studies` | Status badges removed. Vatudei Travel moves from "Work in development" into "Client websites & integrations", so the `#in-development` section link no longer exists |
+| `/our-work`, `/case-studies` | Status badges removed. The "Work in development" section is gone, so its `#in-development` link no longer exists |
 | `/case-studies/*` | The heading shows the project category. "Project status" becomes "Good to know" |
 | `/about`, `/services/guided-enquiries` | Stage phrases replaced with what the solution does |
 
 Kept on purpose, because they are not development stages: fictional and simulation data labels, "not an official FNU platform", "not a live quote", "not a visa-eligibility assessment", third-party integration limits, and the statements that no measured results or certification are claimed. No product is described as launched, live or operational. `status` in `app/lib/product-catalogue.ts` remains as an internal readiness record and is not rendered. A site test checks every public page for stage wording and launch claims.
+
+## Vatudei Travel removed
+
+On 22 December 2026 the Product Owner asked for Vatudei Travel to be removed. Its case study, portfolio card, homepage and website-service links, About page example, sitemap entry and image are gone. `/case-studies/vatudei` redirects temporarily (307) to `/case-studies`, so existing links still work and the page can be restored later. Older delivery records in `docs/` are kept as history. The site now has 19 public pages.
 
 ## Modified files
 
@@ -61,11 +65,11 @@ Kept on purpose, because they are not development stages: fictional and simulati
 |---|---|
 | `npm run lint`, `npm run build`, `npm run typecheck` | Pass |
 | `npm test` | 19 of 19 |
-| `npm run test:site` | 48 of 48 (44 existing, 4 new; checks that required stage wording were deliberately updated) |
+| `npm run test:site` | 47 of 47 (checks for stage wording and Vatudei Travel were deliberately replaced) |
 | `tests/visual-audit.mjs` in Chromium at 320, 390, 768, 1024 and 1440px | 100 of 100 route and width combinations, 20 of 20 navigation and mocked enquiry steps, 0 findings |
 | axe on the homepage at all five widths, all default rules | 0 violations |
 | Homepage overflow, broken images, console and page errors at all five widths | None |
-| Other 19 routes against the baseline at 390, 768 and 1440px | 57 of 57 screenshots identical before the later wording change; the 8 routes it did not touch are still identical (24 of 24) |
+| Other 19 routes against the baseline at 390, 768 and 1440px | 57 of 57 screenshots identical before the later wording change; the 7 routes neither later change touched are still identical (21 of 21) |
 
 WebKit is not available in the local environment. It runs in the "Website visual audit" workflow on the pull request, which remains a merge gate. It passed in full, WebKit included, on the first version of this pull request (`ef51c84`); see the pull request checks for later commits. Audit enquiries are intercepted in the browser; no real enquiry was sent.
 

@@ -48,3 +48,7 @@
   .portfolio { padding-bottom: 34px; }
   .shared > a { justify-self: stretch; }
 }
+
+.jump a { gap: 8px; }
+.cardHeader > svg, .shared > div > svg { margin-bottom: 15px; }
+.shared dt { display: flex; align-items: center; gap: 8px; }

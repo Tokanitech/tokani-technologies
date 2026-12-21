@@ -47,3 +47,8 @@
   .footer { align-items: start; flex-direction: column; gap: 12px; }
 }
 @media(prefers-reduced-motion: reduce) { .body,.node,.connector path { animation: none !important; } .selector button { transition: none; } }
+
+.selector button > svg { margin-bottom: 4px; }
+@media(max-width: 700px) { .selector button > svg { width: 40px; height: 40px; padding: 8px; } }
+/* Reserve the same stage-label height at narrow widths so headings align. */
+@media (max-width: 520px) { .stageNumber { min-height: 2.8em; line-height: 1.4; } }

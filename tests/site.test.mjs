@@ -213,3 +213,27 @@ test('general enquiry starts with categories and simulator options remain separa
   assert.match(simulator,/Guided walkthrough/);
   assert.doesNotMatch(simulator,/MaiRez|MaiFinance|Yavu/);
 });
+
+test('Tokani product icons are present, consistent in the homepage and catalogue, and decorative', async () => {
+  const home = await (await fetch(base + '/')).text();
+  const products = await (await fetch(base + '/products')).text();
+  for (const id of ['mairez', 'mairun', 'maidelivery', 'maifleet', 'maifinance']) {
+    const tile = home.match(new RegExp('<a[^>]*href="/products#' + id + '"[^>]*>[\\s\\S]*?<\\/a>'));
+    const card = products.match(new RegExp('<article[^>]*id="' + id + '"[^>]*>[\\s\\S]*?<\\/article>'));
+    assert.ok(tile && card, id);
+    const svg = (markup, variant) => {
+      const icon = markup.match(new RegExp('<svg(?=[^>]*data-tokani-icon="' + variant + '")[^>]*>[\\s\\S]*?<\\/svg>'));
+      assert.ok(icon, id + ' missing ' + variant);
+      assert.match(icon[0], /aria-hidden="true"/);
+      assert.match(icon[0], /focusable="false"/);
+      // Duotone path geometry matches across the two card sizes.
+      return [...icon[0].matchAll(/ d="([^"]+)"/g)].map(m => m[1]);
+    };
+    const small = svg(tile[0], 'tile');
+    assert.ok(small.length > 0, id);
+    assert.deepEqual(small, svg(card[0], 'large'));
+  }
+  const license = await fetch(base + '/licenses/phosphor-icons.txt');
+  assert.equal(license.status, 200);
+  assert.match(await license.text(), /MIT License/);
+});

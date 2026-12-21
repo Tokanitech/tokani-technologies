@@ -1970,3 +1970,21 @@ a:hover {
 
 /* The guided enquiry reveals a full-width category-specific choice. */
 .enquiry-choice { display: grid; gap: 21px; }
+
+/* Tokani icon system — approved brand palette, no external icon requests. */
+.tokani-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.tokani-icon--blue { color: #126fa9; }
+.tokani-icon--brown { color: var(--brown); }
+.tokani-icon--black { color: var(--black); }
+.tokani-icon--light { color: white; }
+.tokani-icon--tile, .tokani-icon--large { display: block; border-radius: 12px; padding: 9px; background: #e8f4fa; }
+.tokani-icon--large { padding: 10px; border-radius: 14px; }
+.tokani-icon--tile.tokani-icon--brown, .tokani-icon--large.tokani-icon--brown { background: #f3e9df; }
+.tokani-icon--tile.tokani-icon--black, .tokani-icon--large.tokani-icon--black { background: #eee; }
+.tokani-icon--tile.tokani-icon--light, .tokani-icon--large.tokani-icon--light { background: rgba(255,255,255,.12); }
+.service-stage-title { display: flex; align-items: center; gap: 8px; }
+.contact-options a > span, .contact-form .form-label { display: flex; align-items: center; gap: 8px; }
+.detail-grid article > .tokani-icon { margin-bottom: 18px; }
+.project-highlights { list-style: none; padding-left: 0; }
+.project-highlights li { position: relative; padding-left: 24px; }
+.project-highlights li > .tokani-icon { position: absolute; left: 0; top: .28em; }

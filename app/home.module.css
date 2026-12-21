@@ -1,0 +1,100 @@
+/* Homepage only. Spacing: 80px section rhythm on desktop, 52px on phones. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 56px; align-items: center; padding-block: 64px 72px; }
+.hero h1 { font-size: clamp(38px, 4.5vw, 62px); line-height: 1.04; text-wrap: balance; }
+.heroLead { margin-top: 24px; max-width: 30em; }
+.heroActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.secondary { background: #fff; color: var(--black); border-color: var(--black); }
+.secondary:hover { background: var(--mist); color: var(--black); }
+.heroFigure { min-width: 0; }
+.heroImage, .projectImage { position: relative; overflow: hidden; border-radius: 4px; background: var(--mist); }
+/* Anchored top left and enlarged slightly so the scrollbar captured in the screenshots is cropped off. */
+.heroImage img, .projectImage img { object-fit: cover; object-position: left top; transform: scale(1.016); transform-origin: left top; }
+.heroImage { aspect-ratio: 1.87; }
+.heroFigure figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+.section { padding-block: 80px; }
+.sectionIntro { max-width: 720px; margin-bottom: 36px; }
+.sectionIntro h2 { font-size: clamp(28px, 3.2vw, 42px); text-wrap: balance; }
+.sectionIntro > p:not(:global(.eyebrow)) { margin-top: 14px; color: var(--muted); max-width: 62ch; }
+.hero + .section { padding-top: 16px; }
+
+.pathways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.pathway { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: 0; padding: 26px 28px 28px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 4px; }
+.pathway[data-tone="brown"] { --accent: #8b5e34; }
+.pathway[data-tone="blue"] { --accent: #1782c6; }
+.pathway[data-tone="black"] { --accent: #111; }
+.pathway:hover { border-color: var(--accent); }
+.pathwayTitle { display: flex; align-items: center; gap: 16px; }
+.pathwayTitle h3 { font-size: 30px; letter-spacing: -.04em; }
+.pathwayTitle p { font-size: 14px; color: var(--muted); }
+.price { margin-top: 24px; }
+.price strong { display: block; font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; color: var(--black); }
+.price span { font-size: 13px; color: var(--muted); }
+.pathway .pathwaySummary { margin-top: 18px; line-height: 1.55; color: var(--black); }
+.pathway .audience { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.pathway > a { justify-self: start; align-self: end; margin-top: 22px; }
+/* The whole card is the target; the visible link keeps the accessible name. */
+.pathway > a::after { content: ""; position: absolute; inset: 0; }
+.note { margin-top: 20px; font-size: 14px; color: var(--muted); max-width: none; }
+.note a { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+.project { display: grid; grid-template-rows: subgrid; grid-row: span 6; }
+.projectImage { aspect-ratio: 1.6; border: 1px solid var(--line); }
+.projectTitle { margin-top: 20px; }
+.projectTitle p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.project dl { display: grid; grid-template-rows: subgrid; grid-row: span 3; margin: 0; }
+.project dl > div { margin-top: 16px; }
+.project dt { font-size: 13px; font-weight: 600; color: var(--black); }
+.project dd { margin: 2px 0 0; font-size: 15px; line-height: 1.55; }
+.project > a { justify-self: start; margin-top: 22px; }
+.moreWork { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px 40px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+.moreWork h3 { font-size: 16px; letter-spacing: -.01em; }
+.moreWork ul { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0; padding: 0; list-style: none; }
+.moreWork li a { display: block; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.moreWork li span { font-size: 13px; color: var(--muted); }
+
+.why { background: #ecf5f8; padding-block: 80px; }
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.principles h3 { font-size: 21px; }
+.principles p { margin-top: 8px; font-size: 15px; }
+.proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 40px; padding-top: 32px; border-top: 1px solid #bcd6e0; }
+.proof h3 { font-size: 18px; }
+.proof p { margin-block: 8px 12px; font-size: 15px; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 48px 56px; }
+  .hero h1 { font-size: clamp(38px, 7vw, 54px); max-width: 12em; }
+  .pathways { grid-template-columns: 1fr; gap: 16px; }
+  .pathway { grid-template-columns: 170px 200px minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-row: auto; gap: 0 20px; padding: 22px 24px; }
+  .pathwayTitle, .price { grid-row: 1 / span 3; align-self: start; margin-top: 0; }
+  .pathway > :not(.pathwayTitle, .price) { grid-column: 3; }
+  .pathway .pathwaySummary { margin-top: 0; }
+  .pathway > a { margin-top: 14px; }
+  .work { grid-template-columns: 1fr; gap: 48px; }
+  .project { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-row: auto; gap: 0 28px; }
+  .projectImage { grid-row: 1 / span 3; align-self: start; }
+  .project > :not(.projectImage) { grid-column: 2; }
+  .projectTitle { margin-top: 0; }
+  .project dl { display: block; grid-row: auto; }
+  .moreWork { grid-template-columns: 1fr; justify-items: start; }
+}
+@media (max-width: 640px) {
+  .hero { gap: 28px; padding-block: 36px 40px; }
+  .heroLead { margin-top: 18px; }
+  .heroActions { margin-top: 24px; }
+  .heroActions a { flex: 1 1 140px; padding-inline: 12px; }
+  .section, .why { padding-block: 52px; }
+  .sectionIntro { margin-bottom: 26px; }
+  .pathway { display: block; padding: 22px 24px 24px; }
+  .pathway > a { display: inline-block; margin-top: 18px; }
+  .price { margin-top: 16px; }
+  .pathway .pathwaySummary { margin-top: 12px; }
+  .project { display: block; }
+  .projectTitle { margin-top: 16px; }
+  .project dl > div { margin-top: 12px; }
+  .moreWork { margin-top: 40px; }
+  .moreWork ul { display: grid; }
+  .moreWork li a { padding-block: 4px; }
+  .principles, .proof { grid-template-columns: 1fr; gap: 24px; }
+}

@@ -24,7 +24,6 @@ export default function ProjectCard({
         />
         <div className="project-meta">
           <span className="eyebrow">{project.category}</span>
-          <span className="status">{project.status}</span>
         </div>
         <h3>{project.name}</h3>
         <p>{project.description}</p>

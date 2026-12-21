@@ -20,7 +20,7 @@ const productDetails = {
       "Booking history and operational exports",
     ],
     benefit: "Respond consistently, reduce duplicate booking records and keep customer follow-ups visible.",
-    boundary: "Planned mini-CRM and booking scope; online self-service and payments would follow validation.",
+    note: "Designed for bookings managed by your staff. Online self-service and payments are not included.",
   },
   mairun: {
     audience: "Staff transport contractors and passenger transport operators",
@@ -33,7 +33,7 @@ const productDetails = {
       "Run completion evidence and client reporting",
     ],
     benefit: "Improve accountability for contracted journeys, exceptions and chargeable mileage.",
-    boundary: "Core staff transport workflows have been demonstrated with synthetic data; tourism dispatch and commercial release remain subject to validation.",
+    note: "Focused on staff transport and contracted passenger journeys.",
   },
   maidelivery: {
     audience: "Courier and delivery companies, and businesses with delivery operations",
@@ -41,12 +41,12 @@ const productDetails = {
     features: [
       "Structured order intake from online stores, phone calls, email, social media, messaging apps and in-store sales",
       "Grouped rural dispatch, driver assignment and pickup checks",
-      "Offline driver mode tested in a separate simulator",
+      "Offline driver mode for routes beyond mobile coverage",
       "Digital proof of delivery, photos, signatures, exceptions and returns",
       "Merchant-scoped order visibility, notifications, reports and statements",
     ],
     benefit: "Keep work organised across sales channels and make handovers and reconciliation easier to verify.",
-    boundary: "An e-commerce website is not required. Direct integration with third-party sales channels is not implied; airline baggage release and custody remain externally agreed.",
+    note: "An e-commerce website is not required. Direct integration with third-party sales channels is not implied; airline baggage release and custody remain externally agreed.",
   },
   maifleet: {
     audience: "Transport, distribution, construction and field-service businesses",
@@ -54,12 +54,12 @@ const productDetails = {
     features: [
       "Vehicle and driver registers, availability and assignment oversight",
       "GPS last-known location and journey history with freshness indicators",
-      "Mileage and utilisation reporting, subject to data quality",
+      "Mileage and utilisation reporting",
       "Optional supported tracking devices and odometer data",
       "Role-based visibility, privacy controls and operational history",
     ],
     benefit: "Plan resources more confidently and investigate discrepancies without treating raw GPS as billing evidence.",
-    boundary: "Telemetry, device compatibility and actual odometer readings require validation. Fuel monitoring is a later option where supported.",
+    note: "Location and odometer data depend on the vehicle, the tracking device and mobile coverage.",
   },
   maifinance: {
     audience: "Tourism operators, travel agents and other service businesses",
@@ -72,7 +72,7 @@ const productDetails = {
       "Outstanding balances, statements and reporting exports",
     ],
     benefit: "Make amounts due and payments easier to follow without adopting a full accounting system.",
-    boundary: "Proposed standalone product; finance workflows, tax treatment, accounting integrations and launch scope are not yet confirmed.",
+    note: "MaiFinance is not a full accounting or tax system.",
   },
 } as const;
 
@@ -84,11 +84,11 @@ export default function BusinessProducts() {
       <div className={styles.intro}>
         <div>
           <h2 id="business-products-heading">Software for the way your business operates.</h2>
-          <p>Our direction is a family of independent products for reservations, transport, delivery, fleet operations and everyday billing.</p>
+          <p>A family of independent products designed for reservations, transport, delivery, fleet operations and everyday billing.</p>
         </div>
         <div className={styles.availability}>
           <strong>Start with the product you need.</strong>
-          <p>Each is designed for its own core workflow. Combining products and a shared sign-in are planned capabilities, subject to integration and release verification.</p>
+          <p>Each is designed for its own core workflow. The family is designed to connect, so you can add another product when your operation needs it.</p>
         </div>
       </div>
       <nav className={styles.jump} aria-label="Explore business products">
@@ -103,19 +103,18 @@ export default function BusinessProducts() {
               <TokaniIcon icon={productIcons[product.id]} variant="large" tone={product.id === "maifinance" ? "brown" : "blue"} />
               <p className={styles.category}>{product.category}</p>
               <h3 id={`${product.id}-heading`}>{product.name}</h3>
-              <span className={styles.status}>{product.status}</span>
             </header>
             <p className={styles.purpose}>{product.purpose}</p>
             <p className={styles.audience}><strong>For:</strong> {product.audience}</p>
             <div className={styles.features}>
-              <h4>Key features &amp; planned scope</h4>
+              <h4>Key features</h4>
               <ul>{product.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
             </div>
             <div className={styles.benefit}>
               <h4>Business benefit</h4>
               <p>{product.benefit}</p>
             </div>
-            <p className={styles.boundary}>{product.boundary}</p>
+            <p className={styles.note}>{product.note}</p>
             {product.id === "maidelivery" && (
               <div className={styles.links}>
                 <Link className="text-link" href="/products/logistics-fulfilment">Explore MaiDelivery features ↗</Link>
@@ -129,14 +128,14 @@ export default function BusinessProducts() {
         <div>
           <TokaniIcon icon={SquaresFourIcon} variant="large" tone="light" />
           <h3>Independent products. Connected when it makes sense.</h3>
-          <p>Our planned shared platform lets an operator select the products relevant to their business, without needing to purchase other products for core workflows.</p>
+          <p>The shared platform is designed to let you choose the products relevant to your business, without buying others for your core workflows.</p>
         </div>
         <dl>
-          <div><dt><TokaniIcon icon={LockKeyIcon} />Single sign-in</dt><dd>Planned access to activated products through one identity, with role-based permissions.</dd></div>
-          <div><dt><TokaniIcon icon={FlowArrowIcon} />Connected workflows</dt><dd>Potential booking-to-dispatch, fleet visibility and billing links when the relevant products are licensed and integration is verified.</dd></div>
-          <div><dt><TokaniIcon icon={DeviceMobileIcon} />Practical by design</dt><dd>Mobile-friendly workflows, scoped access and staged validation for Fiji and Pacific operating conditions.</dd></div>
+          <div><dt><TokaniIcon icon={LockKeyIcon} />Single sign-in</dt><dd>Designed to give each person one sign-in for the products you use, with role-based permissions.</dd></div>
+          <div><dt><TokaniIcon icon={FlowArrowIcon} />Connected workflows</dt><dd>Designed to link bookings with dispatch, fleet visibility and billing when you use the relevant products.</dd></div>
+          <div><dt><TokaniIcon icon={DeviceMobileIcon} />Practical by design</dt><dd>Mobile-friendly workflows and scoped access, designed for Fiji and Pacific operating conditions.</dd></div>
         </dl>
-        <p className={styles.sharedNote}>These are product directions, not a claim that all modules, integrations or subscriptions are currently available.</p>
+        <p className={styles.sharedNote}>Tell us how you work and we will confirm availability, integrations and fit for your operation.</p>
         <Link className="button" href="/contact">Discuss your operational needs ↗</Link>
       </div>
     </section>

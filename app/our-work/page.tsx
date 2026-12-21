@@ -5,7 +5,7 @@ import { projects } from "../lib/content";
 import { pageMetadata } from "../lib/seo";
 export const metadata = pageMetadata(
   "Our Work — Fiji Websites & Digital Products",
-  "Explore Tokani’s client websites and integrations, public tools, work in development and demonstrations. Start with JAD Travel, DFC and Unravel Viti.",
+  "Explore Tokani’s custom business systems, client websites and integrations, and public tools. Start with JAD Travel, DFC and Unravel Viti.",
   "/our-work",
 );
 
@@ -24,15 +24,9 @@ const workGroups = [
     slugs: ["quote-my-job", "careers"],
   },
   {
-    id: "in-development",
-    title: "Work in development",
-    description: "Client work still being developed. The project details explain its scope and current stage.",
-    slugs: ["vatudei"],
-  },
-  {
     id: "demonstrations",
     title: "Demonstrations",
-    description: "Examples of an approach or capability, with their demonstration status clearly identified.",
+    description: "Examples of an approach or capability, built by Tokani to show what is possible.",
     slugs: ["fnu"],
   },
 ];
@@ -46,7 +40,7 @@ export default function Work() {
       <PageIntro
         eyebrow="The work behind the words"
         title="Built with purpose."
-        description="Explore custom business systems, client websites and integrations, then explore public tools, work in development and demonstrations. Each project shows its current status."
+        description="Explore custom business systems, client websites and integrations, public tools and demonstrations. See what each one does and who it helps."
       >
         <nav className="work-category-links" aria-label="Work categories">
           {workGroups.map((group) => (

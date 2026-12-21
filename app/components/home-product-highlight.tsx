@@ -13,7 +13,7 @@ export default function HomeProductHighlight() {
       <div className="wrap">
         <div className={home.sectionIntro}>
           <h2 id="home-products-heading">Mai: software for everyday operations.</h2>
-          <p>A family of independent Tokani products, each designed for one part of the working day. Availability varies, so every product shows its current stage.</p>
+          <p>A family of independent Tokani products, each designed for one part of the working day. Start with the one your business needs.</p>
         </div>
         <div className={styles.family}>
           <ul className={styles.grid} role="list">
@@ -22,8 +22,9 @@ export default function HomeProductHighlight() {
                 <Link href={`/products#${product.id}`} className={styles.product}>
                   <TokaniIcon icon={productIcons[product.id]} variant="tile" tone={product.id === "maifinance" ? "brown" : "blue"} />
                   <h3>{product.name}</h3>
-                  <p>{product.role}</p>
-                  <span>{product.status}</span>
+                  <p className={styles.role}>{product.role}</p>
+                  <p>{product.homeFeatures}</p>
+                  <p className={styles.benefit}>{product.homeBenefit}</p>
                 </Link>
               </li>
             ))}
@@ -31,13 +32,14 @@ export default function HomeProductHighlight() {
           <div className={styles.hq}>
             <TokaniIcon icon={SquaresFourIcon} variant="tile" tone="light" />
             <div>
-              <h3>MaiHQ <span>Planned</span></h3>
-              <p>The planned command centre for the Mai family, bringing management and reporting together. Shared sign-in and connected workflows are planned, not yet available.</p>
+              <h3>MaiHQ</h3>
+              <p>The command centre designed for the Mai family: management, dashboards and reporting in one place, so you can see the whole operation and decide what needs attention.</p>
             </div>
           </div>
         </div>
         <div className={styles.footer}>
           <Link className="button" href="/products#business-products">Explore business products</Link>
+          <p className={styles.fit}><Link href="/contact">Ask us about availability and fit</Link></p>
           <p className={styles.publicTools}>
             <strong>Public tools:</strong>
             <Link id="education-case" href="/products#careers"><TokaniIcon icon={GraduationCapIcon} tone="blue" />Tokani Careers</Link>

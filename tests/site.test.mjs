@@ -144,11 +144,13 @@ test('creative visual stories retain accessible controls and honest product cont
 test('client solution approach links business decisions to evidenced work', async () => {
   for (const path of ['/', '/about']) {
     const html = await (await fetch(base + path)).text();
+    if (path === '/about') {
+      assert.match(html, /controlled rollout/i);
+      assert.match(html, /in development/i);
+    }
     for (const slug of ['unravel-viti', 'tala-leka', 'jad', 'dfc', 'vatudei']) {
       assert.ok(html.includes('href="/case-studies/' + slug + '"'), path + ' missing ' + slug);
     }
-    assert.match(html, /controlled rollout/i);
-    assert.match(html, /in development/i);
     assert.match(html, /id="approach"/);
   }
   const home = await (await fetch(base + '/')).text();
@@ -191,14 +193,14 @@ test('homepage highlights each business product directly and retains public tool
     const link=section.match(new RegExp('<a[^>]*href="/products#'+id+'"[^>]*>[\\s\\S]*?<\\/a>'));
     assert.ok(link,id);
     assert.ok(link[0].includes(name),name);
-    assert.ok(link[0].includes(stage),stage);
-    assert.ok(products.includes('id="'+id+'"'));
+    assert.ok(!link[0].includes(stage),stage);
+    const card=products.match(new RegExp('<article[^>]*id="'+id+'"[\\s\\S]*?<\\/article>'));
+    assert.ok(card?.[0].includes(stage),id+' stage on the Products page');
   }
   for(const id of ['careers','quote-my-job']){
     assert.ok(section.includes('href="/products#'+id+'"'));
     assert.ok(products.includes('id="'+id+'"'));
   }
-  assert.match(section,/Shared sign-in and connected workflows are planned/);
 });
 
 test('general enquiry starts with categories and simulator options remain separate',async()=>{
@@ -266,13 +268,15 @@ test('homepage follows the agreed journey order with one H1 and stable section a
   assert.deepEqual([...hero.matchAll(/<a[^>]*href="([^"]+)"/g)].map(m => m[1]), ['/services', '/products']);
 });
 
-test('homepage presents MaiHQ only as planned and makes no unverified claims', async () => {
+test('homepage shows features and benefits without development stages or unverified claims', async () => {
   const home = await (await fetch(base + '/')).text();
-  assert.match(home, /<h3>MaiHQ <span>Planned<\/span><\/h3>/);
-  assert.match(home, /not yet available/);
+  const main = home.match(/<main[\s\S]*?<\/main>/)[0];
+  assert.match(main, /<h3>MaiHQ<\/h3>/);
+  assert.match(main, /command centre designed for the Mai family/);
+  assert.doesNotMatch(main, /product concept|exploratory|demonstration stage|release gated|planned|controlled rollout|in development|coming soon/i);
+  assert.doesNotMatch(main, /available now|now live|start your trial/i);
   assert.doesNotMatch(home, /href="[^"]*maihq/i);
   assert.doesNotMatch(home, /ISO[ -]?\d|ISO certif|guaranteed security|100% secure/i);
   const work = home.match(/<section[^>]*id="work"[\s\S]*?<\/section>/)[0];
   for (const label of ['The problem', 'What we developed', 'The benefit']) assert.equal(work.split(`<dt>${label}</dt>`).length - 1, 3, label);
-  assert.match(work, /Controlled rollout/);
 });

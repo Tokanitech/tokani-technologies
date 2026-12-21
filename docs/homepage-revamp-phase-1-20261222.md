@@ -10,7 +10,7 @@ Scope: the homepage and the smallest shared changes it needs. No change to other
 | Client work appeared three times: hero selector, approach cards, portfolio cards. | One showcase: problem, what was developed, benefit. |
 | "Business first" was stated in the hero, the approach section, the assurance section and the story band. | One "Why Tokani" section. |
 | Competing calls to action: a contact button in the header, hero, product section and closing section. | The header and closing section lead to contact. The hero leads to services and products. |
-| Long page, mainly from stacked cards: 9,957px at 390px wide. | 7,597px. See measurements below. |
+| Long page, mainly from stacked cards: 9,957px at 390px wide. | 8,024px. See measurements below. |
 | Tala Leka screenshot was cropped on both sides; captured scrollbars were visible in others. | One 16:10 frame for all project screenshots, anchored top left, with scrollbars cropped out. |
 | At 320px the header contact link wrapped onto two lines. | Its arrow is hidden at 340px and below. |
 
@@ -18,9 +18,9 @@ Scope: the homepage and the smallest shared changes it needs. No change to other
 
 - **Order:** hero, service pathways, Mai products, client work, Why Tokani, closing message. Existing section anchors (`top`, `services`, `platforms`, `work`, `case-studies`, `approach`, `story`, `contact`, `education-case`) are kept so old links still land correctly.
 - **Prices** are read from `app/lib/content.ts`, which also feeds the service pages. The price notes are unchanged. A test compares the homepage with each service page.
-- **Product stages** are read from `app/lib/product-catalogue.ts`, unchanged. A short `role` line was added to each product for the homepage.
-- **MaiHQ** is shown as "Planned", without a link, a product card or an enquiry option. The Product Owner should confirm public use of the name before release.
-- **Client work** wording follows the published case studies. Benefits say what the work was designed to do and do not claim measured results. Tala Leka keeps its "Controlled rollout" status and historical case study.
+- **Development stages are not shown on the homepage**, by Product Owner direction after the first review. This replaces the brief's homepage readiness disclosure. Each Mai product shows its purpose, features and benefit instead, and client projects show their category instead of a status. Nothing is described as launched or operational, and a link invites visitors to ask about availability. The stages in `app/lib/product-catalogue.ts` are unchanged and still appear on `/products`; case study statuses are also unchanged.
+- **MaiHQ** is described by what it is designed to do, without a link, a product card or an enquiry option. The Product Owner should confirm public use of the name before release.
+- **Client work** wording follows the published case studies. Benefits say what the work was designed to do and do not claim measured results. The historical Tala Leka case study is unchanged.
 - **Hero image** is the existing Unravel Viti website screenshot. It is stored locally, unlike the Tala Leka image, which is served from Cloudinary.
 - **Interactive service journey** stays on `/services`. The homepage no longer has interactive widgets or animation of its own.
 - **Page title, description, canonical URL and structured data** are unchanged.
@@ -34,11 +34,11 @@ Scope: the homepage and the smallest shared changes it needs. No change to other
 | `app/home.module.css` | New: homepage layout |
 | `app/components/home-service-pathways.tsx` | New: Yavu, Tubu and Qaqa cards |
 | `app/components/home-client-work.tsx` | New: client work showcase |
-| `app/components/home-product-highlight.tsx`, `.module.css` | Mai family panel with MaiHQ as planned |
+| `app/components/home-product-highlight.tsx`, `.module.css` | Mai family panel with features, benefits and MaiHQ |
 | `app/components/work-showcase.tsx` | Removed: only the old hero used it |
-| `app/lib/product-catalogue.ts` | Added `role` |
+| `app/lib/product-catalogue.ts` | Added homepage wording: `role`, `homeFeatures`, `homeBenefit` |
 | `app/globals.css` | Unused homepage styles removed; 340px header fix |
-| `tests/site.test.mjs` | Three homepage tests added; the service selector check now targets `/services` |
+| `tests/site.test.mjs` | Three homepage tests added; the service selector check now targets `/services`; stage checks now cover `/products` and confirm stages are absent from the homepage |
 | `docs/evidence/homepage-20261222/` | Before and after screenshots, 390px and 1440px |
 
 ## Verification (local, production build)
@@ -53,7 +53,7 @@ Scope: the homepage and the smallest shared changes it needs. No change to other
 | Homepage overflow, broken images, console and page errors at all five widths | None |
 | Other 19 routes against the baseline at 390, 768 and 1440px | 57 of 57 screenshots identical |
 
-WebKit is not available in the local environment. It runs in the "Website visual audit" workflow on the pull request, which remains a merge gate. Audit enquiries are intercepted in the browser; no real enquiry was sent.
+WebKit is not available in the local environment. It runs in the "Website visual audit" workflow on the pull request, which remains a merge gate. It passed in full, WebKit included, on the first version of this pull request (`ef51c84`); see the pull request checks for later commits. Audit enquiries are intercepted in the browser; no real enquiry was sent.
 
 The local environment cannot reach Cloudinary. The Tala Leka image used in the local screenshots and measurements is the same image as served by the live site.
 
@@ -67,11 +67,11 @@ Lighthouse, median of three local runs on the same machine, simulated mobile and
 | Accessibility, best practices, SEO | 100 | 100 | 100 | 100 |
 | First Contentful Paint | 1.06 s | 1.06 s | 0.29 s | 0.29 s |
 | Largest Contentful Paint | 1.06 s | 1.96 s | 0.33 s | 0.47 s |
-| Total Blocking Time | 76 ms | 64 ms | 4 ms | 1 ms |
+| Total Blocking Time | 76 ms | 78 ms | 4 ms | 0 ms |
 | Layout shift | 0.001 | 0.000 | 0.002 | 0.001 |
-| Data on first load | 337 KB | 392 KB | 395 KB | 482 KB |
-| Page height at 390px / 1440px | 9,957px | 7,597px | 7,140px | 4,497px |
-| Words in main content | 860 | 636 | | |
+| Data on first load | 337 KB | 393 KB | 395 KB | 483 KB |
+| Page height at 390px / 1440px | 9,957px | 8,024px | 7,140px | 4,581px |
+| Words in main content | 860 | 705 | | |
 
 The first text appears at the same time as before. Largest Contentful Paint is later because the hero photograph is now the largest element and is heavier than the plain dashboard image it replaces. It stays under the 2.5 s "good" threshold. Phones are given a smaller file, and the image is requested at high priority.
 

@@ -32,7 +32,7 @@ const featured = [
 
 const more = [
   { slug: "dfc", summary: "Fare guidance and travel planning tools" },
-  { slug: "vatudei", summary: "Guided visa service navigation, in development" },
+  { slug: "vatudei", summary: "Guided visa service navigation" },
 ];
 
 const find = (slug: string) => projects.find((project) => project.slug === slug)!;
@@ -59,7 +59,7 @@ export default function ClientWork() {
               </div>
               <div className={styles.projectTitle}>
                 <h3>{project.name}</h3>
-                <p>{project.status}</p>
+                <p>{project.category}</p>
               </div>
               <dl>
                 <div><dt>The problem</dt><dd>{item.problem}</dd></div>

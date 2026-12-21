@@ -6,12 +6,12 @@ import ConnectedStory from "./connected-story";
 
 const products = [
   {
-    id: "logistics-fulfilment", name: "Logistics & Fulfilment", audience: "For delivery operators & businesses",
-    status: "Controlled rollout", title: "Every order channel. One delivery operation.",
-    description: "Manage last-mile deliveries for orders from online stores, calls, email, social media, messaging apps and in-store sales.",
-    centre: "Delivery",
-    steps: ["Structured intake from any sales channel", "Dispatch & driver fulfilment", "Proof of delivery & reporting"],
-    href: "/products#logistics-fulfilment", action: "Explore logistics & fulfilment",
+    id: "business-products", name: "Business products", audience: "For operators & organisations",
+    status: "Product directions", title: "Choose the software your business needs.",
+    description: "Explore MaiRez, MaiRun, MaiDelivery, MaiFleet and the proposed MaiFinance concept. Independent workflows are designed to connect where appropriate.",
+    centre: "Operations",
+    steps: ["Reservations & customer relationships", "Passenger transport & deliveries", "Fleet visibility & billing"],
+    href: "/products#business-products", action: "Explore business products",
   },
   {
     id: "careers", name: "Tokani Careers", audience: "For students & families",
@@ -21,14 +21,7 @@ const products = [
     steps: ["Choose your subjects", "Explore career matches", "Check study pathways"],
     href: "/products#careers", action: "Explore Tokani Careers",
   },
-  {
-    id: "travelops", name: "TravelOps", audience: "For operators & organisations",
-    status: "In development", title: "Bring the transport workflow together.",
-    description: "Being developed around transport requests, bookings, scheduling and completion records. Talk to us about your workflow and the current product stage.",
-    centre: "Transport",
-    steps: ["Request & booking", "Schedule & dispatch", "Completion & reporting"],
-    href: "/products#travelops", action: "Learn about TravelOps",
-  },
+
 ];
 
 export default function ProductExplorer() {
@@ -49,12 +42,12 @@ export default function ProductExplorer() {
           <span className={`status ${product.id === "careers" ? "status-public" : ""}`}>{product.status}</span>
           <h3>{product.title}</h3>
           <p>{product.description}</p>
-          <div className="product-orbit"><ConnectedStory key={product.id} centre={product.centre} caption="Explore the workflow" items={product.steps.map((name,index)=>({name,detail:product.id==="logistics-fulfilment"?["Record orders in a consistent format.","Organise runs and capture delivery outcomes.","Review delivery evidence and recorded work."][index]:product.id==="careers"?["Start with your school subjects.","Explore possible career directions.","Check official study and admission requirements."][index]:["Planned intake of requests and bookings.","Planned coordination of scheduled transport.","Planned completion records and reporting."][index]}))} /></div>
-          <small>{product.id === "logistics-fulfilment" ? "Controlled rollout · Discuss your delivery requirements with Tokani" : product.id === "travelops" ? "Product direction · Features are still being developed" : "Guidance only · Confirm official entry requirements"}</small>
+          <div className="product-orbit"><ConnectedStory key={product.id} centre={product.centre} caption="Explore the workflow" items={product.steps.map((name,index)=>({name,detail:product.id==="business-products"?["MaiRez is planned around bookings, quotes and customer follow-up.","MaiRun and MaiDelivery address distinct passenger and goods operations.","MaiFleet and proposed MaiFinance focus on fleet visibility and billing."][index]:["Start with your school subjects.","Explore possible career directions.","Check official study and admission requirements."][index]}))} /></div>
+          <small>{product.id === "business-products" ? "Product directions · Availability and integration subject to verification" : "Guidance only · Confirm official entry requirements"}</small>
           <Link className="text-link" href={product.href}>{product.action} ↗</Link>
         </article>
       </div>
-      <noscript><p><Link href="/products">View logistics & fulfilment, Tokani Careers and TravelOps details →</Link></p></noscript>
+      <noscript><p><Link href="/products">View business products and public tools →</Link></p></noscript>
     </div>
   );
 }

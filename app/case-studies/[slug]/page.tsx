@@ -395,14 +395,16 @@ export default async function CaseStudy({
               <h3>Project status</h3>
               <p>{p.boundary}</p>
             </div>
-            {p.url ? (
+            {slug === "tala-leka" ? (
+              <Link className="text-link" href="/products/logistics-fulfilment">Explore the MaiDelivery product direction ↗</Link>
+            ) : p.url ? (
               <a
                 className="text-link"
                 href={p.url}
                 target="_blank"
                 rel="noreferrer"
               >
-                {slug === "tala-leka" ? "Explore Unravel’s logistics service" : "View the current website"}{" "}
+                View the current website{" "}
                 <span className="sr-only">(opens in a new tab)</span> ↗
               </a>
             ) : null}

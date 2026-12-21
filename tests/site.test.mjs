@@ -76,17 +76,26 @@ test('Tala Leka sample documents are served as valid local PDFs',async()=>{
 });
 
 
-test('Logistics product is channel-independent and has no client showcase on Products', async()=>{
+test('Independent product portfolio identifies intended audiences, feature scope, benefits and availability', async()=>{
   const products=await(await fetch(base+'/products')).text();
-  assert.match(products,/id="logistics-fulfilment"/);
-  assert.match(products,/Logistics &amp; Fulfilment Management System/);
-  for(const channel of ['Online stores','Phone calls','Email','Social media','Messaging apps','In-store sales']) assert.ok(products.includes(channel));
-  assert.match(products,/An e-commerce\s+website is not required/);
+  for(const [id,name,stage] of [['mairez','MaiRez','Product concept'],['mairun','MaiRun','Demonstration stage'],['maidelivery','MaiDelivery','Existing software · release gated'],['maifleet','MaiFleet','Product concept'],['maifinance','MaiFinance','Exploratory concept']]){
+    const card=products.match(new RegExp('<article[^>]*id="'+id+'"[\\s\\S]*?<\\/article>'));
+    assert.ok(card,id);
+    for(const value of [name,stage,'Key features','Business benefit'])assert.ok(card[0].includes(value),id+' missing '+value);
+  }
+  for(const channel of ['online stores','phone calls','email','social media','messaging apps','in-store sales'])assert.ok(products.includes(channel),channel);
+  assert.match(products,/An e-commerce website is not required/);
   assert.match(products,/Direct integration with third-party sales channels is not implied/);
-  assert.doesNotMatch(products,/The product in practice|logistics-client-example|Tala Leka Logistics — Unravel Viti/);
+  assert.match(products,/Single sign-in/);
+  assert.match(products,/planned capabilities/);
+  assert.match(products,/not a claim that all modules, integrations or subscriptions are currently available/);
+  assert.doesNotMatch(products,/Tala Leka Logistics|NewWorld|Unravel Viti/);
   const home=await(await fetch(base+'/')).text();
-  assert.match(home,/href="\/products#logistics-fulfilment"/);
-  assert.match(home,/Explore logistics &amp; fulfilment/);
+  assert.match(home,/href="\/products#business-products"/);
+  assert.match(home,/Explore business products/);
+  const legacy=await(await fetch(base+'/case-studies/tala-leka')).text();
+  assert.doesNotMatch(legacy,/https:\/\/unravelfiji\.com\.fj\/tala-leka-logistics/);
+  assert.match(legacy,/href="\/products\/logistics-fulfilment"/);
 });
 
 test('logistics details explain rural dispatch, offline rollout and Simulator access', async () => {
@@ -98,7 +107,7 @@ test('logistics details explain rural dispatch, offline rollout and Simulator ac
     assert.ok(detail.includes(`href="#${anchor}"`));
     assert.ok(detail.includes(`id="${anchor}"`));
   }
-  assert.match(detail, /being tested in the Simulator ahead of a live rollout/);
+  assert.match(detail, /has been demonstrated in Simulator testing; standalone release remains gated/);
   assert.match(detail, /five distinct shoppers for a village or ten for a district/);
   assert.match(detail, /Premium orders bypass the Standard threshold/);
   assert.match(detail, /stay pending until the system confirms them/);
@@ -121,7 +130,7 @@ test('creative visual stories retain accessible controls and honest product cont
   assert.match(logistics,/Explore the roles/);
   assert.match(logistics,/Not live tracking/);
   assert.match(logistics,/Explore delivery stages/);
-  assert.match(logistics,/being tested in the Simulator ahead of a live rollout/);
+  assert.match(logistics,/has been demonstrated in Simulator testing; standalone release remains gated/);
   const products=await(await fetch(base+'/products')).text();
   assert.match(products,/Illustrative job costs/);
   assert.match(products,/Example only/);

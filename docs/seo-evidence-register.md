@@ -6,12 +6,12 @@ This repository is public. Record only results that are approved for publication
 
 | Ref | Client | Domain | Search | Engine and result | Observed | Verified | Conditions | Evidence | Reviewer | Publication | Next review |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E01 | JAD Travel | jadtravelfiji.com | Corporate travel management Fiji | Google organic | Page 1 in 4 of 4 checks: 7, 8, 7, 7 | 2026-12-22 | Suva, signed out, 2 desktop and 2 mobile, third-party results service | Private project files: d04, m04, k4-suva-d-2, k4-suva-m-2 | Prepared by Claude, claim approved by Desmond | Preview only | 2027-01-21 |
-| E02 | JAD Travel | jadtravelfiji.com | Corporate travel management Fiji | Google AI Overview | Named and linked in 4 of 4 checks | 2026-12-22 | As E01 | As E01 | As E01 | Preview only | 2027-01-21 |
-| E06 | Macquarie Travelworld | macquarietravelfiji.com | Corporate travel management Fiji | Google organic | Page 1 in 4 of 4 checks: 3, 6, 6, 6 | 2026-12-22 | As E01 | As E01 | As E01 | Preview only | 2027-01-21 |
-| E07 | Macquarie Travelworld | macquarietravelfiji.com | Corporate travel management Fiji | Google AI Overview | Named and linked in 4 of 4 checks | 2026-12-22 | As E01 | As E01 | As E01 | Preview only | 2027-01-21 |
+| E01 | JAD Travel | jadtravelfiji.com | Corporate travel management Fiji | Google organic | Page 1 in 4 of 4 checks: 7, 8, 7, 7 | 2026-12-22 | Suva, signed out, 2 desktop and 2 mobile, third-party results service | Private project files: d04, m04, k4-suva-d-2, k4-suva-m-2 | Prepared by Claude, claim approved by Desmond | Published, approved 2026-12-22 | 2027-01-21 |
+| E02 | JAD Travel | jadtravelfiji.com | Corporate travel management Fiji | Google AI Overview | Named and linked in 4 of 4 checks | 2026-12-22 | As E01 | As E01 | As E01 | Published, approved 2026-12-22 | 2027-01-21 |
+| E06 | Macquarie Travelworld | macquarietravelfiji.com | Corporate travel management Fiji | Google organic | Page 1 in 4 of 4 checks: 3, 6, 6, 6 | 2026-12-22 | As E01 | As E01 | As E01 | Published, approved 2026-12-22 | 2027-01-21 |
+| E07 | Macquarie Travelworld | macquarietravelfiji.com | Corporate travel management Fiji | Google AI Overview | Named and linked in 4 of 4 checks | 2026-12-22 | As E01 | As E01 | As E01 | Published, approved 2026-12-22 | 2027-01-21 |
 
-The order of positions follows the order of the evidence references. "Preview only" means the product owner has approved the claim for a preview. Update it when production release is approved.
+The order of positions follows the order of the evidence references. The publication column records the date the product owner approved the production release.
 
 ## Proposed monthly review
 

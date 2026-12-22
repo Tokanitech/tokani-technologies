@@ -29,8 +29,8 @@
 
 WebKit is covered by the repository's visual audit workflow, not these local checks.
 
-## Before release
+## Release
 
-- Product-owner approval to merge. Merging publishes these results.
-- Confirmation that JAD Travel and Macquarie Travelworld agree to publication.
+- The product owner approved the merge and production deployment on 22 December 2026.
+- This work did not separately confirm client agreement to publication. If a client objects, set its records to `withdrawn` and remove any related case study text.
 - Next search check due 21 January 2027. See `docs/seo-evidence-register.md`.

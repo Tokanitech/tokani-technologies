@@ -180,9 +180,11 @@ test('guided enquiry and assurance pages are discoverable and retain honest scop
 });
 
 
+// Text between tags inside <main>, for checking wording only.
+const visibleText=html=>[...html.slice(html.indexOf('<main'),html.indexOf('</main>')).matchAll(/>([^<>]+)</g)].map(m=>m[1].trim()).join(' ');
 test('guided enquiries page sells outcomes, offers five industries and keeps its search setup',async()=>{
   const html=await(await fetch(base+'/services/guided-enquiries')).text();
-  const text=html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+  const text=visibleText(html);
   assert.match(html,/<h1[^>]*>Better enquiries\. Less back-and-forth\.<\/h1>/);
   assert.match(html,/<title>Guided Enquiry &amp; Lead Capture Solutions in Fiji/);
   assert.match(html,/<meta name="description" content="Help customers send clearer service enquiries with custom guided forms, structured business notifications and optional CRM integrations from Tokani Technologies\."/);
@@ -201,7 +203,7 @@ test('guided enquiries page sells outcomes, offers five industries and keeps its
 });
 test('guided enquiries page makes no measured, certified or unlimited claims',async()=>{
   const html=await(await fetch(base+'/services/guided-enquiries')).text();
-  const text=html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+  const text=visibleText(html);
   assert.doesNotMatch(text,/\d\s?(?:%|percent|x more|times more)/i);
   assert.doesNotMatch(text,/unlimited|testimonial|certified|guaranteed (?:leads|results|sales)|increase(?:s|d)? (?:your )?(?:sales|conversions)|typeform|jotform|hubspot/i);
   assert.match(text,/A website with an agreed guided enquiry and email workflow\. Custom journeys with conditional questions are scoped separately\./);

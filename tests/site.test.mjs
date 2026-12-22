@@ -169,7 +169,7 @@ test('guided enquiry and assurance pages are discoverable and retain honest scop
     assert.match(html,/href="\/engineering-assurance"/);
   }
   const demo=await(await fetch(base+'/services/guided-enquiries')).text();
-  for(const label of ['Airport transfer','Cultural experience','Trade services','Events and venues','Fictional information only','Advanced enquiry functionality','not guaranteed inbox delivery'])assert.ok(demo.includes(label),label);
+  for(const label of ['Airport transfer','Cultural experience','Trades and construction','Hotels and events','Fictional business','Interactive demonstration.','No enquiry or email will be sent','Advanced enquiry functionality','does not guarantee delivery to an inbox','Not every project includes CRM','not a confirmed booking, quotation or payment'])assert.ok(demo.includes(label),label);
   assert.doesNotMatch(demo,/<form(?:\s|>)/);
   const assurance=await(await fetch(base+'/engineering-assurance')).text();
   assert.match(assurance,/does not claim formal ISO certification/);
@@ -179,6 +179,46 @@ test('guided enquiry and assurance pages are discoverable and retain honest scop
   assert.match(study,/not a confirmed booking/);
 });
 
+
+// Text between tags inside <main>, for checking wording only.
+const visibleText=html=>[...html.slice(html.indexOf('<main'),html.indexOf('</main>')).matchAll(/>([^<>]+)</g)].map(m=>m[1].trim()).join(' ');
+test('guided enquiries page sells outcomes, offers five industries and keeps its search setup',async()=>{
+  const html=await(await fetch(base+'/services/guided-enquiries')).text();
+  const text=visibleText(html);
+  assert.match(html,/<h1[^>]*>Better enquiries\. Less back-and-forth\.<\/h1>/);
+  assert.match(html,/<title>Guided Enquiry &amp; Lead Capture Solutions in Fiji/);
+  assert.match(html,/<meta name="description" content="Help customers send clearer service enquiries with custom guided forms, structured business notifications and optional CRM integrations from Tokani Technologies\."/);
+  assert.match(html,/href="#demo"[^>]*>Try an example/);assert.match(html,/id="demo"/);
+  const selector=html.match(/<div[^>]*role="group"[^>]*aria-label="Choose an industry"[\s\S]*?<\/div>/)?.[0]||'';
+  assert.equal((selector.match(/<button/g)||[]).length,5);
+  for(const industry of ['Tours and activities','Travel agencies','Transport services','Trades and construction','Hotels and events'])assert.ok(selector.includes(industry),industry);
+  assert.equal((selector.match(/aria-pressed="true"/g)||[]).length,1);
+  for(const heading of ['From a message to a useful request.','Built around your business.','Make your website work harder.','What could a better enquiry process do for your business?'])assert.ok(text.includes(heading),heading);
+  assert.equal((html.match(/<details/g)||[]).length,10);
+  const structured=[...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).flat();
+  const service=structured.find(x=>x['@type']==='Service');
+  assert.equal(service?.name,'Guided Enquiries');assert.equal(service.url,'https://www.tokani.com.fj/services/guided-enquiries');
+  assert.ok(!('offers' in service)&&!('aggregateRating' in service)&&!('review' in service));
+  assert.ok(structured.some(x=>x['@type']==='BreadcrumbList'));
+});
+test('guided enquiries page makes no measured, certified or unlimited claims',async()=>{
+  const html=await(await fetch(base+'/services/guided-enquiries')).text();
+  const text=visibleText(html);
+  assert.doesNotMatch(text,/\d\s?(?:%|percent|x more|times more)/i);
+  assert.doesNotMatch(text,/unlimited|testimonial|certified|guaranteed (?:leads|results|sales)|increase(?:s|d)? (?:your )?(?:sales|conversions)|typeform|jotform|hubspot/i);
+  assert.match(text,/A website with an agreed guided enquiry and email workflow\. Custom journeys with conditional questions are scoped separately\./);
+  for(const link of html.matchAll(/href="([^"]*\/contact[^"]*)"/g))assert.equal(link[1],'/contact','Contact links carry no parameters');
+});
+test('services pages lead to guided enquiries in the right context',async()=>{
+  const get=async path=>(await fetch(base+path)).text();
+  const services=await get('/services');
+  assert.match(services,/Help customers tell you what they need\./);
+  assert.match(services,/href="\/services\/guided-enquiries"[^>]*>See how it works/);
+  for(const slug of ['website-development','crm-workflows','custom-systems']){
+    const main=(await get('/services/'+slug)).match(/<main[\s\S]*<\/main>/)?.[0]||'';
+    assert.match(main,/href="\/services\/guided-enquiries"/,slug);
+  }
+});
 
 test('homepage highlights each business product directly and retains public tools', async()=>{
   const home=await(await fetch(base+'/')).text();

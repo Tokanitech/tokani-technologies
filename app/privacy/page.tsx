@@ -46,8 +46,11 @@ export default function Privacy() {
             Vercel Web Analytics is enabled to help us understand page visits,
             successful enquiry submissions and clicks on email, phone and
             WhatsApp links. Our custom events contain the contact channel or
-            delivery status, not your name, contact details or message. Query
-            strings are removed from analytics page URLs.
+            delivery status, not your name, contact details or message. On the
+            guided enquiries page we also count how often the demonstration is
+            viewed, started, finished or restarted, which industry is chosen and
+            which contact button is clicked. The answers you choose stay in your
+            browser. Query strings are removed from analytics page URLs.
           </p>
         ) : (
           <p>

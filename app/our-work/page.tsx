@@ -8,18 +8,18 @@ export const revalidate = 86400;
 
 export const metadata = pageMetadata(
   "Our Work — Fiji Websites & Digital Products",
-  "Explore Tokani’s custom business systems, client websites and integrations, and public tools. Start with JAD Travel, DFC and Unravel Viti.",
+  "Explore Tokani’s client websites and integrations, custom business systems and public tools. Start with JAD Travel, DFC and Unravel Viti.",
   "/our-work",
 );
 
 const workGroups = [
-  { id: "custom-business-systems", title: "Custom Business Systems & Applications", description: "Operational software designed around real business workflows.", slugs: ["tala-leka"] },
   {
     id: "client-websites",
     title: "Client websites & integrations",
     description: "Business websites, customer enquiry journeys and custom features. Explore the case studies to see what changed and why.",
     slugs: ["jad", "dfc", "unravel-viti", "macquarie"],
   },
+  { id: "custom-business-systems", title: "Custom Business Systems & Applications", description: "Operational software designed around real business workflows.", slugs: ["tala-leka"] },
   {
     id: "public-tools",
     title: "Public tools",
@@ -43,7 +43,7 @@ export default function Work() {
       <PageIntro
         eyebrow="The work behind the words"
         title="Built with purpose."
-        description="Explore custom business systems, client websites and integrations, public tools and demonstrations. See what each one does and who it helps."
+        description="What each business needed, what we built and who it helps. Client projects come first, then our own public tools and demonstrations."
       >
         <nav className="work-category-links" aria-label="Work categories">
           {workGroups.map((group) => (

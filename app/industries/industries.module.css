@@ -1,0 +1,32 @@
+.section { padding-block: 72px; }
+.section > h2, .intro h2 { font-size: clamp(28px, 3.2vw, 42px); text-wrap: balance; }
+.intro { max-width: 720px; margin-bottom: 36px; }
+.intro p { margin-top: 14px; color: var(--muted); }
+.lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-bottom: 64px; }
+.lead h2 { font-size: clamp(28px, 3.2vw, 42px); }
+.lead p { margin-block: 14px 24px; }
+.workLead { margin-bottom: 36px; }
+.figure { margin: 0; }
+.image { position: relative; aspect-ratio: 1.55; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--mist); }
+/* Enlarged slightly so the scrollbar captured in the screenshots is cropped off. */
+.image img { object-fit: cover; object-position: left top; transform: scale(1.016); transform-origin: left top; }
+.figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.band { background: #ecf5f8; }
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; padding: 0; list-style: none; }
+.work li { padding-block: 22px; border-top: 1px solid #bcd6e0; }
+.work a { font-size: 20px; font-weight: 600; letter-spacing: -.02em; text-decoration: underline; text-underline-offset: 5px; }
+.work p { margin-top: 6px; font-size: 15px; }
+.start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 0; }
+.start dt { font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: var(--black); }
+.start dd { margin: 8px 0 0; }
+.start a { display: inline-block; margin-top: 12px; }
+
+@media (max-width: 960px) {
+  .lead { grid-template-columns: 1fr; gap: 32px; }
+  .start { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 640px) {
+  .section { padding-block: 48px; }
+  .lead:not(.workLead) { margin-bottom: 44px; }
+  .work { grid-template-columns: 1fr; }
+}

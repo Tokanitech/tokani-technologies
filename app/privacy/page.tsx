@@ -23,13 +23,15 @@ export default function Privacy() {
           Our enquiry forms ask for your name, email, preferred contact method
           and details about your enquiry. A phone number is required if you
           prefer a phone or WhatsApp reply. The Logistics Simulator form also
-          requires your company or organisation name. Please leave out sensitive
+          requires your company or organisation name. You can also tell us what
+          type of business you run. Please leave out sensitive
           documents, passwords and information about other people.
         </p>
         <h2>Why we use it</h2>
         <p>
           We use these details to receive and respond to your enquiry, clarify
-          your needs and discuss potential work. Submitting this form does not
+          your needs and discuss potential work. We ask you to agree to this before
+          you send the form. Submitting this form does not
           subscribe you to a marketing list. We do not sell enquiry information.
         </p>
         <h2>How it is delivered</h2>

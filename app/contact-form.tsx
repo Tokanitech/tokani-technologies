@@ -8,7 +8,7 @@ import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { recordEnquiry } from "./components/measurement";
 import { simulatorRequestTypes } from "./lib/simulator-enquiry";
-import { enquiryCategories, getEnquiryOptions } from "./lib/enquiry-options";
+import { businessTypes, enquiryCategories, getEnquiryOptions, softwareEnquiryNote } from "./lib/enquiry-options";
 
 const recipient = "askme@tokani.com.fj";
 
@@ -21,6 +21,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
   const [status, setStatus] = useState<
     "idle" | "sending" | "sent" | "sent_no_confirmation" | "fallback" | "error"
   >("idle");
+  const [problem, setProblem] = useState("");
 
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,6 +35,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
     const phone = String(form.get("phone") || "").trim();
     const selectedCategory = String(form.get("category") || "").trim();
     const service = String(form.get("service") || "").trim();
+    const businessType = String(form.get("businessType") || "").trim();
     const contact = String(form.get("contact") || "").trim();
     const details = String(form.get("details") || "").trim();
     const subject = simulator
@@ -46,6 +48,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
       "",
       `Name: ${name}`,
       `Business: ${business || "Not provided"}`,
+      ...(businessType ? [`Type of business: ${businessType}`] : []),
       `Email: ${email}`,
       `Phone / WhatsApp: ${phone || "Not provided"}`,
       ...(!simulator ? [`Category: ${selectedCategory}`] : []),
@@ -57,6 +60,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
     ].join("\n");
 
     setStatus("sending");
+    setProblem("");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -67,10 +71,12 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
           business,
           email,
           phone,
+          businessType: businessType || undefined,
           category: simulator ? undefined : selectedCategory,
           service,
           contact,
           details,
+          consent: form.get("consent") === "yes",
           website: form.get("website"),
         }),
       });
@@ -96,6 +102,8 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
         window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         return;
       }
+      // Say what to correct when the server can tell us. Other failures keep the general message.
+      if ([400, 429].includes(response.status) && typeof result?.error === "string") setProblem(result.error);
       setStatus("error");
     } catch {
       setStatus("error");
@@ -135,7 +143,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
                 <option value="" disabled>Select an option</option>
                 {options.map(option => <option key={option}>{option}</option>)}
               </select>
-              {category === "Software Services" && <span id="product-enquiry-guidance" className="form-field-note">An enquiry is not a purchase or confirmation of product availability.</span>}
+              {category === "Software Services" && <span id="product-enquiry-guidance" className="form-field-note">{softwareEnquiryNote}</span>}
             </label>
           )}
         </div>
@@ -176,13 +184,22 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
           </span>
         </label>
       </div>
-      <div className={simulator ? "form-row" : "enquiry-choice"}>
+      <div className="form-row">
         {simulator && (
           <label>
             <span className="form-label">What are you enquiring about?</span>
             <select name="service" required defaultValue="">
               <option value="" disabled>Select an enquiry type</option>
               {simulatorRequestTypes.map(type => <option key={type}>{type}</option>)}
+            </select>
+          </label>
+        )}
+        {!simulator && (
+          <label>
+            <span className="form-label">Type of business (optional)</span>
+            <select name="businessType" defaultValue="">
+              <option value="">Prefer not to say</option>
+              {businessTypes.map(type => <option key={type}>{type}</option>)}
             </select>
           </label>
         )}
@@ -205,6 +222,10 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
           required
         />
       </label>
+      <label className="form-consent">
+        <input name="consent" type="checkbox" value="yes" required />
+        <span>I agree that Tokani may use these details to respond to my enquiry.</span>
+      </label>
       <div className="form-submit">
         <button
           className="button button-light"
@@ -217,7 +238,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
         <p>We normally respond within one business day.</p>
       </div>
       <p className="form-privacy">
-        We use these details to respond to your enquiry.{" "}
+        We do not add you to a marketing list.{" "}
         <Link href="/privacy">How we handle your information</Link>.
       </p>
       <div aria-live="polite">
@@ -243,7 +264,7 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
         )}
         {status === "error" && (
           <p className="form-status error" role="alert">
-            We couldn&apos;t send that enquiry. Please email{" "}
+            We couldn&apos;t send that enquiry.{problem && ` ${problem}`} You can also email{" "}
             <a href={`mailto:${recipient}`}>{recipient}</a> or call us on{" "}
             <a href="tel:+6799021622">+679 902 1622</a>.
           </p>

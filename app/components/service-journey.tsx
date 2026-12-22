@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { TokaniIcon, serviceIcons, serviceTones } from "./tokani-icon";
 import { services } from "../lib/content";
 import styles from "./service-journey.module.css";
@@ -50,6 +51,9 @@ export default function ServiceJourney() {
             <small>{current.priceNote}</small>
           </div>
         </div>
+        <ul className={styles.outcomes} role="list" aria-label={`What ${current.stage} is designed to help with`}>
+          {current.outcomes.map((outcome) => <li key={outcome}><TokaniIcon icon={CheckIcon} tone="blue" size={18} />{outcome}</li>)}
+        </ul>
         <div className={styles.flow} aria-label={`${current.stage} business workflow: ${steps.join(" to ")}`}>
           <svg className={styles.connector} viewBox="0 0 1000 48" preserveAspectRatio="none" aria-hidden="true">
             <path d="M 34 24 H 966" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="7 9" />

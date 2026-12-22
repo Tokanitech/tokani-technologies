@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const base=process.env.TEST_BASE_URL||'http://localhost:3000';
-const pages=['/','/services','/services/website-development','/services/guided-enquiries','/engineering-assurance','/services/crm-workflows','/services/custom-systems','/products','/products/logistics-fulfilment','/products/logistics-fulfilment/request-access','/our-work','/case-studies','/about','/contact','/privacy','/case-studies/unravel-viti','/case-studies/dfc','/case-studies/jad','/case-studies/tala-leka','/case-studies/macquarie'];
+const pages=['/','/industries','/industries/tourism-travel','/services','/services/website-development','/services/guided-enquiries','/engineering-assurance','/services/crm-workflows','/services/custom-systems','/products','/products/logistics-fulfilment','/products/logistics-fulfilment/request-access','/our-work','/case-studies','/about','/contact','/privacy','/case-studies/unravel-viti','/case-studies/dfc','/case-studies/jad','/case-studies/tala-leka','/case-studies/macquarie'];
 const results=new Map();
 for(const path of pages){test(`${path}: rendered content, metadata and valid internal links`,async()=>{const r=await fetch(base+path);assert.equal(r.status,200);const html=await r.text();results.set(path,html);assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);const canonical=html.match(/rel="canonical" href="([^"]+)"/);assert.ok(canonical);assert.equal(new URL(canonical[1]).href,new URL(path,"https://www.tokani.com.fj").href);assert.match(html,/<meta name="description" content="[^"]+"/);assert.match(html,/<title>[^<]+<\/title>/);assert.ok(!html.includes('name="robots" content="noindex'));assert.match(html,/application\/ld\+json/);assert.ok(!html.includes('Zoho'));for(const match of html.matchAll(/href="(\/[^"?#]*)(?:[^"#]*)(?:#[^"]*)?"/g)){const href=match[1];if(href.startsWith('/_next')||href.startsWith('/brand')||href.startsWith('/portfolio'))continue;assert.ok(pages.includes(href),`unexpected internal link ${href}`);}assert.ok(!html.includes('/_vercel/insights/script.js'));});}
 test('sitemap lists every intended public page exactly once',async()=>{const r=await fetch(base+'/sitemap.xml');assert.equal(r.status,200);const s=await r.text();const urls=[...s.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,pages.length);assert.equal(new Set(urls).size,pages.length);for(const p of pages)assert.ok(urls.includes('https://www.tokani.com.fj'+(p==='/'?'':p)));});
@@ -14,7 +14,7 @@ test('Vatudei Travel is removed from every page and its old link leads to the ca
   assert.equal(r.status,307);assert.equal(new URL(r.headers.get('location'),base).pathname,'/case-studies');
   assert.equal((await fetch(base+'/portfolio/portfolio-vatudei.jpg')).status,404);
 });
-test('form labels and mobile navigation control are rendered',async()=>{const s=await(await fetch(base+'/contact')).text();for(const field of ['name','business','email','phone','category','contact','details'])assert.ok(s.includes(`name="${field}"`));assert.match(s,/aria-controls="main-navigation"/);assert.match(s,/aria-expanded="false"/);assert.match(s,/href="\/privacy"/);});
+test('form labels and mobile navigation control are rendered',async()=>{const s=await(await fetch(base+'/contact')).text();for(const field of ['name','business','email','phone','category','businessType','contact','details','consent'])assert.ok(s.includes(`name="${field}"`));assert.match(s,/aria-controls="main-navigation"/);assert.match(s,/aria-expanded="false"/);assert.match(s,/href="\/privacy"/);});
 test('local images resolve and security response headers exist',async()=>{const home=await fetch(base+'/');assert.equal(home.headers.get('x-content-type-options'),'nosniff');assert.equal(home.headers.get('x-frame-options'),'DENY');const csp=home.headers.get('content-security-policy')||'';assert.match(csp,/default-src 'self'/);assert.match(csp,/frame-ancestors 'none'/);for(const p of ['/portfolio/portfolio-unravel.jpg','/portfolio/jad-team-current.webp','/portfolio/jad-storefront.jpg','/brand/tokani-logo-transparent.webp'])assert.equal((await fetch(base+p)).status,200);});
 
 test('service pages state the locked first-year value clearly',async()=>{const s=await(await fetch(base+'/services')).text();assert.match(s,/1 professional business email mailbox/);assert.match(s,/2 professional business email mailboxes/);assert.match(s,/SME digitisation package/);assert.ok(!s.includes('Website and CRM package'));});
@@ -30,8 +30,7 @@ test('case-study hub and detail pages expose strong discovery signals',async()=>
     assert.match(hub,new RegExp(`href="/case-studies/${slug}"`));
     const html=await(await fetch(base+`/case-studies/${slug}`)).text();
     assert.match(html,/Case study updated/);
-    const modified = slug === 'jad' || slug === 'macquarie' ? '2026-12-22T12:30:00+12:00' : slug === 'unravel-viti' ? '2026-12-14T11:28:00+12:00' : '2026-09-27T11:00:00+12:00';
-    assert.ok(html.includes(`"dateModified":"${modified}"`));
+    assert.ok(html.includes('"dateModified":"2026-12-23T00:10:00+12:00"'));
     assert.match(html,/"articleSection":"Client case studies"/);
     assert.match(html,/property="og:type" content="article"/);
     assert.match(html,/Related case studies/);
@@ -42,7 +41,7 @@ test('JAD case-study metadata targets Fiji website and revamp intent',async()=>{
   const s=await(await fetch(base+'/case-studies/jad')).text();
   assert.match(s,/<title>JAD Travel Website &amp; SEO Case Study — Fiji \| Tokani Technologies<\/title>/);
   assert.match(s,/JAD Travel website: from original build to second-generation revamp\./);
-  assert.match(s,/>22 December 2026<\/time>/);
+  assert.match(s,/>23 December 2026<\/time>/);
   assert.match(s,/long-established Suva travel agency/);
   assert.match(s,/Fiji corporate travel/);
   assert.match(s,/structured data and route-specific search metadata/);
@@ -242,7 +241,7 @@ test('general enquiry starts with categories and simulator options remain separa
   const html=await(await fetch(base+'/contact')).text();
   const contact=html.match(/<select[^>]*name="category"[^>]*>[\s\S]*?<\/select>/)?.[0];
   assert.ok(contact);
-  for(const label of ['Web Development','Software Services','Custom Systems &amp; Automation','General Enquiry']) assert.ok(contact.includes(label),label);
+  for(const label of ['Website Development','Software Services','Integrations and Automation','Business Technology Consultation','Other Requirements']) assert.ok(contact.includes(label),label);
   assert.doesNotMatch(contact,/Yavu|MaiRun|TravelOps|Simulator access for my team/);
   assert.doesNotMatch(html,/<select[^>]*name="service"/);
   const sim=await(await fetch(base+'/products/logistics-fulfilment/request-access')).text();
@@ -295,12 +294,12 @@ test('homepage shows every service price without interaction and matches the ser
 
 test('homepage follows the agreed journey order with one H1 and stable section anchors', async () => {
   const home = await (await fetch(base + '/')).text();
-  assert.match(home, /<h1>Technology built around your business\.<\/h1>/);
-  const order = ['top', 'services', 'platforms', 'work', 'case-studies', 'approach', 'story', 'contact'].map(id => home.indexOf(`id="${id}"`));
+  assert.match(home, /<h1>Technology that helps your business grow\.<\/h1>/);
+  const order = ['top', 'services', 'industries', 'platforms', 'work', 'case-studies', 'approach', 'story', 'contact'].map(id => home.indexOf(`id="${id}"`));
   assert.ok(order.every(position => position > 0), 'missing section anchor');
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
   const hero = home.match(/<section[^>]*id="top"[\s\S]*?<\/section>/)[0];
-  assert.deepEqual([...hero.matchAll(/<a[^>]*href="([^"]+)"/g)].map(m => m[1]), ['/services', '/products']);
+  assert.deepEqual([...hero.matchAll(/<a[^>]*href="([^"]+)"/g)].map(m => m[1]), ['/contact', '/services']);
 });
 
 test('homepage shows features and benefits without development stages or unverified claims', async () => {
@@ -371,5 +370,57 @@ test('case-study structured data is valid and makes no rating or award claim', a
     assert.ok(article.headline && article.description && article.image && article.dateModified);
     assert.ok(data.some(item => item['@type'] === 'BreadcrumbList'));
     assert.doesNotMatch(JSON.stringify(data), /aggregateRating|"Review"|"award"/);
+  }
+});
+
+test('homepage says who Tokani helps, shows the five steps in order and names no product above the fold', async () => {
+  const home = await (await fetch(base + '/')).text();
+  const hero = home.match(/<section[^>]*id="top"[\s\S]*?<\/section>/)[0];
+  assert.match(hero, /Your friend in technology/);
+  assert.match(hero, /tour operators and shops to transport companies and schools/);
+  assert.doesNotMatch(hero, /Yavu|Tubu|Qaqa|Mai[A-Z]/);
+  const section = home.match(/<section[^>]*id="services"[\s\S]*?<\/section>/)[0];
+  const steps = ['Establish your digital presence', 'Connect with your customers', 'Organise your business', 'Simplify everyday operations', 'Grow with technology that fits your needs'].map(step => section.indexOf(`<h3>${step}</h3>`));
+  assert.ok(steps.every(position => position > 0), 'missing step');
+  assert.deepEqual(steps, [...steps].sort((a, b) => a - b));
+  const industries = home.match(/<section[^>]*id="industries"[\s\S]*?<\/section>/)[0];
+  assert.match(industries, /href="\/industries\/tourism-travel"/);
+  for (const id of ['transport-logistics', 'small-business', 'education', 'enterprise']) assert.ok(industries.includes(`href="/industries#${id}"`), id);
+});
+
+test('industry pages cover the agreed audiences and say how each step would be delivered', async () => {
+  const hub = await (await fetch(base + '/industries')).text();
+  for (const id of ['transport-logistics', 'small-business', 'education', 'enterprise']) assert.ok(hub.includes(`id="${id}"`), id);
+  const html = await (await fetch(base + '/industries/tourism-travel')).text();
+  const text = visibleText(html);
+  for (const audience of ['Tour and activity operators', 'Transfer operators', 'Travel agencies', 'Independent guides', 'Homestays and small accommodation', 'Village and community tourism']) assert.ok(text.includes(audience), audience);
+  assert.equal((html.match(/data-delivery="project"/g) || []).length, 3);
+  assert.equal((html.match(/data-delivery="mai"/g) || []).length, 4);
+  assert.equal((html.match(/data-delivery="partner"/g) || []).length, 1);
+  assert.match(text, /Ask us about availability and fit/);
+  assert.match(text, /Tokani does not hold your customers’ money/);
+  assert.doesNotMatch(text, /guarantee|\d\s?%|top of Google|increase(?:s|d)? (?:your )?(?:bookings|sales)/i);
+  const service = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).flat().find(item => item['@type'] === 'Service');
+  assert.equal(service?.url, 'https://www.tokani.com.fj/industries/tourism-travel');
+  assert.ok(!('offers' in service) && !('aggregateRating' in service));
+});
+
+test('MaiHQ is described as shared and included, and Tokani is never described as handling money', async () => {
+  for (const path of ['/', '/products']) assert.match(await (await fetch(base + path)).text(), /designed to come with any Mai product you use, not as a separate purchase/, path);
+  for (const path of pages) {
+    const text = visibleText(await (await fetch(base + path)).text());
+    assert.doesNotMatch(text, /MaiPay|Tokani (?:is|as) a (?:bank|payment processor|wallet)|we (?:process|hold) (?:your )?(?:payments|funds)/i, path);
+  }
+});
+
+test('every case study answers the same questions and shows only verified results', async () => {
+  for (const slug of ['unravel-viti', 'dfc', 'jad', 'macquarie', 'tala-leka']) {
+    const html = await (await fetch(`${base}/case-studies/${slug}`)).text();
+    const glance = html.match(/<dl class="case-glance">[\s\S]*?<\/dl>/)?.[0];
+    assert.ok(glance, slug);
+    for (const label of ['What the business needed', 'The problem', 'What we delivered', 'The intended benefit', 'Results we can show']) assert.ok(glance.includes(`<dt>${label}</dt>`), `${slug} ${label}`);
+    const verified = ['jad', 'macquarie'].includes(slug);
+    assert.equal(glance.includes('href="#search-visibility"'), verified, slug);
+    assert.ok(glance.includes(verified ? 'We have not measured sales or enquiry numbers' : 'We have not published measured business results'), slug);
   }
 });

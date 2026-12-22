@@ -5,7 +5,7 @@ import { Breadcrumbs, Cta, PageIntro, ProjectImage } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
 export const metadata = pageMetadata(
   "Tokani Products — Practical Tools for Fiji",
-  "Explore MaiRez reservations, MaiRun transport, MaiDelivery fulfilment, MaiFleet fleet operations and MaiFinance invoicing, alongside Tokani’s public tools.",
+  "Explore MaiRez reservations, MaiFinance invoicing, MaiRun transport, MaiDelivery fulfilment and MaiFleet vehicle management, alongside Tokani’s public tools.",
   "/products",
 );
 export default function Products() {
@@ -16,8 +16,8 @@ export default function Products() {
       </div>
       <PageIntro
         eyebrow="Built around local needs"
-        title="Useful tools. Room to grow."
-        description="We design practical software for businesses and communities in Fiji and the Pacific. Explore what each business product is designed to do, alongside our public tools."
+        title="Which part of the day needs fixing?"
+        description="Bookings, billing, transport, deliveries or vehicles. Find the problem you recognise, then see what each product is designed to do about it."
       />
       <section className="section wrap compact-top">
         <BusinessProducts />

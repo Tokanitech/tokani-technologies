@@ -16,9 +16,9 @@ export default function Services() {
         <Breadcrumbs items={[{ label: "Services", href: "/services" }]} />
       </div>
       <PageIntro
-        eyebrow="One journey. One Tokani."
+        eyebrow="Services"
         title="Start where you are."
-        description="Choose a useful starting point. We will help you work out the scope before you commit."
+        description="Three ways to begin: build your foundation, grow with better follow-up, or strengthen how your operation runs. We agree the scope with you before you commit."
       />
       <section className="wrap section compact-top">
         <ServiceJourney />

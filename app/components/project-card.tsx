@@ -2,7 +2,7 @@ import { TokaniIcon } from "./tokani-icon";
 import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr/CheckCircle";
 import Link from "next/link";
 import { ProjectImage } from "./ui";
-import { projects } from "../lib/content";
+import { caseStudies, projects } from "../lib/content";
 import { clientSearchVisibility, searchVisibilitySummary } from "../lib/search-visibility";
 import { SearchVisibilityBadge } from "./search-visibility";
 export default function ProjectCard({
@@ -13,6 +13,7 @@ export default function ProjectCard({
   showHighlights?: boolean;
 }) {
   const result = showHighlights ? clientSearchVisibility(project.slug)[0] : undefined;
+  const need = showHighlights ? caseStudies[project.slug]?.glance.requirement : undefined;
   return (
     <article className={`project-card${result ? " has-search-badge" : ""}`}>
       <Link
@@ -30,7 +31,12 @@ export default function ProjectCard({
         </div>
         <h3>{project.name}</h3>
         {result && <SearchVisibilityBadge record={result} />}
-        <p>{project.description}</p>
+        {need ? (
+          <div className="project-brief">
+            <p><strong>What the business needed</strong>{need}</p>
+            <p><strong>What we built</strong>{project.description}</p>
+          </div>
+        ) : <p>{project.description}</p>}
         {showHighlights && (
           <ul className="project-highlights" role="list">
             {project.highlights.map(({ feature, benefit }) => (

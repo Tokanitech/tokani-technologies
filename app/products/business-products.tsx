@@ -2,7 +2,8 @@ import { TokaniIcon, productIcons } from "../components/tokani-icon";
 import { SquaresFourIcon } from "@phosphor-icons/react/dist/ssr/SquaresFour";
 import { LockKeyIcon } from "@phosphor-icons/react/dist/ssr/LockKey";
 import { FlowArrowIcon } from "@phosphor-icons/react/dist/ssr/FlowArrow";
-import { DeviceMobileIcon } from "@phosphor-icons/react/dist/ssr/DeviceMobile";
+import { ChartBarIcon } from "@phosphor-icons/react/dist/ssr/ChartBar";
+import { UsersIcon } from "@phosphor-icons/react/dist/ssr/Users";
 import Link from "next/link";
 import styles from "./business-products.module.css";
 
@@ -63,16 +64,16 @@ const productDetails = {
   },
   maifinance: {
     audience: "Tourism operators, travel agents and other service businesses",
-    purpose: "Make everyday customer billing and payment records simpler.",
+    purpose: "Quote, invoice and record payments in one clear process.",
     features: [
-      "Customer invoices and branded receipts",
+      "Quotations, customer invoices and branded receipts",
       "Deposits, partial payments, balances and payment references",
       "Credit notes and invoice adjustments with a clear history",
       "Booking and service references for easier reconciliation",
       "Outstanding balances, statements and reporting exports",
     ],
     benefit: "Make amounts due and payments easier to follow without adopting a full accounting system.",
-    note: "MaiFinance is not a full accounting or tax system.",
+    note: "MaiFinance keeps billing records. It is not a full accounting or tax system, and it does not hold or move money.",
   },
 } as const;
 
@@ -84,26 +85,27 @@ export default function BusinessProducts() {
       <div className={styles.intro}>
         <div>
           <h2 id="business-products-heading">Software for the way your business operates.</h2>
-          <p>A family of independent products designed for reservations, transport, delivery, fleet operations and everyday billing.</p>
+          <p>Start with the problem you want to fix. Each Mai product is designed around one part of the working day: bookings, billing, transport, deliveries or vehicles.</p>
         </div>
         <div className={styles.availability}>
           <strong>Start with the product you need.</strong>
-          <p>Each is designed for its own core workflow. The family is designed to connect, so you can add another product when your operation needs it.</p>
+          <p>Each is designed to be licensed on its own. Add another when your operation needs it.</p>
         </div>
       </div>
       <nav className={styles.jump} aria-label="Explore business products">
         {products.map(product => <a key={product.id} href={`#${product.id}`}><TokaniIcon icon={productIcons[product.id]} size={20} />{product.name}</a>)}
       </nav>
       <div className={styles.grid}>
-        {products.map(product => (
-          <article key={product.id} id={product.id} className={`${styles.card} ${product.id === "maifinance" ? styles.concept : ""}`} aria-labelledby={`${product.id}-heading`}>
+        {products.map((product, index) => (
+          <article key={product.id} id={product.id} className={`${styles.card} ${index === products.length - 1 ? styles.wide : ""}`} aria-labelledby={`${product.id}-heading`}>
             {product.id === "maidelivery" && <span id="logistics-fulfilment" className={styles.legacyAnchor} aria-hidden="true" />}
             {product.id === "mairun" && <span id="travelops" className={styles.legacyAnchor} aria-hidden="true" />}
             <header className={styles.cardHeader}>
-              <TokaniIcon icon={productIcons[product.id]} variant="large" tone={product.id === "maifinance" ? "brown" : "blue"} />
+              <TokaniIcon icon={productIcons[product.id]} variant="large" tone="blue" />
               <p className={styles.category}>{product.category}</p>
               <h3 id={`${product.id}-heading`}>{product.name}</h3>
             </header>
+            <p className={styles.problem}>{product.problem}</p>
             <p className={styles.purpose}>{product.purpose}</p>
             <p className={styles.audience}><strong>For:</strong> {product.audience}</p>
             <div className={styles.features}>
@@ -127,13 +129,14 @@ export default function BusinessProducts() {
       <div className={styles.shared}>
         <div>
           <TokaniIcon icon={SquaresFourIcon} variant="large" tone="light" />
-          <h3>Independent products. Connected when it makes sense.</h3>
-          <p>The shared platform is designed to let you choose the products relevant to your business, without buying others for your core workflows.</p>
+          <h3>MaiHQ brings your Mai products together.</h3>
+          <p>MaiHQ is the shared home designed for the Mai family. It is designed to come with any Mai product you use, not as a separate purchase, and you do not need every product to use it.</p>
         </div>
         <dl>
           <div><dt><TokaniIcon icon={LockKeyIcon} />Single sign-in</dt><dd>Designed to give each person one sign-in for the products you use, with role-based permissions.</dd></div>
-          <div><dt><TokaniIcon icon={FlowArrowIcon} />Connected workflows</dt><dd>Designed to link bookings with dispatch, fleet visibility and billing when you use the relevant products.</dd></div>
-          <div><dt><TokaniIcon icon={DeviceMobileIcon} />Practical by design</dt><dd>Mobile-friendly workflows and scoped access, designed for Fiji and Pacific operating conditions.</dd></div>
+          <div><dt><TokaniIcon icon={FlowArrowIcon} />Connected work</dt><dd>Designed to link bookings with dispatch, fleet visibility and billing when you use the relevant products.</dd></div>
+          <div><dt><TokaniIcon icon={ChartBarIcon} />Dashboards and reports</dt><dd>Designed to show what is happening across your products and what needs attention.</dd></div>
+          <div><dt><TokaniIcon icon={UsersIcon} />Accounts and subscriptions</dt><dd>Designed to manage your people, product access and subscriptions in one place.</dd></div>
         </dl>
         <p className={styles.sharedNote}>Tell us how you work and we will confirm availability, integrations and fit for your operation.</p>
         <Link className="button" href="/contact">Discuss your operational needs ↗</Link>

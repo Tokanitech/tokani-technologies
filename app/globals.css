@@ -1730,5 +1730,19 @@ a:hover {
 .project-highlights li { position: relative; padding-left: 24px; }
 .project-highlights li > .tokani-icon { position: absolute; left: 0; top: .28em; }
 
+/* A 24px box inside a taller label, so the whole line is an easy target. */
+.contact-form .form-consent { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 14px; font-weight: 500; line-height: 1.5; cursor: pointer; }
+.contact-form .form-consent input { flex: 0 0 24px; width: 24px; height: 24px; min-height: 0; padding: 0; accent-color: var(--blue); }
+
+/* Case study summary: what was needed, what we did and what can be shown. */
+.case-glance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 28px 0 0; }
+.case-glance > div { padding-block: 16px; border-top: 1px solid #cfd3d1; }
+.case-glance > div:last-child { grid-column: 1 / -1; }
+.case-glance dt { font-size: 14px; font-weight: 700; color: var(--black); }
+.case-glance dd { margin: 4px 0 0; line-height: 1.6; }
+.case-glance dd a { display: block; margin-top: 4px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 640px) { .case-glance { grid-template-columns: 1fr; } }
+.project-brief p strong { display: block; color: var(--black); font-size: 14px; }
+
 /* The narrowest phones: keep the header contact link on one line. */
 @media (max-width: 340px) { .mobile-contact { white-space: nowrap; } .mobile-contact > .tokani-icon { display: none; } }

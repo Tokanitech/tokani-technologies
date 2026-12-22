@@ -9,13 +9,6 @@ import styles from "../home.module.css";
 // appears only when it is verified and approved in app/lib/search-visibility.ts.
 const featured = [
   {
-    slug: "tala-leka",
-    alt: "Tala Leka operations dashboard showing simulation data",
-    problem: "Unravel Viti needed a structured way to manage delivery orders, coordinate drivers and document handovers.",
-    developed: "Connected dispatch, merchant and driver applications with digital proof of delivery and reporting.",
-    benefit: "Designed to keep each delivery traceable from order to handover.",
-  },
-  {
     slug: "jad",
     alt: "JAD Travel website homepage",
     problem: "A long-established Suva agency needed its website to reflect its corporate, group, medical and visa services.",
@@ -29,6 +22,13 @@ const featured = [
     problem: "A tourism and transport business needed to give customers a clear place to start.",
     developed: "A tourism website with a guided enquiry journey and branded customer acknowledgements.",
     benefit: "Designed to give reservations staff clearer, more complete requests.",
+  },
+  {
+    slug: "tala-leka",
+    alt: "Tala Leka operations dashboard showing simulation data",
+    problem: "Unravel Viti needed a structured way to manage delivery orders, coordinate drivers and document handovers.",
+    developed: "Connected dispatch, merchant and driver applications with digital proof of delivery and reporting.",
+    benefit: "Designed to keep each delivery traceable from order to handover.",
   },
 ];
 

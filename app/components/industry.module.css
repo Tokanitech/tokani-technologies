@@ -1,0 +1,39 @@
+.audiences { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
+.audiences li { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 0; padding-block: 24px 32px; border-top: 1px solid var(--line); }
+.audiences h3 { font-size: 20px; }
+.audiences p { margin-top: 8px; font-size: 15px; line-height: 1.6; }
+.audiences p + p { margin-top: 16px; }
+.audiences strong { display: block; margin-bottom: 2px; color: var(--black); font-size: 13px; }
+
+.journey { max-width: 960px; margin: 0; padding: 0; list-style: none; }
+.journey li { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) 250px; gap: 0 24px; padding-bottom: 28px; }
+.journey li:not(:last-child)::before { content: ""; position: absolute; top: 4px; bottom: -4px; left: 15px; width: 2px; background: #b9d6e3; }
+.number { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--blue); border-radius: 50%; background: #fff; color: #126fa9; font-size: 14px; font-weight: 700; line-height: 1; }
+.journey h3 { padding-top: 3px; font-size: 20px; }
+.journey div p { margin-top: 4px; max-width: 60ch; }
+.journey .delivery { margin-top: 6px; padding-left: 14px; border-left: 3px solid #8b5e34; font-size: 13px; line-height: 1.5; color: var(--text); align-self: start; }
+.journey .delivery[data-delivery="mai"] { border-color: var(--blue); }
+.journey .delivery[data-delivery="partner"] { border-color: var(--black); }
+
+.pathway { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px 64px; padding-block: 44px; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
+.pathway h2 { font-size: clamp(26px, 2.8vw, 36px); text-wrap: balance; }
+.pathway h3 { font-size: 16px; }
+.pathway ul { margin: 8px 0 24px; padding-left: 20px; }
+.pathway li + li { margin-top: 4px; }
+.pathway li::marker { color: var(--blue); }
+.muted { margin-top: 12px; color: var(--muted); }
+.pathway h3 + p { margin-top: 6px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; }
+.proof { margin-top: 22px; padding-left: 16px; border-left: 3px solid #8b5e34; font-size: 15px; }
+.proof a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 960px) {
+  .audiences { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey li { grid-template-columns: 32px minmax(0, 1fr); gap: 0 18px; }
+  .journey .delivery { grid-column: 2; margin-top: 10px; }
+  .pathway { grid-template-columns: 1fr; padding-block: 36px; }
+}
+@media (max-width: 640px) {
+  .audiences { grid-template-columns: 1fr; }
+  .audiences li { display: block; padding-block: 20px 22px; }
+}

@@ -1,0 +1,3 @@
+/* The words carry the meaning. The marker is the same for every product. */
+.label { position: relative; display: inline-block; color: var(--availability, #174b68); padding-left: 16px; font-size: 13px; font-weight: 600; line-height: 1.45; }
+.label::before { content: ""; position: absolute; top: .45em; left: 1px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }

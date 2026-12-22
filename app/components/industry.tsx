@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { deliveryLabels, type Audience, type JourneyStep, type Pathway } from "../lib/industries";
+import { getMaiProduct } from "../lib/product-catalogue";
+import AvailabilityLabel from "./availability-label";
 import styles from "./industry.module.css";
 
 // Reusable parts for industry pages. Content comes from app/lib/industries.ts.
@@ -30,7 +32,10 @@ export function CustomerJourney({ steps }: { steps: readonly JourneyStep[] }) {
             <h3>{step.title}</h3>
             <p>{step.copy}</p>
           </div>
-          <p className={styles.delivery} data-delivery={step.delivery}>{deliveryLabels[step.delivery]}</p>
+          <p className={styles.delivery} data-delivery={step.delivery}>
+            {step.product && <span className={styles.product}><strong>{getMaiProduct(step.product).name}</strong> <AvailabilityLabel product={step.product} /></span>}
+            {deliveryLabels[step.delivery]}
+          </p>
         </li>
       ))}
     </ol>
@@ -50,9 +55,14 @@ export function IndustryPathway({ pathway }: { pathway: Pathway }) {
         <ul>{pathway.problems.map((problem) => <li key={problem}>{problem}</li>)}</ul>
         <h3>How we can help</h3>
         <p>{pathway.help}</p>
-        <p className={styles.links}>
-          {pathway.links.map((link) => <Link className="text-link" key={link.href} href={link.href}>{link.label} →</Link>)}
-        </p>
+        <div className={styles.links}>
+          {pathway.links.map((link) => (
+            <p key={link.href}>
+              <Link className="text-link" href={link.href}>{link.label} →</Link>
+              {link.product && <AvailabilityLabel product={link.product} />}
+            </p>
+          ))}
+        </div>
         {pathway.proof && (
           <p className={styles.proof}>{pathway.proof.text} <Link href={pathway.proof.href}>{pathway.proof.label}</Link></p>
         )}

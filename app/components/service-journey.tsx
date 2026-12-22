@@ -42,7 +42,7 @@ export default function ServiceJourney() {
         <div className={styles.heading}>
           <div>
             <p className={styles.kicker}>How your business moves forward</p>
-            <h3>{current.short}</h3>
+            <h2>{current.short}</h2>
             <p>{current.description}</p>
           </div>
           <div className={styles.price}>

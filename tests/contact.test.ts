@@ -325,6 +325,24 @@ test("enquiries without a clear agreement are refused before email delivery, on 
     }
 });
 
+test("a form opened before an update is refused with a code the page can explain", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  globalThis.fetch = async () => assert.fail("An outdated form must never send email");
+  for (const body of [
+    { ...payload, consent: undefined },
+    { ...payload, category: "Web Development", service: "Yavu — Website foundation" },
+    { ...payload, category: "Software Services", service: "TravelOps" },
+    { ...simulatorPayload, service: "Old request type" },
+  ]) {
+    const response = await POST(req(body));
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).code, "form_outdated");
+  }
+  // A visitor who has not agreed, or left a field empty, is on the current form.
+  for (const body of [{ ...payload, consent: false }, { ...payload, service: "" }, { ...payload, name: "" }])
+    assert.equal((await (await POST(req(body))).json()).code, undefined);
+});
+
 test("type of business is optional, checked on the server and included for the team", async () => {
   process.env.RESEND_API_KEY = "test-key";
   const sent: Record<string, unknown>[] = [];

@@ -7,7 +7,8 @@ import { UsersIcon } from "@phosphor-icons/react/dist/ssr/Users";
 import Link from "next/link";
 import styles from "./business-products.module.css";
 
-import { businessProducts } from "../lib/product-catalogue";
+import AvailabilityLabel from "../components/availability-label";
+import { businessProducts, getMaiProduct } from "../lib/product-catalogue";
 
 const productDetails = {
   mairez: {
@@ -77,7 +78,7 @@ const productDetails = {
   },
 } as const;
 
-const products = businessProducts.map(product => ({ ...product, ...productDetails[product.id] }));
+const products = businessProducts.map(product => ({ ...product, ...productDetails[product.id], availability: getMaiProduct(product.id) }));
 
 export default function BusinessProducts() {
   return (
@@ -89,7 +90,7 @@ export default function BusinessProducts() {
         </div>
         <div className={styles.availability}>
           <strong>Start with the product you need.</strong>
-          <p>Each is designed to be licensed on its own. Add another when your operation needs it.</p>
+          <p>Each is designed to be licensed on its own. Add another when your operation needs it. The label under each name shows how far along it is.</p>
         </div>
       </div>
       <nav className={styles.jump} aria-label="Explore business products">
@@ -104,16 +105,17 @@ export default function BusinessProducts() {
               <TokaniIcon icon={productIcons[product.id]} variant="large" tone="blue" />
               <p className={styles.category}>{product.category}</p>
               <h3 id={`${product.id}-heading`}>{product.name}</h3>
+              <p className={styles.readiness}><AvailabilityLabel product={product.id} /><span>{product.availability.meaning}</span></p>
             </header>
             <p className={styles.problem}>{product.problem}</p>
             <p className={styles.purpose}>{product.purpose}</p>
             <p className={styles.audience}><strong>For:</strong> {product.audience}</p>
             <div className={styles.features}>
-              <h4>Key features</h4>
+              <h4>{product.availability.featuresHeading}</h4>
               <ul>{product.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
             </div>
             <div className={styles.benefit}>
-              <h4>Business benefit</h4>
+              <h4>{product.availability.benefitHeading}</h4>
               <p>{product.benefit}</p>
             </div>
             <p className={styles.note}>{product.note}</p>
@@ -129,14 +131,15 @@ export default function BusinessProducts() {
       <div className={styles.shared}>
         <div>
           <TokaniIcon icon={SquaresFourIcon} variant="large" tone="light" />
-          <h3>MaiHQ brings your Mai products together.</h3>
-          <p>MaiHQ is the shared home designed for the Mai family. It is designed to come with any Mai product you use, not as a separate purchase, and you do not need every product to use it.</p>
+          <h3>MaiHQ is designed to bring your Mai products together.</h3>
+          <p className={styles.readiness}><AvailabilityLabel product="maihq" /><span>{getMaiProduct("maihq").meaning}</span></p>
+          <p>MaiHQ is the shared home designed for the Mai family. It is designed to come with any Mai product you use, not as a separate purchase, and each product is designed to work without the others.</p>
         </div>
         <dl>
           <div><dt><TokaniIcon icon={LockKeyIcon} />Single sign-in</dt><dd>Designed to give each person one sign-in for the products you use, with role-based permissions.</dd></div>
           <div><dt><TokaniIcon icon={FlowArrowIcon} />Connected work</dt><dd>Designed to link bookings with dispatch, fleet visibility and billing when you use the relevant products.</dd></div>
-          <div><dt><TokaniIcon icon={ChartBarIcon} />Dashboards and reports</dt><dd>Designed to show what is happening across your products and what needs attention.</dd></div>
-          <div><dt><TokaniIcon icon={UsersIcon} />Accounts and subscriptions</dt><dd>Designed to manage your people, product access and subscriptions in one place.</dd></div>
+          <div><dt><TokaniIcon icon={ChartBarIcon} />Dashboards and reports</dt><dd>Designed to show what is happening across the products you use, and what needs attention, in one set of reports.</dd></div>
+          <div><dt><TokaniIcon icon={UsersIcon} />Accounts and subscriptions</dt><dd>Designed to manage your people, what each person can use, and the subscription for each product in one place.</dd></div>
         </dl>
         <p className={styles.sharedNote}>Tell us how you work and we will confirm availability, integrations and fit for your operation.</p>
         <Link className="button" href="/contact">Discuss your operational needs ↗</Link>

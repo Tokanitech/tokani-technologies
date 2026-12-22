@@ -315,7 +315,7 @@ export default async function CaseStudy({
         <section className="wrap section tala-case" aria-labelledby="tala-challenge">
           <p className="eyebrow">The business opportunity</p>
           <h2 id="tala-challenge">Beyond traditional delivery operations.</h2>
-          <p>Unravel Viti operates the logistics service; Tokani developed the technology behind it. The system is designed to support merchants whether they receive orders online, by telephone, through social media or in-store. NewWorld is the initial use case, not the limit of the model.</p>
+          <p>Unravel Viti operates the logistics service; Tokani developed the technology behind it. The system is designed to support merchants whether they receive orders online, by telephone, through social media or in-store. It began with an initial retail merchant operation, which is not the limit of the model.</p>
           <div className="tala-project-facts">
             <div><strong>Client</strong><span>Unravel Viti</span></div>
             <div><strong>Industry</strong><span>Logistics &amp; fulfilment</span></div>

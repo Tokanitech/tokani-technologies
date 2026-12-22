@@ -62,3 +62,5 @@
   .intro > p,.intro > h1,.intro > nav { grid-column: 1; }
   .intro > :global(.connected-story) { grid-column: 2; grid-row: 1 / span 4; margin: 0; padding: 0; }
 }
+
+.readiness { margin-top: 14px; }

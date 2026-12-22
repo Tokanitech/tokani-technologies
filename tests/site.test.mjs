@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {businessProducts,getMaiProduct} from '../app/lib/product-catalogue.ts';
 const base=process.env.TEST_BASE_URL||'http://localhost:3000';
 const pages=['/','/industries','/industries/tourism-travel','/services','/services/website-development','/services/guided-enquiries','/engineering-assurance','/services/crm-workflows','/services/custom-systems','/products','/products/logistics-fulfilment','/products/logistics-fulfilment/request-access','/our-work','/case-studies','/about','/contact','/privacy','/case-studies/unravel-viti','/case-studies/dfc','/case-studies/jad','/case-studies/tala-leka','/case-studies/macquarie'];
 const results=new Map();
@@ -85,14 +88,14 @@ test('Independent product portfolio identifies intended audiences, features, ben
   for(const [id,name] of [['mairez','MaiRez'],['mairun','MaiRun'],['maidelivery','MaiDelivery'],['maifleet','MaiFleet'],['maifinance','MaiFinance']]){
     const card=products.match(new RegExp('<article[^>]*id="'+id+'"[\\s\\S]*?<\\/article>'));
     assert.ok(card,id);
-    for(const value of [name,'<strong>For:</strong>','Key features','Business benefit'])assert.ok(card[0].includes(value),id+' missing '+value);
+    for(const value of [name,'<strong>For:</strong>',`<h4>${getMaiProduct(id).featuresHeading}</h4>`,`<h4>${getMaiProduct(id).benefitHeading}</h4>`])assert.ok(card[0].includes(value),id+' missing '+value);
   }
   for(const channel of ['online stores','phone calls','email','social media','messaging apps','in-store sales'])assert.ok(products.includes(channel),channel);
   assert.match(products,/An e-commerce website is not required/);
   assert.match(products,/Direct integration with third-party sales channels is not implied/);
   assert.match(products,/Single sign-in/);
   assert.match(products,/we will confirm availability, integrations and fit/);
-  assert.doesNotMatch(products,/Tala Leka Logistics|NewWorld|Unravel Viti/);
+  assert.doesNotMatch(products,/Tala Leka Logistics|Unravel Viti/);
   const home=await(await fetch(base+'/')).text();
   assert.match(home,/href="\/products#business-products"/);
   assert.match(home,/Explore business products/);
@@ -302,12 +305,14 @@ test('homepage follows the agreed journey order with one H1 and stable section a
   assert.deepEqual([...hero.matchAll(/<a[^>]*href="([^"]+)"/g)].map(m => m[1]), ['/contact', '/services']);
 });
 
-test('homepage shows features and benefits without development stages or unverified claims', async () => {
+test('homepage shows features, benefits and an availability label for each product, without unverified claims', async () => {
   const home = await (await fetch(base + '/')).text();
   const main = home.match(/<main[\s\S]*?<\/main>/)[0];
   assert.match(main, /<h3>MaiHQ<\/h3>/);
   assert.match(main, /command centre designed for the Mai family/);
-  assert.doesNotMatch(main, /product concept|exploratory|demonstration stage|release gated|planned|controlled rollout|in development|coming soon/i);
+  const text = visibleText(main);
+  for (const product of businessProducts) for (const value of [product.homeFeatures, product.homeBenefit]) assert.ok(text.includes(value), product.id);
+  assert.doesNotMatch(main, /product concept|exploratory|release gated|controlled rollout|coming soon/i);
   assert.doesNotMatch(main, /available now|now live|start your trial/i);
   assert.doesNotMatch(home, /href="[^"]*maihq/i);
   assert.doesNotMatch(home, /ISO[ -]?\d|ISO certif|guaranteed security|100% secure/i);
@@ -315,14 +320,61 @@ test('homepage shows features and benefits without development stages or unverif
   for (const label of ['The problem', 'What we developed', 'The benefit']) assert.equal(work.split(`<dt>${label}</dt>`).length - 1, 3, label);
 });
 
-test('no public page describes a product or project by its development stage', async () => {
-  const stages = /product concept|exploratory concept|demonstration stage|release[ -]gate|controlled rollout|(?:is|work) in development|>in development|product direction|planned (?:scope|capabilit|shared|access)|coming soon|project status/i;
-  // Removing a stage must not turn into a claim that the product is already operating.
+// The wording is written out here on purpose, so changing a product's readiness needs a deliberate test change.
+const publicReadiness = {
+  mairez: 'Planned',
+  maifinance: 'Being explored',
+  mairun: 'Demonstration stage',
+  maidelivery: 'Existing solution — enquire about availability',
+  maifleet: 'Planned',
+  maihq: 'In development',
+};
+const readinessPages = {
+  '/': ['mairez', 'maifinance', 'mairun', 'maidelivery', 'maifleet', 'maihq'],
+  '/products': ['mairez', 'maifinance', 'mairun', 'maidelivery', 'maifleet', 'maihq'],
+  '/industries': ['mairun', 'maidelivery', 'maifleet'],
+  '/industries/tourism-travel': ['mairez', 'maifinance', 'maihq'],
+  '/products/logistics-fulfilment': ['maidelivery'],
+  '/products/logistics-fulfilment/request-access': ['maidelivery'],
+};
+
+test('every page that presents a Mai product shows the same accurate availability label', async () => {
+  for (const [id, label] of Object.entries(publicReadiness)) assert.equal(getMaiProduct(id).label, label, id);
+  for (const path of pages) {
+    const html = (await (await fetch(base + path)).text()).replace(/<!-- -->/g, '');
+    const shown = [...html.matchAll(/<span[^>]*data-availability="([a-z]+)"[^>]*><span class="sr-only">Availability: <\/span>([^<]+)<\/span>/g)];
+    assert.deepEqual([...new Set(shown.map(match => match[1]))].sort(), [...(readinessPages[path] ?? [])].sort(), path);
+    for (const [, id, label] of shown) assert.equal(label, publicReadiness[id], `${path} ${id}`);
+  }
+});
+
+test('no page shows internal readiness wording or claims that a Mai product is already operating', async () => {
+  const internal = /product concept|exploratory concept|release[ -]gate|controlled rollout|product direction|coming soon|project status/i;
   const launchClaims = /available now|now live|now available|fully operational|start your trial/i;
   for (const path of pages) {
     const html = (await (await fetch(base + path)).text()).replace(/<!-- -->/g, '');
-    for (const pattern of [stages, launchClaims]) assert.equal(html.match(pattern)?.[0], undefined, path);
+    for (const pattern of [internal, launchClaims]) assert.equal(html.match(pattern)?.[0], undefined, path);
+    // Stage wording belongs to the Mai labels. Client work and services never carry it.
+    if (!readinessPages[path]) assert.equal(visibleText(html).match(/demonstration stage|in development|planned capabilit|being explored/i)?.[0], undefined, path);
   }
+});
+
+test('customers without recorded permission are not named on any page', async () => {
+  // Hashes keep the names out of this public repository. Hash the name in lower case with no spaces.
+  const unapproved = new Set(['ae7477bb2f84129163faf5d5a679099c6f2dab57d8e720aac59f04effc3aecd2']);
+  const digest = value => createHash('sha256').update(value).digest('hex');
+  for (const path of [...pages, '/sitemap.xml']) {
+    const words = (await (await fetch(base + path)).text()).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    words.forEach((word, index) => {
+      for (const value of [word, word + (words[index + 1] ?? '')]) assert.ok(!unapproved.has(digest(value)), `${path}: unapproved customer reference`);
+    });
+  }
+  // The sample screenshots must be the local copies with neutral names.
+  const html = await (await fetch(base + '/case-studies/tala-leka')).text();
+  assert.match(html, /initial retail merchant operation/);
+  assert.doesNotMatch(html, /cloudinary[^"]*simulation-/);
+  assert.doesNotMatch(await readFile(new URL('../next.config.ts', import.meta.url), 'utf8'), /simulation-/);
+  for (const name of ['operations', 'intake', 'driver', 'merchant']) assert.equal((await fetch(`${base}/portfolio/tala-leka/simulation-${name}.webp`)).status, 200, name);
 });
 
 test('verified search results appear with their date and lead to the right case study', async () => {
@@ -407,8 +459,12 @@ test('industry pages cover the agreed audiences and say how each step would be d
 
 test('MaiHQ is described as shared and included, and Tokani is never described as handling money', async () => {
   for (const path of ['/', '/products']) assert.match(await (await fetch(base + path)).text(), /designed to come with any Mai product you use, not as a separate purchase/, path);
+  const products = visibleText(await (await fetch(base + '/products')).text());
+  assert.match(products, /each product is designed to work without the others/);
+  for (const part of ['Single sign-in', 'Dashboards and reports', 'Accounts and subscriptions']) assert.ok(products.includes(part), part);
   for (const path of pages) {
     const text = visibleText(await (await fetch(base + path)).text());
+    assert.doesNotMatch(text, /Tokani ONE|Operations Command Cent/i, path);
     assert.doesNotMatch(text, /MaiPay|Tokani (?:is|as) a (?:bank|payment processor|wallet)|we (?:process|hold) (?:your )?(?:payments|funds)/i, path);
   }
 });

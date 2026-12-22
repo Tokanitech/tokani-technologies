@@ -313,6 +313,21 @@ export async function POST(request: Request) {
   const service = clean(payload.service, 120);
   const contact = clean(payload.contact, 80);
   const details = clean(payload.details, 4000);
+  // An open tab can send the form as it was before an update: an option we no longer
+  // list, or (below) no consent field at all. It is still refused. The code lets the page
+  // explain how to continue without losing what the visitor wrote.
+  if (
+    simulator
+      ? service && !simulatorServices.has(service)
+      : category && service && !isGeneralEnquiryChoice(category, service)
+  )
+    return Response.json(
+      {
+        error: "This form has changed since you opened it. Please open the updated form and send your enquiry from there.",
+        code: "form_outdated",
+      },
+      { status: 400 },
+    );
   if (
     !name ||
     (simulator && !business) ||
@@ -334,7 +349,10 @@ export async function POST(request: Request) {
   }
   if (payload.consent !== true)
     return Response.json(
-      { error: "Please confirm that we may use your details to respond." },
+      {
+        error: "Please confirm that we may use your details to respond.",
+        ...("consent" in payload ? {} : { code: "form_outdated" }),
+      },
       { status: 400 },
     );
   if (linkPattern.test(name) || linkPattern.test(business))

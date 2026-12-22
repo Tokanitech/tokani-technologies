@@ -886,6 +886,39 @@ a:hover {
 .form-status a {
   text-decoration: underline;
 }
+.form-status p,
+.form-status ol {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+.form-status ol {
+  padding-left: 20px;
+}
+.form-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.form-status-actions a,
+.form-status-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+}
+.form-status-actions button {
+  padding: 0 16px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+}
+.form-status label {
+  margin-top: 12px;
+}
 .contact-form button:disabled {
   opacity: 0.65;
   cursor: wait;
@@ -1746,3 +1779,10 @@ a:hover {
 
 /* The narrowest phones: keep the header contact link on one line. */
 @media (max-width: 340px) { .mobile-contact { white-space: nowrap; } .mobile-contact > .tokani-icon { display: none; } }
+
+/* Touch targets: header and footer links reach at least 24px, with padding around them. */
+.main-nav > a:not(.button),
+.footer-grid nav a,
+.footer-grid > div:last-child a,
+.footer-bottom a { min-height: 24px; padding-block: 2px; }
+@media (max-width: 960px) { .mobile-contact { padding-block: 12px; } }

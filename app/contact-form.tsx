@@ -7,21 +7,30 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { recordEnquiry } from "./components/measurement";
-import { simulatorRequestTypes } from "./lib/simulator-enquiry";
+import { simulatorEnquiryPath, simulatorRequestTypes } from "./lib/simulator-enquiry";
+import { businessProducts, getMaiProduct } from "./lib/product-catalogue";
 import { businessTypes, enquiryCategories, getEnquiryOptions, softwareEnquiryNote } from "./lib/enquiry-options";
 
 const recipient = "askme@tokani.com.fj";
 
 export default function ContactForm({ simulator = false }: { simulator?: boolean }) {
   const submitting = useRef(false);
+  const writtenField = useRef<HTMLTextAreaElement>(null);
   const [preferredContact, setPreferredContact] = useState("Email");
   const [category, setCategory] = useState("");
   const [serviceChoice, setServiceChoice] = useState("");
   const options = getEnquiryOptions(category);
+  const chosenProduct = category === "Software Services"
+    ? businessProducts.find(product => product.enquiryLabel === serviceChoice)
+    : undefined;
+  const chosen = chosenProduct && getMaiProduct(chosenProduct.id);
   const [status, setStatus] = useState<
-    "idle" | "sending" | "sent" | "sent_no_confirmation" | "fallback" | "error"
+    "idle" | "sending" | "sent" | "sent_no_confirmation" | "fallback" | "outdated" | "error"
   >("idle");
   const [problem, setProblem] = useState("");
+  // What the visitor wrote, held in this page only so that they can copy it.
+  const [written, setWritten] = useState("");
+  const [copied, setCopied] = useState(false);
 
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,6 +70,8 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
 
     setStatus("sending");
     setProblem("");
+    setWritten("");
+    setCopied(false);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -100,6 +111,11 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
       if (response.status === 503 && result?.fallback === true) {
         setStatus("fallback");
         window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      if (response.status === 400 && result?.code === "form_outdated") {
+        setWritten(body);
+        setStatus("outdated");
         return;
       }
       // Say what to correct when the server can tell us. Other failures keep the general message.
@@ -143,7 +159,12 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
                 <option value="" disabled>Select an option</option>
                 {options.map(option => <option key={option}>{option}</option>)}
               </select>
-              {category === "Software Services" && <span id="product-enquiry-guidance" className="form-field-note">{softwareEnquiryNote}</span>}
+              {category === "Software Services" && (
+                <span id="product-enquiry-guidance" className="form-field-note" aria-live="polite">
+                  {chosen && <><strong>{chosen.name}: {chosen.label}.</strong> {chosen.meaning} </>}
+                  {softwareEnquiryNote}
+                </span>
+              )}
             </label>
           )}
         </div>
@@ -262,9 +283,37 @@ export default function ContactForm({ simulator = false }: { simulator?: boolean
             send.
           </p>
         )}
+        {status === "outdated" && (
+          <div className="form-status error" role="alert">
+            <strong>We have updated this form since you opened it.</strong>
+            <p>Your enquiry has not been sent. What you wrote is still here, so please keep this page open.</p>
+            <ol>
+              <li>Copy your details.</li>
+              <li>Open the updated form and paste them into the message box.</li>
+              <li>Choose the option you need, confirm that we may reply, and send.</li>
+            </ol>
+            <p className="form-status-actions">
+              <button type="button" onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(written);
+                  setCopied(true);
+                } catch {
+                  setCopied(false);
+                  writtenField.current?.select();
+                }
+              }}>{copied ? "Details copied" : "Copy my details"}</button>
+              <a href={simulator ? simulatorEnquiryPath : "/contact"} target="_blank" rel="noopener">Open the updated form<span className="sr-only"> (opens in a new tab)</span></a>
+            </p>
+            <label>
+              Your details, if you prefer to copy them yourself
+              <textarea ref={writtenField} readOnly rows={4} value={written} />
+            </label>
+          </div>
+        )}
         {status === "error" && (
           <p className="form-status error" role="alert">
-            We couldn&apos;t send that enquiry.{problem && ` ${problem}`} You can also email{" "}
+            We couldn&apos;t send that enquiry. {problem || "Please check your connection and try again in a moment."}{" "}
+            What you wrote is still in the form. You can also email{" "}
             <a href={`mailto:${recipient}`}>{recipient}</a> or call us on{" "}
             <a href="tel:+6799021622">+679 902 1622</a>.
           </p>

@@ -151,7 +151,7 @@ export const projects = [
   "slug": "tala-leka",
   "name": "Tala Leka Logistics",
   "category": "Custom business systems · Logistics",
-  "image": "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795688723/tala-leka/simulation-operations-2026.png",
+  "image": "/portfolio/tala-leka/simulation-operations.webp",
   "description": "A connected last-mile fulfilment management platform developed for Unravel Viti, with management, merchant and driver applications.",
   "href": "/case-studies/tala-leka",
   "external": false,
@@ -294,7 +294,7 @@ export const caseStudies: Record<
 > = {
   "tala-leka": {
     glance: {
-      requirement: "Unravel Viti needed to run deliveries for merchants, starting with NewWorld orders.",
+      requirement: "Unravel Viti needed to run deliveries for merchants, starting with an initial retail merchant operation.",
       problem: "Without a structured process, it is hard to coordinate drivers, document handovers and reconcile the work.",
       delivered: "Connected management, merchant and driver applications, with proof of delivery and reporting.",
       benefit: "Designed to keep each delivery traceable from order to handover.",
@@ -302,8 +302,8 @@ export const caseStudies: Record<
   "name": "Tala Leka Logistics",
   "title": "From a business concept to a connected logistics platform.",
   "intro": "Tokani developed a custom last-mile fulfilment management system for Unravel Viti, designed around the operational requirements of Fiji businesses.",
-  "image": "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795688723/tala-leka/simulation-operations-2026.png",
-  "challenge": "Unravel needed a structured way to manage NewWorld delivery orders, coordinate drivers, document handovers and reconcile work. The broader opportunity was to support both online and traditional merchants without requiring each merchant to operate its own delivery infrastructure.",
+  "image": "/portfolio/tala-leka/simulation-operations.webp",
+  "challenge": "Unravel needed a structured way to manage delivery orders for an initial retail merchant operation, coordinate drivers, document handovers and reconcile work. The broader opportunity was to support both online and traditional merchants without requiring each merchant to operate its own delivery infrastructure.",
   "work": [
     "Designed connected management and dispatch, merchant and mobile driver interfaces.",
     "Implemented structured order intake, driver assignment, collection checks, delivery status and partial, failed and returned delivery workflows.",
@@ -326,8 +326,8 @@ export const caseStudies: Record<
       "href": "/services/custom-systems"
     }
   ],
-  "outcome": "One connected platform gives Unravel the technology to coordinate merchants, dispatch and drivers, and to keep each delivery traceable from order to handover. It is designed around NewWorld orders first, with a model that can suit other retailers, pharmacies and traditional merchants, subject to operational and handling requirements.",
-  "boundary": "This case study describes what the system is designed to do. No claims are made about delivery volumes, financial results, regulatory approval or security certification. All screenshots and documents shown use fictional or simulation data.",
+  "outcome": "One connected platform gives Unravel the technology to coordinate merchants, dispatch and drivers, and to keep each delivery traceable from order to handover. It was designed around an initial retail merchant operation, with a model that can suit other retailers, pharmacies and traditional merchants, subject to operational and handling requirements.",
+  "boundary": "This case study describes what the system is designed to do. No claims are made about delivery volumes, financial results, regulatory approval or security certification. All screenshots and documents shown use fictional or simulation data, with neutral merchant names.",
   "seoTitle": "Tala Leka Logistics Software — Fiji Custom Business Systems",
   "seoDescription": "Explore the Tala Leka logistics management system developed by Tokani for Unravel Viti: dispatch, merchant and driver portals, digital delivery evidence and reporting.",
   "dateModified": "2026-12-23T00:10:00+12:00"

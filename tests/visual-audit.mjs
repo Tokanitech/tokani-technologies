@@ -28,7 +28,7 @@ function monitor(page){
 }
 await mkdir("visual-audit-evidence",{recursive:true});
 function record(browser,width,path,check,details){failures.push({browser,width,path,check,details});}
-for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1280,1440]],["webkit",webkit,[390,1440]]]){
+for(const [name,engine,widths] of [["chromium",chromium,[320,375,390,430,768,1024,1280,1440]],["webkit",webkit,[390,1440]]]){
  const browser=await engine.launch({headless:true});
  try {
  for(const width of widths){
@@ -152,11 +152,27 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1280,1
    await optionSelect.selectOption("MaiFleet — Fleet management");
    await page.locator('textarea[name="details"]').fill("We would like to discuss our fleet.");
    await page.getByText("This is an expression of interest, not an order.").waitFor();
+   await page.getByText("MaiFleet: Planned.").waitFor();
    await page.getByRole("combobox",{name:"Type of business (optional)"}).selectOption("Transport and logistics");
    // The browser holds the form until the visitor agrees.
    await page.getByRole("button",{name:"Send my enquiry"}).click();
    assert.equal(submission,undefined);
    await page.getByRole("checkbox",{name:"I agree that Tokani may use these details"}).check();
+   // A form opened before an update is refused. The details stay, with a way to continue.
+   const outdated=route=>route.fulfill({status:400,json:{error:"This form has changed.",code:"form_outdated"}});
+   await page.route("**/api/contact",outdated);
+   await page.getByRole("button",{name:"Send my enquiry"}).click();
+   await page.getByText("We have updated this form since you opened it.").waitFor();
+   assert.match(await page.getByRole("textbox",{name:"Your details, if you prefer to copy them yourself"}).inputValue(),/We would like to discuss our fleet\./);
+   assert.equal(await page.locator('textarea[name="details"]').inputValue(),"We would like to discuss our fleet.");
+   assert.equal(await page.getByRole("link",{name:"Open the updated form"}).getAttribute("href"),"/contact");
+   if(name==="chromium"){
+    const result=await new AxeBuilder({page}).include(".contact-form").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
+    for(const violation of result.violations)record(name,width,"/contact","accessibility",{stage:"outdated form",id:violation.id,nodes:violation.nodes.map(n=>n.target).slice(0,12)});
+   }
+   await page.unroute("**/api/contact",outdated);
+   // That one refusal was deliberate. Any other failed request still counts as a finding.
+   assert.deepEqual(tracker.httpFailures.splice(0).map(failure=>[new URL(failure.url).pathname,failure.status]),[["/api/contact",400]]);
    await page.getByRole("button",{name:"Send my enquiry"}).click();
    await page.getByText("Vinaka—your enquiry has been sent.",{exact:true}).waitFor();
    assert.equal(submission.enquiryType,undefined);
@@ -190,8 +206,8 @@ for(const [name,engine,widths] of [["chromium",chromium,[320,390,768,1024,1280,1
  }
  }finally{await browser.close();}
 }
-await writeFile("visual-audit-evidence/results.json",JSON.stringify({scanned,expected:routes.length*8,navigation,failures,diagnostics},null,2));
-console.log(JSON.stringify({scanned,expected:routes.length*8,navigation,failures,diagnostics},null,2));
-assert.equal(scanned,routes.length*8,"All route/viewport combinations must execute");
+await writeFile("visual-audit-evidence/results.json",JSON.stringify({scanned,expected:routes.length*10,navigation,failures,diagnostics},null,2));
+console.log(JSON.stringify({scanned,expected:routes.length*10,navigation,failures,diagnostics},null,2));
+assert.equal(scanned,routes.length*10,"All route/viewport combinations must execute");
 assert.equal(navigation.reduce((sum,x)=>sum+x.completed,0),40,"All user-driven navigation and enquiry steps must complete");
 assert.equal(failures.length,0,"Visual/accessibility audit has unresolved findings");

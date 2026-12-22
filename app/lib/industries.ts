@@ -1,3 +1,5 @@
+import type { MaiId } from "./product-catalogue";
+
 // Industry pathways. One data shape serves the home page, the industries page and any
 // future industry page, so a new industry needs content rather than new components.
 // Describe how Tokani can help. Do not state that a Mai product is on sale, promise
@@ -11,7 +13,7 @@ export const deliveryLabels: Record<Delivery, string> = {
   partner: "Integration with an authorised provider, scoped separately",
 };
 
-export type JourneyStep = { title: string; copy: string; delivery: Delivery };
+export type JourneyStep = { title: string; copy: string; delivery: Delivery; product?: MaiId };
 export type Audience = { name: string; problem: string; start: string };
 export type Pathway = {
   id: string;
@@ -20,7 +22,7 @@ export type Pathway = {
   audience: string;
   problems: readonly string[];
   help: string;
-  links: readonly { label: string; href: string }[];
+  links: readonly { label: string; href: string; product?: MaiId }[];
   proof?: { text: string; label: string; href: string };
 };
 
@@ -79,16 +81,19 @@ export const tourismJourney: readonly JourneyStep[] = [
     title: "Prepare quotations",
     copy: "Turn the enquiry into a clear quote without typing the same details again.",
     delivery: "mai",
+    product: "mairez",
   },
   {
     title: "Manage reservations",
     copy: "Keep dates, passengers, pickups and changes in one place your team can check.",
     delivery: "mai",
+    product: "mairez",
   },
   {
     title: "Issue invoices and receipts",
     copy: "Record deposits and balances against the booking they belong to.",
     delivery: "mai",
+    product: "maifinance",
   },
   {
     title: "Take payment through an approved provider",
@@ -99,6 +104,7 @@ export const tourismJourney: readonly JourneyStep[] = [
     title: "Understand how the business is doing",
     copy: "See where enquiries come from, what is confirmed and what still needs attention.",
     delivery: "mai",
+    product: "maihq",
   },
 ];
 
@@ -115,9 +121,9 @@ export const industryPathways: readonly Pathway[] = [
     ],
     help: "We start with one working process, such as a daily run or a delivery round, and build around how your dispatchers and drivers already work.",
     links: [
-      { label: "MaiRun for passenger transport", href: "/products#mairun" },
-      { label: "MaiDelivery for deliveries", href: "/products#maidelivery" },
-      { label: "MaiFleet for vehicles", href: "/products#maifleet" },
+      { label: "MaiRun for passenger transport", href: "/products#mairun", product: "mairun" },
+      { label: "MaiDelivery for deliveries", href: "/products#maidelivery", product: "maidelivery" },
+      { label: "MaiFleet for vehicles", href: "/products#maifleet", product: "maifleet" },
     ],
     proof: {
       text: "We built Unravel Viti’s delivery system, with dispatch, merchant and driver applications.",

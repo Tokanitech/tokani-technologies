@@ -9,7 +9,7 @@ export default function TalaLekaShowcase() {
   return <section className="wrap section tala-case" aria-labelledby="tala-gallery-heading">
     <p className="eyebrow">Inside the system</p>
     <h2 id="tala-gallery-heading">See the technology in action.</h2>
-    <p>Explore actual simulation screens and sample documents. No live customer records or issued commercial statements are shown.</p>
+    <p>Explore simulation screens and sample documents, shown with neutral merchant names. No live customer records or issued commercial statements are shown.</p>
     <div className="tala-gallery-controls" role="group" aria-label="Choose a Tala Leka system preview">
       {talaLekaScreens.map((item,index) => <button key={item.key} type="button" aria-pressed={active===index} aria-controls="tala-gallery-panel" onClick={()=>setActive(index)}>{item.label}</button>)}
     </div>

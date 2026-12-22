@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ClientWork from "./components/home-client-work";
+import HomeIndustries from "./components/home-industries";
 import HomeProductHighlight from "./components/home-product-highlight";
 import ServicePathways from "./components/home-service-pathways";
 import { Cta } from "./components/ui";
@@ -12,7 +13,7 @@ export const revalidate = 86400;
 
 export const metadata = pageMetadata(
   "Websites & Business Systems in Fiji",
-  "Tokani Technologies understands your business before designing websites, CRM workflows and custom systems in Fiji. Explore our business software, approach and real client projects.",
+  "Tokani builds websites and business systems that help Fiji businesses reach customers, stay organised and grow, from tourism operators and shops to transport companies and schools.",
   "/",
 );
 
@@ -28,13 +29,13 @@ export default function Home() {
       <section className={`wrap ${styles.hero}`} id="top">
         <div>
           <p className="eyebrow">Built in Fiji · Your friend in technology</p>
-          <h1>Technology built around your business.</h1>
+          <h1>Technology that helps your business grow.</h1>
           <p className={`lead ${styles.heroLead}`}>
-            From your first website to connected business systems, we help Fiji businesses work smarter.
+            We build websites and business systems for Fiji businesses, from tour operators and shops to transport companies and schools. Reach your customers, stay organised and spend less time on admin.
           </p>
           <div className={styles.heroActions}>
-            <Link className="button" href="/services">Explore services</Link>
-            <Link className={`button ${styles.secondary}`} href="/products">Explore products</Link>
+            <Link className="button" href="/contact">Start an enquiry</Link>
+            <Link className={`button ${styles.secondary}`} href="/services">See how we help</Link>
           </div>
         </div>
         <figure className={styles.heroFigure}>
@@ -55,6 +56,7 @@ export default function Home() {
         </figure>
       </section>
       <ServicePathways />
+      <HomeIndustries />
       <HomeProductHighlight />
       <ClientWork />
       <section className={styles.why} id="approach" aria-labelledby="approach-heading">

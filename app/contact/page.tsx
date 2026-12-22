@@ -8,7 +8,7 @@ import { Breadcrumbs, PageIntro } from "../components/ui";
 import { pageMetadata } from "../lib/seo";
 export const metadata = pageMetadata(
   "Contact Tokani — Let’s Talk",
-  "Contact Tokani Technologies in Suva, Fiji about websites, CRM, custom business systems or Tokani products. Email askme@tokani.com.fj or call +679 902 1622.",
+  "Contact Tokani Technologies in Suva, Fiji about a website, business software, integrations or technology advice. Email askme@tokani.com.fj or call +679 902 1622.",
   "/contact",
 );
 export default function Contact() {
@@ -20,7 +20,7 @@ export default function Contact() {
       <PageIntro
         eyebrow="Start a conversation"
         title="What would you like to make easier?"
-        description="Tell us where your business is today and what you are trying to improve. You do not need a technical brief to get started."
+        description="Answer a few questions and we will help you find the right place to start. You do not need a technical brief, and you can choose “Not sure — help me choose”."
       />
       <section className="section wrap contact-grid compact-top">
         <div>

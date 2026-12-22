@@ -1,39 +1,41 @@
+// The four simulation screens are browser screenshots edited to show neutral merchant,
+// store and order names. Do not name a merchant here without written permission.
 export const talaLekaScreens = [
   {
     key: "operations",
     label: "Operations",
     title: "See the delivery day at a glance",
     text: "The dispatch workspace brings together deliveries, priorities and operational follow-up.",
-    src: "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795688723/tala-leka/simulation-operations-2026.png",
+    src: "/portfolio/tala-leka/simulation-operations.webp",
     width: 1440, height: 900,
-    alt: "Actual browser screenshot of the Tala Leka synthetic operations dashboard"
+    alt: "Browser screenshot of the Tala Leka synthetic operations dashboard"
   },
   {
     key: "intake",
     label: "Order intake",
     title: "Capture the information dispatch needs",
     text: "A structured entry screen for merchant references, recipients, items and delivery instructions.",
-    src: "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795688741/tala-leka/simulation-1440-new-delivery-2026.png",
-    width: 1440, height: 1208,
-    alt: "Actual browser screenshot of a fictional Tala Leka new delivery order form"
+    src: "/portfolio/tala-leka/simulation-intake.webp",
+    width: 1440, height: 900,
+    alt: "Browser screenshot of a fictional Tala Leka new delivery order form"
   },
   {
     key: "driver",
     label: "Driver app",
     title: "Give drivers their next task",
     text: "The driver view shows assigned work, collection details and the actions required to progress a delivery.",
-    src: "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795688747/tala-leka/simulation-390-driver-2026.png",
+    src: "/portfolio/tala-leka/simulation-driver.webp",
     width: 390, height: 1103,
-    alt: "Actual mobile browser screenshot of the Tala Leka driver simulation"
+    alt: "Mobile browser screenshot of the Tala Leka driver simulation"
   },
   {
     key: "merchant",
     label: "Merchant view",
     title: "Keep merchants connected to their deliveries",
-    text: "A NewWorld-branded synthetic example showing the merchant overview and order progress.",
-    src: "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795688752/tala-leka/simulation-1440-merchant-2026.png",
+    text: "A fictional example showing the merchant overview and order progress. The merchant, store and order names are neutral samples.",
+    src: "/portfolio/tala-leka/simulation-merchant.webp",
     width: 1440, height: 1682,
-    alt: "Actual browser screenshot of the fictional NewWorld merchant portal simulation"
+    alt: "Browser screenshot of the merchant portal simulation for a sample merchant"
   },
   {
     key: "statement-pdf",
@@ -42,7 +44,7 @@ export const talaLekaScreens = [
     text: "A generic, Unravel-branded mock statement demonstrating monthly run totals, delivery attempts and outcomes. This is a single-page visual example using fictional data, not a merchant-issued statement.",
     src: "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795689794/tala-leka/reports/unravel-viti-generic-mock-statement-2026.png",
     width: 1054, height: 1492,
-    alt: "Generic mock Unravel Viti monthly delivery statement with fictional delivery data and no NewWorld logo",
+    alt: "Generic mock Unravel Viti monthly delivery statement with fictional delivery data",
     pdf: "/portfolio/tala-leka/monthly-statement.pdf"
   },
   {

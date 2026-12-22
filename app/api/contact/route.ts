@@ -1,5 +1,5 @@
 import { simulatorRequestTypes } from "../../lib/simulator-enquiry.ts";
-import { isGeneralEnquiryChoice } from "../../lib/enquiry-options.ts";
+import { isBusinessType, isGeneralEnquiryChoice, softwareEnquiryNote } from "../../lib/enquiry-options.ts";
 
 const recipient = "askme@tokani.com.fj";
 const fallbackFrom = "Tokani Technologies <askme@tokani.com.fj>";
@@ -30,11 +30,13 @@ function confirmationHtml({
   business,
   service,
   contact,
+  note,
 }: {
   name: string;
   business: string;
   service: string;
   contact: string;
+  note: string;
 }) {
   const safeName = escapeHtml(name);
   const safeBusiness = escapeHtml(business || "Not provided");
@@ -99,7 +101,7 @@ function confirmationHtml({
             </tr>
             <tr>
               <td style="padding-top:24px;padding-right:30px;padding-bottom:34px;padding-left:30px;">
-                <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:22px;color:#555555;">If you need to add anything before we reply, just respond to this email.</p>
+                ${note ? `<p style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:22px;color:#2B2B2B;">${escapeHtml(note)}</p>` : ""}<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:22px;color:#555555;">If you need to add anything before we reply, just respond to this email.</p>
               </td>
             </tr>
             <tr>
@@ -128,11 +130,13 @@ function confirmationText({
   business,
   service,
   contact,
+  note,
 }: {
   name: string;
   business: string;
   service: string;
   contact: string;
+  note: string;
 }) {
   return [
     `Vinaka, ${name}.`,
@@ -144,6 +148,7 @@ function confirmationText({
     `What you need: ${service}`,
     `Preferred contact: ${contact}`,
     "",
+    ...(note ? [note, ""] : []),
     "If you need to add anything before we reply, just respond to this email.",
     "",
     "Kind regards,",
@@ -166,6 +171,7 @@ const limits: Record<string, number> = {
   business: 160,
   email: 254,
   phone: 80,
+  businessType: 80,
   category: 80,
   service: 120,
   contact: 80,
@@ -302,10 +308,26 @@ export async function POST(request: Request) {
   const business = clean(payload.business, 160);
   const email = clean(payload.email, 254);
   const phone = clean(payload.phone, 80);
+  const businessType = clean(payload.businessType, 80);
   const category = clean(payload.category, 80);
   const service = clean(payload.service, 120);
   const contact = clean(payload.contact, 80);
   const details = clean(payload.details, 4000);
+  // An open tab can send the form as it was before an update: an option we no longer
+  // list, or (below) no consent field at all. It is still refused. The code lets the page
+  // explain how to continue without losing what the visitor wrote.
+  if (
+    simulator
+      ? service && !simulatorServices.has(service)
+      : category && service && !isGeneralEnquiryChoice(category, service)
+  )
+    return Response.json(
+      {
+        error: "This form has changed since you opened it. Please open the updated form and send your enquiry from there.",
+        code: "form_outdated",
+      },
+      { status: 400 },
+    );
   if (
     !name ||
     (simulator && !business) ||
@@ -315,6 +337,7 @@ export async function POST(request: Request) {
     !(simulator
       ? payload.category === undefined && simulatorServices.has(service)
       : isGeneralEnquiryChoice(category, service)) ||
+    (businessType && (simulator || !isBusinessType(businessType))) ||
     !contacts.has(contact) ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     /[\r\n]/.test(name + business + phone)
@@ -324,6 +347,14 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
+  if (payload.consent !== true)
+    return Response.json(
+      {
+        error: "Please confirm that we may use your details to respond.",
+        ...("consent" in payload ? {} : { code: "form_outdated" }),
+      },
+      { status: 400 },
+    );
   if (linkPattern.test(name) || linkPattern.test(business))
     return Response.json(
       { error: "Please remove web links from your name and business." },
@@ -344,11 +375,13 @@ export async function POST(request: Request) {
   const heading = simulator ? "New Logistics Simulator enquiry" : "New Tokani website enquiry";
   const subject = simulator ? heading : "New Tokani enquiry";
   const detailsLabel = simulator ? "Enquiry details" : "Project details";
+  const note = !simulator && category === "Software Services" ? softwareEnquiryNote : "";
   const confirmationService = simulator ? `Logistics & Fulfilment — ${service}` : `${category} — ${service}`;
   const safe = Object.fromEntries(
     Object.entries({
       name,
       business: business || "Not provided",
+      businessType,
       email,
       phone: phone || "Not provided",
       category,
@@ -367,6 +400,7 @@ export async function POST(request: Request) {
       "",
       `Name: ${name}`,
       `Business: ${business || "Not provided"}`,
+      ...(businessType ? [`Type of business: ${businessType}`] : []),
       `Email: ${email}`,
       `Phone / WhatsApp: ${phone || "Not provided"}`,
       ...(!simulator ? [`Category: ${category}`] : []),
@@ -376,7 +410,7 @@ export async function POST(request: Request) {
       `${detailsLabel}:`,
       details,
     ].join("\n"),
-    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;color:#222"><h1>${heading}</h1><p><strong>Name:</strong> ${safe.name}</p><p><strong>Business:</strong> ${safe.business}</p><p><strong>Email:</strong> ${safe.email}</p><p><strong>Phone:</strong> ${safe.phone}</p>${simulator ? "" : `<p><strong>Category:</strong> ${safe.category}</p>`}<p><strong>Service:</strong> ${safe.service}</p><p><strong>Preferred contact:</strong> ${safe.contact}</p><h2>${detailsLabel}</h2><p style="white-space:pre-wrap">${safe.details}</p></div>`,
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;color:#222"><h1>${heading}</h1><p><strong>Name:</strong> ${safe.name}</p><p><strong>Business:</strong> ${safe.business}</p>${businessType ? `<p><strong>Type of business:</strong> ${safe.businessType}</p>` : ""}<p><strong>Email:</strong> ${safe.email}</p><p><strong>Phone:</strong> ${safe.phone}</p>${simulator ? "" : `<p><strong>Category:</strong> ${safe.category}</p>`}<p><strong>Service:</strong> ${safe.service}</p><p><strong>Preferred contact:</strong> ${safe.contact}</p><h2>${detailsLabel}</h2><p style="white-space:pre-wrap">${safe.details}</p></div>`,
   });
   if (!notificationSent)
     return Response.json({ error: "Email delivery failed." }, { status: 502 });
@@ -385,8 +419,8 @@ export async function POST(request: Request) {
     to: [email],
     reply_to: replyTo,
     subject: simulator ? "Vinaka — we’ve received your Logistics Simulator enquiry" : "Vinaka — we’ve received your Tokani enquiry",
-    text: confirmationText({ name, business, service: confirmationService, contact }),
-    html: confirmationHtml({ name, business, service: confirmationService, contact }),
+    text: confirmationText({ name, business, service: confirmationService, contact, note }),
+    html: confirmationHtml({ name, business, service: confirmationService, contact, note }),
   });
   return Response.json({ ok: true, confirmationSent });
 }

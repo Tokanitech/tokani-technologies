@@ -20,9 +20,10 @@ export const services = [
     ],
     fit: "For a new business, an SME relying on social media, or an established business whose website no longer reflects its work.",
     outcomes: [
-      "Explain your services clearly",
-      "Help customers enquire with the right information",
-      "Create a consistent, credible digital presence",
+      "Be easier to find online",
+      "Present your services professionally",
+      "Receive enquiries with the details you need",
+      "Give customers clear, current business information",
     ],
     deliverables: [
       [
@@ -69,8 +70,10 @@ export const services = [
     fit: "For teams losing track of enquiries across inboxes, spreadsheets, phone calls and messages, or looking for a more consistent follow-up process.",
     outcomes: [
       "See which enquiries need attention",
-      "Give each customer a clear next step",
-      "Reduce repeated manual administration",
+      "Keep customer information in one place",
+      "Follow up consistently, with a clear next step",
+      "Bring agreed reservation and admin steps into one process",
+      "Spend less time on repeated administration",
     ],
     deliverables: [
       [
@@ -114,9 +117,11 @@ export const services = [
     ],
     fit: "For organisations with a specific process that is difficult to manage through disconnected tools, repeated data entry or manual approvals.",
     outcomes: [
-      "Make responsibilities and status visible",
-      "Connect the steps in a working process",
-      "Build useful capability in manageable phases",
+      "Connect the steps your teams already follow",
+      "Give managers a clear view of progress",
+      "Automate repeated work where it makes sense",
+      "Work with the systems you want to keep",
+      "Grow in manageable phases",
     ],
     deliverables: [
       [
@@ -146,7 +151,7 @@ export const projects = [
   "slug": "tala-leka",
   "name": "Tala Leka Logistics",
   "category": "Custom business systems · Logistics",
-  "image": "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795688723/tala-leka/simulation-operations-2026.png",
+  "image": "/portfolio/tala-leka/simulation-operations.webp",
   "description": "A connected last-mile fulfilment management platform developed for Unravel Viti, with management, merchant and driver applications.",
   "href": "/case-studies/tala-leka",
   "external": false,
@@ -274,6 +279,7 @@ export const caseStudies: Record<
     title: string;
     intro: string;
     image: string;
+    glance: { requirement: string; problem: string; delivered: string; benefit: string };
     challenge: string;
     work: string[];
     capabilities: string[];
@@ -287,11 +293,17 @@ export const caseStudies: Record<
   }
 > = {
   "tala-leka": {
+    glance: {
+      requirement: "Unravel Viti needed to run deliveries for merchants, starting with an initial retail merchant operation.",
+      problem: "Without a structured process, it is hard to coordinate drivers, document handovers and reconcile the work.",
+      delivered: "Connected management, merchant and driver applications, with proof of delivery and reporting.",
+      benefit: "Designed to keep each delivery traceable from order to handover.",
+    },
   "name": "Tala Leka Logistics",
   "title": "From a business concept to a connected logistics platform.",
   "intro": "Tokani developed a custom last-mile fulfilment management system for Unravel Viti, designed around the operational requirements of Fiji businesses.",
-  "image": "https://res.cloudinary.com/gbsz4bq3/image/upload/v1795688723/tala-leka/simulation-operations-2026.png",
-  "challenge": "Unravel needed a structured way to manage NewWorld delivery orders, coordinate drivers, document handovers and reconcile work. The broader opportunity was to support both online and traditional merchants without requiring each merchant to operate its own delivery infrastructure.",
+  "image": "/portfolio/tala-leka/simulation-operations.webp",
+  "challenge": "Unravel needed a structured way to manage delivery orders for an initial retail merchant operation, coordinate drivers, document handovers and reconcile work. The broader opportunity was to support both online and traditional merchants without requiring each merchant to operate its own delivery infrastructure.",
   "work": [
     "Designed connected management and dispatch, merchant and mobile driver interfaces.",
     "Implemented structured order intake, driver assignment, collection checks, delivery status and partial, failed and returned delivery workflows.",
@@ -314,13 +326,19 @@ export const caseStudies: Record<
       "href": "/services/custom-systems"
     }
   ],
-  "outcome": "One connected platform gives Unravel the technology to coordinate merchants, dispatch and drivers, and to keep each delivery traceable from order to handover. It is designed around NewWorld orders first, with a model that can suit other retailers, pharmacies and traditional merchants, subject to operational and handling requirements.",
-  "boundary": "This case study describes what the system is designed to do. No claims are made about delivery volumes, financial results, regulatory approval or security certification. All screenshots and documents shown use fictional or simulation data.",
+  "outcome": "One connected platform gives Unravel the technology to coordinate merchants, dispatch and drivers, and to keep each delivery traceable from order to handover. It was designed around an initial retail merchant operation, with a model that can suit other retailers, pharmacies and traditional merchants, subject to operational and handling requirements.",
+  "boundary": "This case study describes what the system is designed to do. No claims are made about delivery volumes, financial results, regulatory approval or security certification. All screenshots and documents shown use fictional or simulation data, with neutral merchant names.",
   "seoTitle": "Tala Leka Logistics Software — Fiji Custom Business Systems",
   "seoDescription": "Explore the Tala Leka logistics management system developed by Tokani for Unravel Viti: dispatch, merchant and driver portals, digital delivery evidence and reporting.",
-  "dateModified": "2026-11-27T08:17:00+12:00"
+  "dateModified": "2026-12-23T00:10:00+12:00"
 },
   "unravel-viti": {
+    glance: {
+      requirement: "A clear starting point online for transport, cultural experiences and community tourism.",
+      problem: "The website had to explain a wide offer simply, and collect different details for a tour, a transfer or a custom trip.",
+      delivered: "A tourism website with experience pages, a guided enquiry and branded acknowledgements.",
+      benefit: "Designed to give the reservations team clearer, more complete requests.",
+    },
     name: "Unravel Viti",
     title: "Unravel Viti: a digital foundation for community-led tourism in Fiji.",
     intro:
@@ -360,10 +378,16 @@ export const caseStudies: Record<
     seoTitle: "Unravel Viti Tourism Website — Fiji",
     seoDescription:
       "See how Tokani built Unravel Viti’s Fiji tourism website, guided customer enquiries, branded acknowledgements, privacy-conscious analytics and ongoing software maintenance.",
-    dateModified: "2026-12-14T11:28:00+12:00",
+    dateModified: "2026-12-23T00:10:00+12:00",
     url: "https://unravelfiji.com.fj/",
   },
   dfc: {
+    glance: {
+      requirement: "More than a general travel website for customers planning flights and holidays.",
+      problem: "Customers needed help comparing fares, preparing for travel and reaching the right consultant.",
+      delivered: "A travel website with the Fare Pick Helper, a travel planner and enquiries that carry the customer’s fare choices.",
+      benefit: "Designed to help customers ask for a quote with their preferences already clear.",
+    },
     name: "Discount Flight Centre",
     title: "Discount Flight Centre: a Fiji travel website with interactive planning tools.",
     intro:
@@ -396,10 +420,16 @@ export const caseStudies: Record<
     seoTitle: "DFC Travel Website & Fare Tools — Fiji",
     seoDescription:
       "See how Tokani combined a Fiji travel website with interactive fare guidance, enquiry context and a browser-based before-you-travel planning tool.",
-    dateModified: "2026-09-27T11:00:00+12:00",
+    dateModified: "2026-12-23T00:10:00+12:00",
     url: "https://dfc-main-website.vercel.app",
   },
   jad: {
+    glance: {
+      requirement: "A website that represents a long-established Suva travel business and its specialist services.",
+      problem: "Our first version left room to show those services, and the consultants behind them, more clearly.",
+      delivered: "The original website, then a revamp with specialist service pages and eight connected enquiry forms.",
+      benefit: "Designed to help customers find the right service and consultant.",
+    },
     name: "JAD Travel",
     title: "JAD Travel website: from original build to second-generation revamp.",
     intro:
@@ -438,10 +468,16 @@ export const caseStudies: Record<
     seoTitle: "JAD Travel Website & SEO Case Study — Fiji",
     seoDescription:
       "How Tokani built and revamped JAD Travel’s website in Fiji: clearer corporate travel services, original guides, connected enquiries and dated Google search results.",
-    dateModified: "2026-12-22T12:30:00+12:00",
+    dateModified: "2026-12-23T00:10:00+12:00",
     url: "https://jadtravelfiji.com/",
   },
   macquarie: {
+    glance: {
+      requirement: "A website that introduces an agency whose history in Fiji goes back to 1951.",
+      problem: "It had to lead with corporate travel and still explain visa, medical, group and car rental services.",
+      delivered: "A website with a page for each main service and contact details throughout.",
+      benefit: "Designed to help customers find the right service and reach the team.",
+    },
     name: "Macquarie Travelworld",
     title: "Macquarie Travelworld: a corporate travel website for a long-established Fiji agency.",
     intro:
@@ -473,7 +509,7 @@ export const caseStudies: Record<
     seoTitle: "Macquarie Travelworld Website Case Study — Fiji",
     seoDescription:
       "How Tokani built a corporate travel website for Macquarie Travelworld in Fiji, with dedicated service pages and dated Google search results.",
-    dateModified: "2026-12-22T12:30:00+12:00",
+    dateModified: "2026-12-23T00:10:00+12:00",
     url: "https://www.macquarietravelfiji.com/",
   },
 };

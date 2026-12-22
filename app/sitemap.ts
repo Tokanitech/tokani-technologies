@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { services, caseStudies } from "./lib/content";
+import { tourismPath } from "./lib/industries";
 import { siteUrl, preview } from "./lib/seo";
 import { simulatorEnquiryPath } from "./lib/simulator-enquiry";
 
@@ -10,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/services",
     ...services.map((service) => `/services/${service.slug}`),
+    "/industries",
+    tourismPath,
     "/products",
     "/products/logistics-fulfilment",
     simulatorEnquiryPath,

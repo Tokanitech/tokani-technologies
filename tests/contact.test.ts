@@ -1,6 +1,7 @@
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import { POST } from "../app/api/contact/route.ts";
+import { enquiryCategories } from "../app/lib/enquiry-options.ts";
 const originalFetch = globalThis.fetch;
 const originalKey = process.env.RESEND_API_KEY;
 afterEach(() => {
@@ -13,10 +14,11 @@ const payload = {
   business: "",
   email: "client@example.com",
   phone: "+679 9000000",
-  category: "General Enquiry",
-  service: "Not sure yet",
+  category: "Other Requirements",
+  service: "Something else",
   contact: "Email",
   details: "Test enquiry only",
+  consent: true,
   website: "",
 };
 const simulatorPayload = {
@@ -252,18 +254,29 @@ test("Simulator enquiries record applicant details and send a specific acknowled
 test("all supported category and option pairs preserve both selections in the emails", async () => {
   process.env.RESEND_API_KEY = "test-key";
   const choices = [
-    ["Web Development", "Yavu — Website foundation"],
-    ["Web Development", "Tubu — Website and CRM"],
+    ["Website Development", "Yavu — Website foundation"],
+    ["Website Development", "Tubu — Website and CRM"],
+    ["Website Development", "Qaqa — Custom system"],
+    ["Website Development", "Not sure — help me choose"],
     ["Software Services", "MaiRez — Reservations & CRM"],
+    ["Software Services", "MaiFinance — Quotes, invoices & receipts"],
     ["Software Services", "MaiRun — Passenger transport"],
     ["Software Services", "MaiDelivery — Delivery & fulfilment"],
     ["Software Services", "MaiFleet — Fleet management"],
-    ["Software Services", "MaiFinance — Invoicing & receipting"],
-    ["Custom Systems & Automation", "Qaqa — Custom system"],
-    ["Custom Systems & Automation", "Guided enquiry systems"],
-    ["General Enquiry", "Not sure yet"],
-    ["General Enquiry", "Existing project or support enquiry"],
+    ["Software Services", "Multiple services"],
+    ["Software Services", "Custom software"],
+    ["Software Services", "Not sure — help me choose"],
+    ["Integrations and Automation", "Connect systems we already use"],
+    ["Integrations and Automation", "Automate a repeated task"],
+    ["Integrations and Automation", "Guided enquiry systems"],
+    ["Integrations and Automation", "Not sure — help me choose"],
+    ["Business Technology Consultation", "Review how our business works today"],
+    ["Business Technology Consultation", "Plan a technology project"],
+    ["Business Technology Consultation", "Not sure — help me choose"],
+    ["Other Requirements", "Existing project or support enquiry"],
+    ["Other Requirements", "Something else"],
   ];
+  assert.deepEqual(choices, enquiryCategories.flatMap(({ label, options }) => options.map(option => [label, option])));
   const sent: Record<string, unknown>[] = [];
   globalThis.fetch = async (_input, init) => {
     sent.push(JSON.parse(String(init?.body)));
@@ -288,13 +301,78 @@ test("missing, unknown, cross-category and cross-form choices are rejected befor
   for (const body of [
     { ...payload, category: undefined },
     { ...payload, category: "unknown" },
+    { ...payload, category: "Web Development", service: "Yavu — Website foundation" },
+    { ...payload, category: "Business Technology Consultation", service: "Custom software" },
     { ...payload, category: "x".repeat(81) },
-    { ...payload, category: "Web Development", service: "MaiRun — Passenger transport" },
+    { ...payload, category: "Website Development", service: "MaiRun — Passenger transport" },
     { ...payload, category: "Software Services", service: "Yavu — Website foundation" },
     { ...payload, category: "Software Services", service: "" },
     { ...payload, category: "Software Services", service: "TravelOps" },
-    { ...simulatorPayload, category: "General Enquiry" },
+    { ...simulatorPayload, category: "Other Requirements" },
     { ...payload, service: "Guided walkthrough" },
     { ...simulatorPayload, service: "MaiDelivery — Delivery & fulfilment" },
   ]) assert.equal((await POST(req(body))).status, 400);
+});
+
+test("enquiries without a clear agreement are refused before email delivery, on both forms", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  globalThis.fetch = async () => assert.fail("Enquiries without consent must never send email");
+  for (const base of [payload, simulatorPayload])
+    for (const consent of [undefined, false, null, "yes", "true", 1]) {
+      const response = await POST(req({ ...base, consent }));
+      assert.equal(response.status, 400);
+      assert.match((await response.json()).error, /confirm that we may use your details/);
+    }
+});
+
+test("a form opened before an update is refused with a code the page can explain", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  globalThis.fetch = async () => assert.fail("An outdated form must never send email");
+  for (const body of [
+    { ...payload, consent: undefined },
+    { ...payload, category: "Web Development", service: "Yavu — Website foundation" },
+    { ...payload, category: "Software Services", service: "TravelOps" },
+    { ...simulatorPayload, service: "Old request type" },
+  ]) {
+    const response = await POST(req(body));
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).code, "form_outdated");
+  }
+  // A visitor who has not agreed, or left a field empty, is on the current form.
+  for (const body of [{ ...payload, consent: false }, { ...payload, service: "" }, { ...payload, name: "" }])
+    assert.equal((await (await POST(req(body))).json()).code, undefined);
+});
+
+test("type of business is optional, checked on the server and included for the team", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  const sent: Record<string, unknown>[] = [];
+  globalThis.fetch = async (_input, init) => {
+    sent.push(JSON.parse(String(init?.body)));
+    return new Response("{}");
+  };
+  assert.equal((await POST(req({ ...payload, businessType: "Tourism and travel" }))).status, 200);
+  for (const format of ["text", "html"]) assert.match(String(sent[0][format]), /Type of business:(?:<\/strong>)? Tourism and travel/);
+  assert.equal((await POST(req())).status, 200);
+  assert.doesNotMatch(String(sent[2].text), /Type of business/);
+  const before = sent.length;
+  for (const body of [
+    { ...payload, businessType: "<script>" },
+    { ...payload, businessType: "x".repeat(81) },
+    { ...payload, businessType: ["Retail"] },
+    { ...simulatorPayload, businessType: "Retail" },
+  ]) assert.equal((await POST(req(body))).status, 400);
+  assert.equal(sent.length, before);
+});
+
+test("only software enquiries are acknowledged as an expression of interest, not an order", async () => {
+  process.env.RESEND_API_KEY = "test-key";
+  const sent: Record<string, unknown>[] = [];
+  globalThis.fetch = async (_input, init) => {
+    sent.push(JSON.parse(String(init?.body)));
+    return new Response("{}");
+  };
+  assert.equal((await POST(req({ ...payload, category: "Software Services", service: "Multiple services" }))).status, 200);
+  for (const format of ["text", "html"]) assert.match(String(sent[1][format]), /expression of interest, not an order/);
+  assert.equal((await POST(req({ ...payload, category: "Website Development", service: "Tubu — Website and CRM" }))).status, 200);
+  assert.doesNotMatch(String(sent[3].text), /expression of interest/);
 });

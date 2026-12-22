@@ -18,10 +18,20 @@
 .sectionIntro > p:not(:global(.eyebrow)) { margin-top: 14px; color: var(--muted); max-width: 62ch; }
 .hero + .section { padding-top: 16px; }
 
+/* One rule joins the five steps; its colour changes where the next stage begins. */
+.journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 0 44px; padding: 0; list-style: none; }
+.journey li { --accent: #111; position: relative; padding: 32px 20px 0 0; }
+.journey li[data-tone="brown"], .pathway[data-tone="brown"] { --accent: #8b5e34; }
+.journey li[data-tone="blue"], .pathway[data-tone="blue"] { --accent: #1782c6; }
+.journey li::before { content: ""; position: absolute; top: 13px; left: 0; right: 0; height: 2px; background: var(--accent); }
+.journey li:last-child::before { right: 20px; }
+.stepNumber { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--accent); border-radius: 50%; background: #fff; color: var(--accent); font-size: 14px; font-weight: 700; line-height: 1; }
+.journey li[data-tone="blue"] .stepNumber { color: #126fa9; }
+.journey h3 { margin-top: 10px; font-size: 17px; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
+.journey p { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
 .pathways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.pathway { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: 0; padding: 26px 28px 28px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 4px; }
-.pathway[data-tone="brown"] { --accent: #8b5e34; }
-.pathway[data-tone="blue"] { --accent: #1782c6; }
+.pathway { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 6; gap: 0; padding: 26px 28px 28px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 4px; }
 .pathway[data-tone="black"] { --accent: #111; }
 .pathway:hover { border-color: var(--accent); }
 .pathwayTitle { display: flex; align-items: center; gap: 16px; }
@@ -30,7 +40,8 @@
 .price { margin-top: 24px; }
 .price strong { display: block; font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; color: var(--black); }
 .price span { font-size: 13px; color: var(--muted); }
-.pathway .pathwaySummary { margin-top: 18px; line-height: 1.55; color: var(--black); }
+.pathway .pathwaySummary { margin-top: 18px; font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--black); }
+.pathway .includes { margin-top: 8px; font-size: 15px; line-height: 1.55; }
 .pathway .audience { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .pathway > a { justify-self: start; align-self: end; margin-top: 22px; }
 /* The whole card is the target; the visible link keeps the accessible name. */
@@ -67,9 +78,17 @@
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 48px 56px; }
   .hero h1 { font-size: clamp(38px, 7vw, 54px); max-width: 12em; }
+  /* The rule turns vertical and the steps read as a list. */
+  .journey { grid-template-columns: 1fr; margin-bottom: 36px; }
+  .journey li { padding: 0 0 20px 48px; }
+  .journey li:last-child { padding-bottom: 0; }
+  .journey li::before, .journey li:last-child::before { top: 0; bottom: 0; left: 13px; right: auto; width: 2px; height: auto; }
+  .journey li:last-child::before { display: none; }
+  .journey h3 { margin-top: 0; padding-top: 3px; }
+  .journey p { margin-top: 2px; }
   .pathways { grid-template-columns: 1fr; gap: 16px; }
-  .pathway { grid-template-columns: 170px 200px minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-row: auto; gap: 0 20px; padding: 22px 24px; }
-  .pathwayTitle, .price { grid-row: 1 / span 3; align-self: start; margin-top: 0; }
+  .pathway { grid-template-columns: 170px 200px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; grid-row: auto; gap: 0 20px; padding: 22px 24px; }
+  .pathwayTitle, .price { grid-row: 1 / span 4; align-self: start; margin-top: 0; }
   .pathway > :not(.pathwayTitle, .price) { grid-column: 3; }
   .pathway .pathwaySummary { margin-top: 0; }
   .pathway > a { margin-top: 14px; }

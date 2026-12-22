@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AvailabilityLabel from "../../components/availability-label";
 import { Breadcrumbs, PageIntro } from "../../components/ui";
 import { pageMetadata } from "../../lib/seo";
 import { simulatorEnquiryPath } from "../../lib/simulator-enquiry";
@@ -83,6 +84,7 @@ export default function LogisticsFulfilment() {
         description="Delivery management software designed for courier and logistics operators, bringing order intake, dispatch, proof of delivery and reporting into one workflow."
         className={styles.intro}
       >
+        <p className={styles.readiness}><AvailabilityLabel product="maidelivery" /></p>
         <nav className={styles.links} aria-label="On this page">
           <a href="#threshold-dispatch">Threshold-based dispatch</a>
           <a href="#offline-driver-mode">Offline driver mode</a>

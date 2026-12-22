@@ -11,6 +11,7 @@ import {
 } from "../../components/ui";
 import { caseStudies, projects } from "../../lib/content";
 import { SearchVisibilityBadges, SearchVisibilitySection } from "../../components/search-visibility";
+import CaseGlance from "../../components/case-glance";
 import { clientSearchVisibility, searchVisibilityAnchor } from "../../lib/search-visibility";
 import { jadComparisons } from "../../lib/jad-comparisons";
 import { jadConnectedForms, jadTechnologies } from "../../lib/jad-implementation";
@@ -95,6 +96,7 @@ export default async function CaseStudy({
             consultants and Suva office, explains the services more precisely
             and makes customer enquiry pathways clearer.
           </p>
+          <CaseGlance slug={slug} />
           <nav className="case-section-links" aria-label="JAD case study sections">
             {clientSearchVisibility(slug).length > 0 && <a href={`#${searchVisibilityAnchor}`}>Search visibility</a>}
             {jadComparisons.map((comparison) => (
@@ -106,6 +108,13 @@ export default async function CaseStudy({
             <a href="#case-delivery-heading">Delivery outcome</a>
           </nav>
           {p.url && <a className="text-link" href={p.url} target="_blank" rel="noreferrer">View the live JAD website ↗ (opens in a new tab)</a>}
+        </section>
+      )}
+
+      {slug !== "jad" && (
+        <section className="wrap case-summary" aria-labelledby="glance-heading">
+          <h2 id="glance-heading">The project at a glance</h2>
+          <CaseGlance slug={slug} />
         </section>
       )}
 
@@ -306,7 +315,7 @@ export default async function CaseStudy({
         <section className="wrap section tala-case" aria-labelledby="tala-challenge">
           <p className="eyebrow">The business opportunity</p>
           <h2 id="tala-challenge">Beyond traditional delivery operations.</h2>
-          <p>Unravel Viti operates the logistics service; Tokani developed the technology behind it. The system is designed to support merchants whether they receive orders online, by telephone, through social media or in-store. NewWorld is the initial use case, not the limit of the model.</p>
+          <p>Unravel Viti operates the logistics service; Tokani developed the technology behind it. The system is designed to support merchants whether they receive orders online, by telephone, through social media or in-store. It began with an initial retail merchant operation, which is not the limit of the model.</p>
           <div className="tala-project-facts">
             <div><strong>Client</strong><span>Unravel Viti</span></div>
             <div><strong>Industry</strong><span>Logistics &amp; fulfilment</span></div>

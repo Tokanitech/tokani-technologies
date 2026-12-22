@@ -213,9 +213,9 @@ export const projects = [
     image: "/portfolio/portfolio-macquarie.jpg",
     description:
       "A structured online presence introducing the business, its services and customer contact pathways.",
-    href: "https://macquarie-travel-site.vercel.app",
-    external: true,
-    label: "View the website",
+    href: "/case-studies/macquarie",
+    external: false,
+    label: "Read the case study",
     highlights: [
       { feature: "Dedicated service pages", benefit: "Help customers find corporate, visa, medical and group travel assistance." },
       { feature: "Corporate consultation pathway", benefit: "Give businesses a clear way to contact the team about their travel needs." },
@@ -434,11 +434,46 @@ export const caseStudies: Record<
     outcome:
       "The result is not simply a redesigned travel website. It is a documented progression from first build to a more focused second-generation platform for a Suva travel agency, showing Tokani’s ability to launch, review its own work critically and improve a digital product as understanding of the business deepens.",
     boundary:
-      "This case study describes the design, development and revamp work delivered. It does not claim a measured increase in sales, enquiries or search rankings. Before screenshots were supplied for this review; current screenshots were captured on 6 October 2026. The old Groups and Visa pages were reported as unavailable. Benefits described here are intended outcomes, not measured results.",
-    seoTitle: "JAD Travel Website Build & Revamp — Fiji",
+      "This case study describes the design, development and revamp work delivered. It does not claim a measured increase in sales, enquiries or search rankings. Search results are dated observations, not a before-and-after comparison. Before screenshots were supplied for this review; current screenshots were captured on 6 October 2026. The old Groups and Visa pages were reported as unavailable. Benefits described here are intended outcomes, not measured results.",
+    seoTitle: "JAD Travel Website & SEO Case Study — Fiji",
     seoDescription:
-      "JAD Travel website revamp in Fiji: before-and-after comparisons, React development, Resend enquiry emails, branded acknowledgements and Cloudflare Turnstile protection.",
-    dateModified: "2026-10-06T18:49:00+12:00",
+      "How Tokani built and revamped JAD Travel’s website in Fiji: clearer corporate travel services, original guides, connected enquiries and dated Google search results.",
+    dateModified: "2026-12-22T12:30:00+12:00",
     url: "https://jadtravelfiji.com/",
+  },
+  macquarie: {
+    name: "Macquarie Travelworld",
+    title: "Macquarie Travelworld: a corporate travel website for a long-established Fiji agency.",
+    intro:
+      "A website that puts corporate travel first, with dedicated pages for the visa, medical, group and car rental services around it.",
+    image: "/portfolio/portfolio-macquarie.jpg",
+    challenge:
+      "Macquarie Travelworld traces its history in Fiji to 1951 and focuses on corporate travel. Its website needed to introduce that experience, explain a broad set of travel services and give customers a clear way to reach the team.",
+    work: [
+      "Led the homepage with corporate travel management, supported by the agency’s history and experience.",
+      "Created dedicated pages for corporate travel, visa services, medical travel, group travel and Hertz car rental.",
+      "Set out the agency’s history, industry recognition and affiliations on an About page.",
+      "Made phone, email and office details easy to find throughout the site.",
+      "Built responsive layouts for phones, tablets and desktops, with a skip link and labelled page regions.",
+      "Added business details to the homepage in a structured format that search engines can read.",
+    ],
+    capabilities: [
+      "Travel-industry UX",
+      "Service & content architecture",
+      "Responsive website development",
+      "SEO foundations",
+    ],
+    relatedServices: [
+      { label: "Yavu — Websites & digital foundations", href: "/services/website-development" },
+    ],
+    outcome:
+      "A structured website that presents Macquarie Travelworld as a corporate travel specialist and gives each of its main services a page of its own.",
+    boundary:
+      "This case study covers the website’s structure, content and dated search results. It does not assess online form delivery or claim an increase in sales, enquiries or search rankings. Statements about the agency’s history come from its own website.",
+    seoTitle: "Macquarie Travelworld Website Case Study — Fiji",
+    seoDescription:
+      "How Tokani built a corporate travel website for Macquarie Travelworld in Fiji, with dedicated service pages and dated Google search results.",
+    dateModified: "2026-12-22T12:30:00+12:00",
+    url: "https://www.macquarietravelfiji.com/",
   },
 };

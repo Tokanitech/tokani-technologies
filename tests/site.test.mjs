@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const base=process.env.TEST_BASE_URL||'http://localhost:3000';
-const pages=['/','/services','/services/website-development','/services/guided-enquiries','/engineering-assurance','/services/crm-workflows','/services/custom-systems','/products','/products/logistics-fulfilment','/products/logistics-fulfilment/request-access','/our-work','/case-studies','/about','/contact','/privacy','/case-studies/unravel-viti','/case-studies/dfc','/case-studies/jad','/case-studies/tala-leka'];
+const pages=['/','/services','/services/website-development','/services/guided-enquiries','/engineering-assurance','/services/crm-workflows','/services/custom-systems','/products','/products/logistics-fulfilment','/products/logistics-fulfilment/request-access','/our-work','/case-studies','/about','/contact','/privacy','/case-studies/unravel-viti','/case-studies/dfc','/case-studies/jad','/case-studies/tala-leka','/case-studies/macquarie'];
 const results=new Map();
 for(const path of pages){test(`${path}: rendered content, metadata and valid internal links`,async()=>{const r=await fetch(base+path);assert.equal(r.status,200);const html=await r.text();results.set(path,html);assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);const canonical=html.match(/rel="canonical" href="([^"]+)"/);assert.ok(canonical);assert.equal(new URL(canonical[1]).href,new URL(path,"https://www.tokani.com.fj").href);assert.match(html,/<meta name="description" content="[^"]+"/);assert.match(html,/<title>[^<]+<\/title>/);assert.ok(!html.includes('name="robots" content="noindex'));assert.match(html,/application\/ld\+json/);assert.ok(!html.includes('Zoho'));for(const match of html.matchAll(/href="(\/[^"?#]*)(?:[^"#]*)(?:#[^"]*)?"/g)){const href=match[1];if(href.startsWith('/_next')||href.startsWith('/brand')||href.startsWith('/portfolio'))continue;assert.ok(pages.includes(href),`unexpected internal link ${href}`);}assert.ok(!html.includes('/_vercel/insights/script.js'));});}
 test('sitemap lists every intended public page exactly once',async()=>{const r=await fetch(base+'/sitemap.xml');assert.equal(r.status,200);const s=await r.text();const urls=[...s.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,pages.length);assert.equal(new Set(urls).size,pages.length);for(const p of pages)assert.ok(urls.includes('https://www.tokani.com.fj'+(p==='/'?'':p)));});
@@ -26,11 +26,11 @@ test('JAD case study credits the original build and shows current visual evidenc
 test('case-study hub and detail pages expose strong discovery signals',async()=>{
   const hub=await(await fetch(base+'/case-studies')).text();
   assert.match(hub,/Fiji businesses\. Real digital work\./);
-  for(const slug of ['unravel-viti','dfc','jad']){
+  for(const slug of ['unravel-viti','dfc','jad','macquarie']){
     assert.match(hub,new RegExp(`href="/case-studies/${slug}"`));
     const html=await(await fetch(base+`/case-studies/${slug}`)).text();
     assert.match(html,/Case study updated/);
-    const modified = slug === 'jad' ? '2026-10-06T18:49:00+12:00' : slug === 'unravel-viti' ? '2026-12-14T11:28:00+12:00' : '2026-09-27T11:00:00+12:00';
+    const modified = slug === 'jad' || slug === 'macquarie' ? '2026-12-22T12:30:00+12:00' : slug === 'unravel-viti' ? '2026-12-14T11:28:00+12:00' : '2026-09-27T11:00:00+12:00';
     assert.ok(html.includes(`"dateModified":"${modified}"`));
     assert.match(html,/"articleSection":"Client case studies"/);
     assert.match(html,/property="og:type" content="article"/);
@@ -40,9 +40,9 @@ test('case-study hub and detail pages expose strong discovery signals',async()=>
 
 test('JAD case-study metadata targets Fiji website and revamp intent',async()=>{
   const s=await(await fetch(base+'/case-studies/jad')).text();
-  assert.match(s,/<title>JAD Travel Website Build &amp; Revamp — Fiji \| Tokani Technologies<\/title>/);
+  assert.match(s,/<title>JAD Travel Website &amp; SEO Case Study — Fiji \| Tokani Technologies<\/title>/);
   assert.match(s,/JAD Travel website: from original build to second-generation revamp\./);
-  assert.match(s,/>6 October 2026<\/time>/);
+  assert.match(s,/>22 December 2026<\/time>/);
   assert.match(s,/long-established Suva travel agency/);
   assert.match(s,/Fiji corporate travel/);
   assert.match(s,/structured data and route-specific search metadata/);
@@ -323,5 +323,53 @@ test('no public page describes a product or project by its development stage', a
   for (const path of pages) {
     const html = (await (await fetch(base + path)).text()).replace(/<!-- -->/g, '');
     for (const pattern of [stages, launchClaims]) assert.equal(html.match(pattern)?.[0], undefined, path);
+  }
+});
+
+test('verified search results appear with their date and lead to the right case study', async () => {
+  const work = await (await fetch(base + '/our-work')).text();
+  for (const [slug, name, ref] of [['jad', 'JAD Travel', 'E01'], ['macquarie', 'Macquarie Travelworld', 'E06']]) {
+    const card = work.split('<article').find(part => part.includes(`href="/case-studies/${slug}"`));
+    assert.ok(card, slug);
+    assert.equal((card.match(/data-search-badge=/g) || []).length, 1, slug);
+    assert.ok(card.includes(`data-search-badge="${ref}"`), slug);
+    assert.match(card, /aria-label="Read the case study: [^"]*Google page 1 for “Corporate travel management Fiji”[^"]*December 2026"/);
+    assert.equal((card.match(/<a[\s>]/g) || []).length, 1, `${slug} card must stay a single link`);
+
+    const study = await (await fetch(`${base}/case-studies/${slug}`)).text();
+    assert.equal((study.match(new RegExp(`data-search-badge="[^"]+"[^>]*href="/case-studies/${slug}#search-visibility"|href="/case-studies/${slug}#search-visibility"[^>]*data-search-badge="[^"]+"`, 'g')) || []).length, 2, slug);
+    assert.equal((study.match(/id="search-visibility"/g) || []).length, 1);
+    assert.match(study, /<time dateTime="2026-12-22">22 December 2026<\/time>/);
+    assert.match(study, /How this was measured/);
+    assert.match(study, /Rankings may vary by location, device and search conditions\./);
+    assert.ok(study.replace(/<!-- -->/g, '').includes(`${name} named, with a link to its website, in 4 of 4 checks`));
+  }
+});
+
+test('search results stay with the client they belong to and unapproved claims are absent', async () => {
+  const text = async path => (await (await fetch(base + path)).text()).replace(/<!-- -->/g, '');
+  const jad = await text('/case-studies/jad');
+  const macquarie = await text('/case-studies/macquarie');
+  assert.match(jad, /at positions 7, 7, 7 and 8/);
+  assert.match(macquarie, /at positions 3, 6, 6 and 6/);
+  for (const ref of ['E06', 'E07']) assert.ok(!jad.includes(`data-search-badge="${ref}"`));
+  for (const ref of ['E01', 'E02']) assert.ok(!macquarie.includes(`data-search-badge="${ref}"`));
+  for (const path of ['/', '/our-work', '/case-studies/jad', '/case-studies/macquarie']) {
+    assert.doesNotMatch(await text(path), /“Corporate travel Fiji”|Top 3 organic|Google (?:partner|certified|approved)/i, path);
+  }
+  for (const path of ['/case-studies/dfc', '/case-studies/unravel-viti', '/case-studies/tala-leka', '/case-studies', '/services']) {
+    assert.ok(!(await text(path)).includes('data-search-badge'), path);
+  }
+});
+
+test('case-study structured data is valid and makes no rating or award claim', async () => {
+  for (const slug of ['jad', 'macquarie']) {
+    const html = await (await fetch(`${base}/case-studies/${slug}`)).text();
+    const data = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).flat();
+    const article = data.find(item => item['@type'] === 'Article');
+    assert.equal(article?.url, `https://www.tokani.com.fj/case-studies/${slug}`);
+    assert.ok(article.headline && article.description && article.image && article.dateModified);
+    assert.ok(data.some(item => item['@type'] === 'BreadcrumbList'));
+    assert.doesNotMatch(JSON.stringify(data), /aggregateRating|"Review"|"award"/);
   }
 });

@@ -3,6 +3,8 @@ import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr/CheckCircle";
 import Link from "next/link";
 import { ProjectImage } from "./ui";
 import { projects } from "../lib/content";
+import { clientSearchVisibility, searchVisibilitySummary } from "../lib/search-visibility";
+import { SearchVisibilityBadge } from "./search-visibility";
 export default function ProjectCard({
   project,
   showHighlights = false,
@@ -10,13 +12,14 @@ export default function ProjectCard({
   project: (typeof projects)[number];
   showHighlights?: boolean;
 }) {
+  const result = showHighlights ? clientSearchVisibility(project.slug)[0] : undefined;
   return (
-    <article className="project-card">
+    <article className={`project-card${result ? " has-search-badge" : ""}`}>
       <Link
         href={project.href}
         target={project.external ? "_blank" : undefined}
         rel={project.external ? "noreferrer" : undefined}
-        aria-label={`${project.label}: ${project.name}${project.external ? " (opens in a new tab)" : ""}`}
+        aria-label={`${project.label}: ${project.name}${project.external ? " (opens in a new tab)" : ""}${result ? `. ${searchVisibilitySummary(result)}` : ""}`}
       >
         <ProjectImage
           src={project.image}
@@ -26,6 +29,7 @@ export default function ProjectCard({
           <span className="eyebrow">{project.category}</span>
         </div>
         <h3>{project.name}</h3>
+        {result && <SearchVisibilityBadge record={result} />}
         <p>{project.description}</p>
         {showHighlights && (
           <ul className="project-highlights" role="list">

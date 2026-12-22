@@ -3,6 +3,9 @@ import { Breadcrumbs, Cta, PageIntro } from "../components/ui";
 import ProjectCard from "../components/project-card";
 import { projects } from "../lib/content";
 import { pageMetadata } from "../lib/seo";
+// Rebuilt daily so search results past their review date are relabelled without a deployment.
+export const revalidate = 86400;
+
 export const metadata = pageMetadata(
   "Our Work — Fiji Websites & Digital Products",
   "Explore Tokani’s custom business systems, client websites and integrations, and public tools. Start with JAD Travel, DFC and Unravel Viti.",

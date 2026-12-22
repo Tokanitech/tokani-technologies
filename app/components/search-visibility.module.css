@@ -1,0 +1,45 @@
+/* Built from spans so a badge is also valid inside the portfolio card link. */
+.badge { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; width: fit-content; max-width: 100%; padding: 12px 18px 12px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--text); }
+.icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 4px; background: #ecf5f8; color: var(--blue); }
+.text { display: block; min-width: 0; overflow-wrap: anywhere; }
+.title { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--black); }
+.detail { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; }
+.date { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--brown); }
+.link { transition: border-color 180ms; }
+.link:hover { border-color: var(--blue); }
+.link:hover .title { color: var(--blue); }
+.badges { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.badges > li { max-width: 100%; }
+
+.section { padding-block: 64px 72px; }
+.section > h2 { max-width: 20ch; margin-bottom: 20px; scroll-margin-top: 115px; text-wrap: balance; }
+.block { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1.2fr); gap: 16px 48px; margin-top: 44px; }
+.block h3 { text-wrap: balance; }
+.items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; margin: 0; }
+.items dt { font-weight: 600; color: var(--black); }
+.items dd { margin: 4px 0 0; font-size: 15px; }
+
+.panel { margin-top: 48px; padding: 32px; border: 1px solid var(--line); border-radius: 6px; }
+.panel h3 { margin-bottom: 8px; }
+.results { margin: 20px 0 0; }
+.results > div { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1.2fr); gap: 4px 48px; padding: 14px 0; border-top: 1px solid var(--line); }
+.results dt { font-weight: 600; color: var(--black); }
+.results dd { margin: 0; overflow-wrap: anywhere; }
+.results dd a { text-decoration: underline; text-underline-offset: 4px; }
+.results dd a:hover { color: var(--blue); }
+.results ul { margin: 0; padding: 0; list-style: none; }
+.panel details { border-block: 1px solid var(--line); }
+.panel summary { padding: 14px 0; font-weight: 600; color: var(--black); cursor: pointer; }
+.panel summary::marker { color: var(--blue); }
+.panel summary:hover { color: var(--blue); }
+.panel details ul { margin: 0; padding: 0 0 18px 20px; }
+.panel details li + li { margin-top: 8px; }
+.disclosure { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .section { padding-block: 40px 48px; }
+  .block { grid-template-columns: 1fr; margin-top: 36px; }
+  .items { grid-template-columns: 1fr; gap: 18px; }
+  .panel { padding: 22px 20px; margin-top: 36px; }
+  .results > div { grid-template-columns: 1fr; }
+}

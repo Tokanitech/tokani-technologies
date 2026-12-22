@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "../lib/content";
+import { clientSearchVisibility, searchVisibilityAnchor, searchVisibilitySummary } from "../lib/search-visibility";
 import styles from "../home.module.css";
 
 // Wording follows the published case studies. Benefits describe what the work
-// was designed to do; no measured customer outcome is claimed.
+// was designed to do; no measured customer outcome is claimed. A dated search result
+// appears only when it is verified and approved in app/lib/search-visibility.ts.
 const featured = [
   {
     slug: "tala-leka",
@@ -46,6 +48,7 @@ export default function ClientWork() {
       <div className={styles.work} id="case-studies">
         {featured.map((item) => {
           const project = find(item.slug);
+          const [result] = clientSearchVisibility(item.slug);
           return (
             <article key={item.slug} className={styles.project}>
               <div className={styles.projectImage}>
@@ -63,7 +66,10 @@ export default function ClientWork() {
               <dl>
                 <div><dt>The problem</dt><dd>{item.problem}</dd></div>
                 <div><dt>What we developed</dt><dd>{item.developed}</dd></div>
-                <div><dt>The benefit</dt><dd>{item.benefit}</dd></div>
+                <div><dt>The benefit</dt><dd>
+                  {item.benefit}
+                  {result && <Link className={styles.searchResult} href={`${result.caseStudy}#${searchVisibilityAnchor}`}>{searchVisibilitySummary(result)}</Link>}
+                </dd></div>
               </dl>
               <Link className="text-link" href={project.href}>
                 Read the case study <span className="sr-only">for {project.name}</span>→

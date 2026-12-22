@@ -7,6 +7,9 @@ import { Cta } from "./components/ui";
 import { pageMetadata } from "./lib/seo";
 import styles from "./home.module.css";
 
+// Rebuilt daily so search results past their review date are relabelled without a deployment.
+export const revalidate = 86400;
+
 export const metadata = pageMetadata(
   "Websites & Business Systems in Fiji",
   "Tokani Technologies understands your business before designing websites, CRM workflows and custom systems in Fiji. Explore our business software, approach and real client projects.",

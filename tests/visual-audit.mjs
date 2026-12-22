@@ -5,7 +5,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { auditGuidedDemo } from "./guided-demo-journey.mjs";
 
 const base=process.env.TEST_BASE_URL||"http://127.0.0.1:3000";
-const routes=["/","/services","/services/website-development","/services/guided-enquiries","/engineering-assurance","/services/crm-workflows","/services/custom-systems","/products","/products/logistics-fulfilment","/products/logistics-fulfilment/request-access","/our-work","/case-studies","/about","/contact","/privacy","/case-studies/unravel-viti","/case-studies/dfc","/case-studies/jad","/case-studies/tala-leka"];
+const routes=["/","/services","/services/website-development","/services/guided-enquiries","/engineering-assurance","/services/crm-workflows","/services/custom-systems","/products","/products/logistics-fulfilment","/products/logistics-fulfilment/request-access","/our-work","/case-studies","/about","/contact","/privacy","/case-studies/unravel-viti","/case-studies/dfc","/case-studies/jad","/case-studies/tala-leka","/case-studies/macquarie"];
 const failures=[]; let scanned=0;
 const diagnostics=[];
 const navigation=[];

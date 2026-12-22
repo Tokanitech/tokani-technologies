@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/contact.test.ts tests/guided-enquiry-demo.test.ts",
+    "test": "node --experimental-strip-types --test tests/contact.test.ts tests/guided-enquiry-demo.test.ts tests/search-visibility.test.ts",
     "test:site": "node --test tests/site.test.mjs"
   },
   "dependencies": {

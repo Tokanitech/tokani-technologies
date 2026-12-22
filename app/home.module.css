@@ -47,6 +47,8 @@
 .project dl > div { margin-top: 16px; }
 .project dt { font-size: 13px; font-weight: 600; color: var(--black); }
 .project dd { margin: 2px 0 0; font-size: 15px; line-height: 1.55; }
+.searchResult { display: block; margin-top: 8px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.searchResult:hover { color: var(--blue); }
 .project > a { justify-self: start; margin-top: 22px; }
 .moreWork { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px 40px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 .moreWork h3 { font-size: 16px; letter-spacing: -.01em; }

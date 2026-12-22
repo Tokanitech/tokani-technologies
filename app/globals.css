@@ -1574,6 +1574,9 @@ a:hover {
 .project-editorial .project-card .text-link { justify-self: start; align-self: start; }
 .work-category .project-card > a { grid-template-rows: repeat(4, auto) 1fr; }
 .work-category .project-card > a > .project-image { grid-row: 1 / span 5; }
+.work-category .has-search-badge > a { grid-template-rows: repeat(5, auto) 1fr; }
+.work-category .has-search-badge > a > .project-image { grid-row: 1 / span 6; }
+.work-category .has-search-badge > a > [data-search-badge] { margin-block: 6px; }
 .project-highlights {
   margin: 0;
   padding-left: 1.15em;

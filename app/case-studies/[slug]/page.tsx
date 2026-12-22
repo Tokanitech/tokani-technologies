@@ -10,11 +10,15 @@ import {
   ProjectImage,
 } from "../../components/ui";
 import { caseStudies, projects } from "../../lib/content";
+import { SearchVisibilityBadges, SearchVisibilitySection } from "../../components/search-visibility";
+import { clientSearchVisibility, searchVisibilityAnchor } from "../../lib/search-visibility";
 import { jadComparisons } from "../../lib/jad-comparisons";
 import { jadConnectedForms, jadTechnologies } from "../../lib/jad-implementation";
 import { pageMetadata, siteUrl } from "../../lib/seo";
 
 export const dynamicParams = false;
+// Rebuilt daily so search results past their review date are relabelled without a deployment.
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return Object.keys(caseStudies).map((slug) => ({ slug }));
@@ -78,6 +82,7 @@ export default async function CaseStudy({
         <p className="case-updated">
           Case study updated <time dateTime={p.dateModified}>{updatedLabel}</time>
         </p>
+        <SearchVisibilityBadges client={slug} />
       </PageIntro>
 
       {slug === "jad" && (
@@ -91,6 +96,7 @@ export default async function CaseStudy({
             and makes customer enquiry pathways clearer.
           </p>
           <nav className="case-section-links" aria-label="JAD case study sections">
+            {clientSearchVisibility(slug).length > 0 && <a href={`#${searchVisibilityAnchor}`}>Search visibility</a>}
             {jadComparisons.map((comparison) => (
               <a key={comparison.slug} href={`#jad-${comparison.slug}-heading`}>{comparison.name}</a>
             ))}
@@ -121,6 +127,8 @@ export default async function CaseStudy({
             builds on Tokani’s original custom website rather than replacing a
             third-party or inherited site.
           </p>
+
+          <SearchVisibilitySection client={slug} name={p.name} />
 
           <section className="wrap section compact-top jad-implementation" aria-labelledby="jad-enquiries-heading">
             <p className="eyebrow">Beyond the redesign</p>
@@ -273,6 +281,8 @@ export default async function CaseStudy({
           </section>
         </>
       )}
+
+      {slug !== "jad" && <SearchVisibilitySection client={slug} name={p.name} />}
 
       {slug === "unravel-viti" && (
         <figure className="wrap case-screenshot">

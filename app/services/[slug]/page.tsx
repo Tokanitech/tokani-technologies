@@ -3,6 +3,22 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs, Cta, JsonLd, PageIntro } from "../../components/ui";
 import { caseStudies, services } from "../../lib/content";
 import { pageMetadata, siteUrl } from "../../lib/seo";
+
+const guidedEnquiries = {
+  "website-development": {
+    title: "Make your website more useful to customers.",
+    text: "Relevant enquiry questions help customers explain what they need. Custom guided enquiries and ongoing maintenance are quoted separately from the foundation package.",
+  },
+  "crm-workflows": {
+    title: "Connect customer enquiries to follow-up.",
+    text: "Guided enquiries can feed the follow-up process we agree with your team, so each request arrives with the details staff need.",
+  },
+  "custom-systems": {
+    title: "Design enquiry and quotation around your process.",
+    text: "For complex requirements, guided enquiries can be designed to route requests and support how your team prepares quotations.",
+  },
+} as const;
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -84,7 +100,14 @@ export default async function Service({
             months; renewals are quoted separately.
           </p>
         </div>
-        {slug === "website-development" && <div className="notice"><h3>Turn visitors into meaningful business enquiries.</h3><p>Service-specific guided questions, structured business notifications, branded acknowledgements and aggregate enquiry analytics can be added to your website. We can also agree secure development, testing and ongoing technical support appropriate to the project.</p><p>Advanced functionality and maintenance are quoted separately from the foundation package.</p><Link className="text-link" href="/services/guided-enquiries">Explore the enquiry solution and demonstration →</Link><br/><Link className="text-link" href="/engineering-assurance">Engineering &amp; Assurance →</Link></div>}
+        <div className="notice">
+          <h3>{guidedEnquiries[s.slug].title}</h3>
+          <p>{guidedEnquiries[s.slug].text}</p>
+          <Link className="text-link" href="/services/guided-enquiries">See how guided enquiries work →</Link>
+          {slug === "website-development" && (
+            <><br /><Link className="text-link" href="/engineering-assurance">Engineering &amp; Assurance →</Link></>
+          )}
+        </div>
         {relatedCaseSlugs.length > 0 ? (
           <div className="service-case-links">
             <p className="eyebrow">Related case studies</p>

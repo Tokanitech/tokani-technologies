@@ -79,7 +79,7 @@ export default function LogisticsFulfilment() {
         <Breadcrumbs items={[{ label: "Products", href: "/products" }, { label: "MaiDelivery", href: path }]} />
       </div>
       <PageIntro
-        eyebrow="MaiDelivery · Delivery & fulfilment"
+        eyebrow="MaiDelivery by Tokani Technologies"
         title="MaiDelivery — Goods & fulfilment management"
         description="Delivery management software designed for courier and logistics operators, bringing order intake, dispatch, proof of delivery and reporting into one workflow."
         className={styles.intro}

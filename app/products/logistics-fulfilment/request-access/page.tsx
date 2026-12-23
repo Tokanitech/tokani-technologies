@@ -21,7 +21,7 @@ export default function SimulatorEnquiry() {
         ]} />
       </div>
       <PageIntro
-        eyebrow="MaiDelivery · Logistics & fulfilment"
+        eyebrow="MaiDelivery by Tokani Technologies"
         title="Request Simulator access"
         description="Tell us about your company and what you’d like to try. You can request access for your team, arrange a walkthrough or ask about the system."
       >

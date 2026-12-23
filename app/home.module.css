@@ -22,11 +22,11 @@
 .journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 0 44px; padding: 0; list-style: none; }
 .journey li { --accent: #111; position: relative; padding: 32px 20px 0 0; }
 .journey li[data-tone="brown"], .pathway[data-tone="brown"] { --accent: #8b5e34; }
-.journey li[data-tone="blue"], .pathway[data-tone="blue"] { --accent: #1782c6; }
+.journey li[data-tone="blue"], .pathway[data-tone="blue"] { --accent: var(--sky); }
 .journey li::before { content: ""; position: absolute; top: 13px; left: 0; right: 0; height: 2px; background: var(--accent); }
 .journey li:last-child::before { right: 20px; }
 .stepNumber { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--accent); border-radius: 50%; background: #fff; color: var(--accent); font-size: 14px; font-weight: 700; line-height: 1; }
-.journey li[data-tone="blue"] .stepNumber { color: #126fa9; }
+.journey li[data-tone="blue"] .stepNumber { color: var(--black); }
 .journey h3 { margin-top: 10px; font-size: 17px; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
 .journey p { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 
@@ -59,7 +59,7 @@
 .project dt { font-size: 13px; font-weight: 600; color: var(--black); }
 .project dd { margin: 2px 0 0; font-size: 15px; line-height: 1.55; }
 .searchResult { display: block; margin-top: 8px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
-.searchResult:hover { color: var(--blue); }
+.searchResult:hover { color: var(--brown); }
 .project > a { justify-self: start; margin-top: 22px; }
 .moreWork { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px 40px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 .moreWork h3 { font-size: 16px; letter-spacing: -.01em; }
@@ -67,11 +67,13 @@
 .moreWork li a { display: block; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .moreWork li span { font-size: 13px; color: var(--muted); }
 
-.why { background: #ecf5f8; padding-block: 80px; }
+/* Charcoal and black only on Warm Sand: muted grey and brown are too faint on it. */
+.why { background: var(--sand); padding-block: 80px; }
+.why .sectionIntro p, .why p, .why :global(.eyebrow) { color: var(--black); }
 .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
 .principles h3 { font-size: 21px; }
 .principles p { margin-top: 8px; font-size: 15px; }
-.proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 40px; padding-top: 32px; border-top: 1px solid #bcd6e0; }
+.proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--brown); }
 .proof h3 { font-size: 18px; }
 .proof p { margin-block: 8px 12px; font-size: 15px; }
 

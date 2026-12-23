@@ -7,7 +7,7 @@ const replyTo = "askme@tokani.com.fj";
 const websiteUrl = "https://www.tokani.com.fj";
 const phone = { href: "+6799021622", label: "+679 902 1622" };
 const enquiriesTeam = "Tokani Enquiries Team";
-const companyName = "Tokani Technologies Pte Ltd";
+const companyName = "Tokani Technologies Pte Limited";
 
 function clean(value: unknown, maximum = 2000) {
   return String(value ?? "")

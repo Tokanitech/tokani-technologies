@@ -64,7 +64,7 @@ export default function RootLayout({
             "@id": `${siteUrl}/#organisation`,
             name: "Tokani Technologies",
             url: siteUrl,
-            logo: `${siteUrl}/brand/tokani-logo-transparent.webp`,
+            logo: `${siteUrl}/brand/tokani-logo-approved.webp`,
             email: "askme@tokani.com.fj",
             telephone: "+6799021622",
             areaServed: { "@type": "Country", name: "Fiji" },

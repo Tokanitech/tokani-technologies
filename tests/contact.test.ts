@@ -244,7 +244,7 @@ test("Simulator enquiries record applicant details and send a specific acknowled
   assert.match(String(sent[1].html), /href="tel:\+6799021622"/);
   for (const format of ["html", "text"]) {
     assert.match(String(sent[1][format]), /Tokani Enquiries Team/);
-    assert.match(String(sent[1][format]), /Tokani Technologies Pte Ltd/);
+    assert.match(String(sent[1][format]), /Tokani Technologies Pte Limited/);
     assert.match(String(sent[1][format]), /Your friend in technology\./);
     assert.match(String(sent[1][format]), /https:\/\/www\.tokani\.com\.fj/);
   }

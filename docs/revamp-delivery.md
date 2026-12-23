@@ -4,6 +4,7 @@
 
 - Inspected production and GitHub main: `62082f8bce3b5b2d472c72ee0ed6351917b70e88`.
 - Brand: supplied Tokani Brand Guidelines v1.1 and Our Story. Retain approved logo, Inter, white/black, brown and Fiji blue. Darkened action blue is used for readable white button text.
+- Brand update, 23 December 2026: Brand & Document Standards v2.0 replaces v1.1. The site uses the approved v2.0 logo at 160px or wider, and main buttons are black on Fiji Sky Blue. This replaces the darkened action blue on buttons; links and small labels still use it.
 - Baseline: two sitemap URLs, no homepage canonical, desktop homepage measured at 14,759px at 1363px viewport, header navigation hidden below 880px without replacement.
 - Vatudei evidence: `Tokanitech/vatudei-website-build`, main `3ace9585e98b3d0dd7446a4b298ce97203921a68`, `src/App.jsx`, `src/data.js`, README. Public build inspected at https://vatudei-website-build.vercel.app. Screenshot captured 19 September 2026.
 - Vatudei has a service-navigation interface and appointment placeholders. User's later decision is enquiry-only, appointment scheduling deferred. Portfolio accurately labels it in development. No changes were made to Vatudei's own repository.

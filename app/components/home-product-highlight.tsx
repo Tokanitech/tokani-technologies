@@ -13,7 +13,7 @@ export default function HomeProductHighlight() {
     <section className={styles.band} id="platforms" aria-labelledby="home-products-heading">
       <div className="wrap">
         <div className={home.sectionIntro}>
-          <h2 id="home-products-heading">Mai: software for everyday operations.</h2>
+          <h2 id="home-products-heading">Mai by Tokani Technologies: software for everyday operations.</h2>
           <p>Each product is designed around one everyday problem and to be licensed on its own. Start with the one your business needs. The label on each one shows how far along it is.</p>
         </div>
         <div className={styles.family}>

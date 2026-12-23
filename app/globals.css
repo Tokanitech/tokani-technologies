@@ -2,7 +2,7 @@
   --black: #111;
   --text: #2b2b2b;
   --muted: #5b6268;
-  --blue: #126fa9;
+  --blue: #1782c6;
   --sky: #4db6e2;
   --brown: #8b5e34;
   --sand: #d9b493;
@@ -59,7 +59,7 @@ h3,
 h4 {
   color: var(--black);
   line-height: 1.12;
-  font-weight: 600;
+  font-weight: 700;
 }
 h1 {
   font-size: clamp(40px, 5.6vw, 76px);
@@ -97,7 +97,7 @@ summary:focus-visible {
   outline-offset: 5px;
 }
 a:hover {
-  color: var(--blue);
+  color: var(--brown);
 }
 
 .service-card .service-kind {
@@ -107,7 +107,7 @@ a:hover {
 }
 .form-guidance, .form-field-note {
   font-size: 13px;
-  color: #555;
+  color: var(--muted);
   line-height: 1.5;
 }
 .form-field-note { display: block; margin-top: 6px; font-weight: 400; }
@@ -143,7 +143,7 @@ a:hover {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--brown);
   margin-bottom: 20px;
   line-height: 1.6;
 }
@@ -183,8 +183,8 @@ a:hover {
   border-color: #fff;
 }
 .button-white:hover {
-  background: #e7f5fb;
-  border-color: #e7f5fb;
+  background: var(--mist);
+  border-color: var(--mist);
   color: #111;
 }
 .text-link {
@@ -418,7 +418,7 @@ a:hover {
   border: 1px solid #c8cdcb;
   border-radius: 2px;
   padding: 5px 8px;
-  color: #48544f;
+  color: var(--muted);
   background: #fff;
   text-transform: uppercase;
   letter-spacing: 0.035em;
@@ -549,7 +549,7 @@ a:hover {
 }
 .breadcrumbs > span > span[aria-hidden] {
   margin-inline: 10px;
-  color: #8b8f91;
+  color: var(--muted);
 }
 .page-intro {
   padding-block: 60px 54px;
@@ -615,7 +615,7 @@ a:hover {
 .notice {
   padding: 28px 32px;
   border-left: 3px solid var(--brown);
-  background: #f8f5f1;
+  background: var(--mist);
   margin-top: 36px;
 }
 .notice h3 {
@@ -625,7 +625,7 @@ a:hover {
 .notice p {
   font-size: 14px;
   max-width: 90ch;
-  color: #55504b;
+  color: var(--muted);
 }
 .notice .text-link {
   margin-top: 18px;
@@ -697,7 +697,7 @@ a:hover {
 }
 .workflow-visual span {
   font-size: 11px;
-  color: #b9dce8;
+  color: var(--mist);
 }
 .workflow-visual small {
   font-size: 11px;
@@ -707,7 +707,7 @@ a:hover {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 80px;
-  background: #f5f0e9;
+  background: var(--mist);
   padding: 45px;
   margin-block: 65px;
 }
@@ -789,12 +789,12 @@ a:hover {
   font-size: 20px;
 }
 .contact-form {
-  background: #f5f5f3;
+  background: var(--mist);
   padding: 30px;
   display: grid;
   gap: 21px;
   align-self: start;
-  border: 1px solid #e5e5e1;
+  border: 1px solid var(--line);
 }
 .form-row {
   grid-template-rows: auto auto auto;
@@ -872,7 +872,7 @@ a:hover {
   font-size: 14px;
   padding: 15px;
   border-left: 3px solid var(--blue);
-  background: #e3f0f7;
+  background: var(--mist);
 }
 .form-status strong {
   display: block;
@@ -998,8 +998,10 @@ a:hover {
   .mobile-contact {
     display: inline-block;
     font-size: 13px;
-    color: var(--blue);
+    color: var(--black);
     font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .main-nav {
     display: none;
@@ -1296,7 +1298,7 @@ a:hover {
 .case-screenshot { margin-block: 32px; }
 .screenshot-frame { padding: 12px; background: var(--mist); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 4px 16px #00000008; }
 .case-screenshot img { display: block; width: 100%; height: auto; }
-.case-screenshot figcaption { margin-top: 12px; font-size: 14px; color: #555; }
+.case-screenshot figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
 .case-hero-caption {
   margin-top: 14px;
@@ -1305,7 +1307,7 @@ a:hover {
   color: var(--muted);
 }
 .case-hero-caption strong {
-  color: #222;
+  color: var(--black);
 }
 .jad-comparisons { margin-block: 64px; }
 .jad-evidence-note { font-size: 14px; line-height: 1.7; }
@@ -1352,8 +1354,8 @@ a:hover {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #f2f3f2;
-  border: 1px solid #e1e4e2;
+  background: var(--mist);
+  border: 1px solid var(--line);
 }
 .case-photo-frame {
   border-radius: 4px;
@@ -1376,7 +1378,7 @@ a:hover {
 .case-photo-card figcaption strong {
   display: block;
   margin-bottom: 3px;
-  color: #222;
+  color: var(--black);
 }
 
 
@@ -1393,7 +1395,7 @@ a:hover {
   display: block;
   padding: 15px 17px;
   border: 1px solid var(--line);
-  background: #fafafa;
+  background: var(--mist);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.45;
@@ -1538,7 +1540,7 @@ a:hover {
 @media (prefers-reduced-motion: no-preference) {
   .showcase-enter { animation: showcase-enter 200ms ease-out; }
   .service-card, .project-card .project-image { transition: border-color 180ms, box-shadow 180ms; }
-  .service-card:focus-within, .service-card:hover, .project-card:focus-within .project-image, .project-card:hover .project-image { border-color: #acb9bd; box-shadow: 0 8px 24px #182e3810; }
+  .service-card:focus-within, .service-card:hover, .project-card:focus-within .project-image, .project-card:hover .project-image { border-color: var(--sand); box-shadow: 0 8px 24px #00000010; }
 }
 @media (max-width: 480px) {
   .product-preview { padding: 20px; }
@@ -1624,11 +1626,11 @@ a:hover {
 .product-steps { position: relative; gap: 16px; }
 .product-steps::before { content: ""; position: absolute; top: 18px; bottom: 18px; left: 17px; border-left: 2px dashed var(--sky); }
 .product-steps li { position: relative; border: 0; background: transparent; padding: 0; border-radius: 0; font-weight: 600; }
-.product-steps li > span { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: white; border: 2px solid var(--blue); color: var(--blue); }
+.product-steps li > span { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: white; border: 2px solid var(--blue); color: var(--black); }
 .workflow-visual { background: transparent; border: 0; padding: 20px 0; color: var(--text); }
-.workflow-visual .eyebrow { color: var(--blue); }
+.workflow-visual .eyebrow { color: var(--brown); }
 .workflow-visual > div { border: 0; padding: 10px 0; gap: 14px; }
-.workflow-visual > div > span { display: grid; place-items: center; border: 2px solid var(--blue); color: var(--blue); width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; }
+.workflow-visual > div > span { display: grid; place-items: center; border: 2px solid var(--blue); color: var(--black); width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; }
 .workflow-visual small { color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   .product-steps li { animation: showcase-enter .35s ease both; }
@@ -1651,7 +1653,7 @@ a:hover {
 .connected-options { display: flex; flex-wrap: wrap; gap: 8px 18px; border-bottom: 1px solid var(--line); padding: 0 0 12px; }
 .connected-options button { background: transparent; color: var(--text); border: 0; border-bottom: 2px solid transparent; padding: 8px 2px; min-height: 44px; font-size: 13px; font-weight: 600; text-align: left; }
 .connected-options button span { color: var(--brown); margin-right: 4px; }
-.connected-options button[aria-pressed="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+.connected-options button[aria-pressed="true"] { color: var(--black); border-bottom-color: var(--blue); }
 .connected-readout { padding: 20px 0 0; min-height: 105px; }
 .connected-readout strong { font-size: 20px; color: var(--black); }
 .connected-readout p { margin-top: 6px; color: var(--muted); font-size: 14px; }
@@ -1663,7 +1665,7 @@ a:hover {
 .product-orbit .connected-story { margin: 16px 0 0; padding: 0; }
 .product-orbit .connected-art { width: min(100%, 310px); }
 .product-feature { padding-bottom: 78px; margin-bottom: 78px; }
-.product-feature .project-image { border: 0; padding: 0; border-radius: 18px; overflow: hidden; background: transparent; box-shadow: 0 12px 30px #10282e12; }
+.product-feature .project-image { border: 0; padding: 0; border-radius: 18px; overflow: hidden; background: transparent; box-shadow: 0 12px 30px #00000012; }
 .product-showcase { display: block; }
 .logistics-overview { display: grid; gap: 24px; }
 .logistics-overview .two-col { margin-top: 0; }
@@ -1692,7 +1694,7 @@ a:hover {
 .service-delivery-story { position: relative; display: block; margin-top: 52px; }
 .service-delivery-story::before { content: ""; position: absolute; top: 28px; bottom: 28px; left: 24px; border-left: 2px dashed var(--sky); }
 .service-delivery-story article { background: transparent; padding: 18px 0 26px 76px; position: relative; }
-.service-delivery-story .step-number { position: absolute; left: 0; top: 15px; width: 50px; height: 50px; display: grid; place-items: center; border: 2px solid var(--blue); border-radius: 50%; background: white; margin: 0; color: var(--blue); }
+.service-delivery-story .step-number { position: absolute; left: 0; top: 15px; width: 50px; height: 50px; display: grid; place-items: center; border: 2px solid var(--blue); border-radius: 50%; background: white; margin: 0; color: var(--black); }
 .service-delivery-story h3 { margin-bottom: 8px; }
 .founder-card { background: transparent; border: 0; border-left: 4px solid var(--brown); padding: 24px 0 24px 30px; }
 .process-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 28px; padding: 0; }
@@ -1702,7 +1704,7 @@ a:hover {
 .values-grid article { background: transparent; border: 0; border-top: 1px solid var(--line); padding: 24px 0; }
 .values-grid h3 { font-size: clamp(24px,3vw,36px); }
 .work-category-links a,.case-section-links a { border: 0; border-bottom: 1px solid var(--line); background: transparent; padding-inline: 0; margin-right: 16px; }
-.case-hero .project-image { border: 0; padding: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 30px #10282e12; }
+.case-hero .project-image { border: 0; padding: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 30px #00000012; }
 .editorial-capabilities { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .editorial-capabilities span { background: transparent; border: 0; padding: 6px 0; font-weight: 600; }
 .editorial-capabilities span::before { content: "•"; color: var(--brown); margin-right: 8px; }
@@ -1742,14 +1744,14 @@ a:hover {
 
 /* Tokani icon system — approved brand palette, no external icon requests. */
 .tokani-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
-.tokani-icon--blue { color: #126fa9; }
+.tokani-icon--blue { color: var(--blue); }
 .tokani-icon--brown { color: var(--brown); }
 .tokani-icon--black { color: var(--black); }
 .tokani-icon--light { color: white; }
-.tokani-icon--tile, .tokani-icon--large { display: block; border-radius: 12px; padding: 9px; background: #e8f4fa; }
+.tokani-icon--tile, .tokani-icon--large { display: block; border-radius: 12px; padding: 9px; background: var(--mist); }
 .tokani-icon--large { padding: 10px; border-radius: 14px; }
-.tokani-icon--tile.tokani-icon--brown, .tokani-icon--large.tokani-icon--brown { background: #f3e9df; }
-.tokani-icon--tile.tokani-icon--black, .tokani-icon--large.tokani-icon--black { background: #eee; }
+.tokani-icon--tile.tokani-icon--brown, .tokani-icon--large.tokani-icon--brown { background: var(--mist); }
+.tokani-icon--tile.tokani-icon--black, .tokani-icon--large.tokani-icon--black { background: var(--mist); }
 .tokani-icon--tile.tokani-icon--light, .tokani-icon--large.tokani-icon--light { background: rgba(255,255,255,.12); }
 .service-stage-title { display: flex; align-items: center; gap: 8px; }
 .contact-options a > span, .contact-form .form-label { display: flex; align-items: center; gap: 8px; }
@@ -1764,7 +1766,7 @@ a:hover {
 
 /* Case study summary: what was needed, what we did and what can be shown. */
 .case-glance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 28px 0 0; }
-.case-glance > div { padding-block: 16px; border-top: 1px solid #cfd3d1; }
+.case-glance > div { padding-block: 16px; border-top: 1px solid var(--line); }
 .case-glance > div:last-child { grid-column: 1 / -1; }
 .case-glance dt { font-size: 14px; font-weight: 700; color: var(--black); }
 .case-glance dd { margin: 4px 0 0; line-height: 1.6; }

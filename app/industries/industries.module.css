@@ -11,9 +11,9 @@
 /* Enlarged slightly so the scrollbar captured in the screenshots is cropped off. */
 .image img { object-fit: cover; object-position: left top; transform: scale(1.016); transform-origin: left top; }
 .figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
-.band { background: #ecf5f8; }
+.band { background: var(--mist); }
 .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin: 0; padding: 0; list-style: none; }
-.work li { padding-block: 22px; border-top: 1px solid #bcd6e0; }
+.work li { padding-block: 22px; border-top: 1px solid var(--line); }
 .work a { font-size: 20px; font-weight: 600; letter-spacing: -.02em; text-decoration: underline; text-underline-offset: 5px; }
 .work p { margin-top: 6px; font-size: 15px; }
 .start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 0; }

@@ -105,6 +105,7 @@ export default function BusinessProducts() {
               <TokaniIcon icon={productIcons[product.id]} variant="large" tone="blue" />
               <p className={styles.category}>{product.category}</p>
               <h3 id={`${product.id}-heading`}>{product.name}</h3>
+              <p className={styles.maker}>by Tokani Technologies</p>
               <p className={styles.readiness}><AvailabilityLabel product={product.id} /><span>{product.availability.meaning}</span></p>
             </header>
             <p className={styles.problem}>{product.problem}</p>

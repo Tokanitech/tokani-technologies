@@ -1,4 +1,4 @@
-.band { background: #f5f5f3; padding-block: 80px; }
+.band { background: var(--mist); padding-block: 80px; }
 .family { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #fff; }
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .grid li { min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 7; }
@@ -11,7 +11,7 @@
 .product .role { font-weight: 600; color: var(--black); }
 .product .problem { padding-bottom: 8px; color: var(--black); }
 .product .benefit { color: var(--muted); }
-.product:hover { color: inherit; background: #f4f9fc; }
+.product:hover { color: inherit; background: var(--mist); }
 .product:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .product:focus-visible { outline-offset: -3px; }
 .hq { --availability: #fff; display: flex; align-items: center; gap: 20px; padding: 22px 20px; background: var(--black); color: #ddd; }

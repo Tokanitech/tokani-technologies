@@ -36,9 +36,9 @@ export default function Navigation() {
           onClick={() => setOpen(false)}
         >
           <Image
-            src="/brand/tokani-logo-transparent.webp"
-            width={2019}
-            height={779}
+            src="/brand/tokani-logo-approved.webp"
+            width={772}
+            height={318}
             alt="Tokani Technologies"
             priority
             sizes="180px"

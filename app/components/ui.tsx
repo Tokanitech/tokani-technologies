@@ -124,10 +124,10 @@ export function Footer() {
       <div className="wrap footer-grid">
         <div>
           <Image
-            src="/brand/tokani-logo-transparent.webp"
+            src="/brand/tokani-logo-approved.webp"
             alt="Tokani Technologies"
-            width={2019}
-            height={779}
+            width={772}
+            height={318}
             sizes="180px"
             className="footer-logo"
           />

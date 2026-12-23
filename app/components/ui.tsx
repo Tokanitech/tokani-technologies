@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { siteUrl } from "../lib/seo";
+import { FooterLink } from "./footer-link";
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script
@@ -137,21 +138,22 @@ export function Footer() {
           </p>
         </div>
         <nav aria-label="Footer navigation">
-          <Link href="/services">Services</Link>
-          <Link href="/industries">Industries</Link>
-          <Link href="/industries/tourism-travel">Tourism and travel</Link>
-          <Link href="/products">Products</Link>
-          <Link href="/our-work">Our work</Link>
-          <Link href="/case-studies">Case studies</Link>
-          <Link href="/about">Our story & approach</Link>
-          <Link href="/services/guided-enquiries">Guided enquiries</Link>
-          <Link href="/engineering-assurance">Engineering &amp; assurance</Link>
+          <FooterLink href="/services">Services</FooterLink>
+          <FooterLink href="/industries">Industries</FooterLink>
+          <FooterLink href="/industries/tourism-travel">Tourism and travel</FooterLink>
+          <FooterLink href="/products">Products</FooterLink>
+          <FooterLink href="/our-work">Our work</FooterLink>
+          <FooterLink href="/case-studies">Case studies</FooterLink>
+          <FooterLink href="/about">Our story</FooterLink>
+          <FooterLink href="/about#approach">Our approach</FooterLink>
+          <FooterLink href="/services/guided-enquiries">Guided enquiries</FooterLink>
+          <FooterLink href="/engineering-assurance">Engineering &amp; assurance</FooterLink>
         </nav>
         <div>
           <a href="mailto:askme@tokani.com.fj">askme@tokani.com.fj</a>
           <a href="tel:+6799021622">+679 902 1622</a>
           <p>Suva, Fiji</p>
-          <Link href="/privacy">Privacy</Link>
+          <FooterLink href="/privacy">Privacy</FooterLink>
         </div>
       </div>
       <div className="wrap footer-bottom">

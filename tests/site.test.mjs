@@ -480,3 +480,11 @@ test('every case study answers the same questions and shows only verified result
     assert.ok(glance.includes(verified ? 'We have not measured sales or enquiry numbers' : 'We have not published measured business results'), slug);
   }
 });
+
+test('footer links to the story and the approach separately',async()=>{
+  const html=await(await fetch(base+'/')).text();
+  const footer=html.slice(html.indexOf('<footer'));
+  assert.match(footer,/href="\/about">Our story</);
+  assert.match(footer,/href="\/about#approach">Our approach</);
+  assert.match(await(await fetch(base+'/about')).text(),/id="approach"/);
+});
